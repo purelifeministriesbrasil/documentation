@@ -48,7 +48,7 @@ PRs: [26a #38](https://github.com/purelifeministriesbrasil/documentation/pull/38
 | D25 | `security/data-retention.md` | 0004 via `go-live-final.sh` | MÉDIO | Corrigido (main) | Registro operacional (auditoria) | 26a #38 | idem |
 | D26 | `operations/deployment.md` | "Wrangler 3" | BAIXO | Corrigido (main) | `backend/package.json` (`^4.162.0`); `frontend/ci.yml:95` (`3.114.0`) | 26c #40 | idem |
 | D27 | `quality/dependency-updates.md` | Merge exige revisão CODEOWNERS | BAIXO | Corrigido (main) | Proteção da `main` (0 aprovações) | 26c #40 | idem |
-| D28 | `backend` `.github/CODEOWNERS` | Revisão "exigida pela proteção" | BAIXO | Em PR | `gh api` em 29/11/2026 | [backend#53](https://github.com/purelifeministriesbrasil/backend/pull/53) | — |
+| D28 | `backend` `.github/CODEOWNERS` | Revisão "exigida pela proteção" | BAIXO | Corrigido (main) | `gh api` em 29/11/2026 (`required_approving_review_count: 0`) | [backend#53](https://github.com/purelifeministriesbrasil/backend/pull/53) | `gh api` |
 | D29 | `security/threat-model.md` | Rate limit em modo `log` | MÉDIO | Corrigido (main) | `wrangler.toml` `enforce` (commit `41a4381`, 14/11/2026) | 26b #39 | idem |
 | D30 | `security/threat-model.md` T8 | `Origin` ausente aceito | BAIXO | Corrigido (main) | `request-guards.ts` (sem Origin e sem `Sec-Fetch-Site` → 403) | 26b #39 | idem |
 | D31 | `requirements/business-rules.md` RN-004 | "`confirmed` nunca regride" | BAIXO | Corrigido (main) na doc / latente (código) | `donation-repository.ts:150`; só trigger de `updated_at` | 26b #39; trigger em `P3-SEC-002b`/`004` (fora desta matriz) | idem |
@@ -60,6 +60,5 @@ PRs: [26a #38](https://github.com/purelifeministriesbrasil/documentation/pull/38
 - **Consistentes, sem ação:** D13, D16, D17.
 - **Sem alteração em nenhum PR (dependem de verificação ou decisão externa):** D11 (painel Cloudflare), D12 (#25), D20 (#22).
 - **Corrigido na `main`, com dependência aberta:** D24 (#24 e zona), D31 (trigger futura), D15 (validação jurídica da política) e D19/D33 (parciais).
-- **Em PR ainda aberto:** D28 ([backend#53](https://github.com/purelifeministriesbrasil/backend/pull/53)).
-- **Corrigido na `main`, sem dependência aberta:** D1–D10, D14, D18, D21–D23, D25–D27, D29, D30, D32 (D7 depois do merge de frontend#56).
+- **Corrigido na `main`, sem dependência aberta:** D1–D10, D14, D18, D21–D23, D25–D30, D32 (D7 depois do merge de frontend#56).
 - A issue #26 **não pode ser encerrada** até as dependências acima serem resolvidas ou aceitas formalmente.
