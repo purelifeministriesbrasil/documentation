@@ -17,6 +17,7 @@ Os **Architecture Decision Records (ADRs)** capturam as decisões arquiteturais 
 | [**ADR-007**](ADR-007-cloudflare-pages-contas-institucionais.md) | Frontend no Cloudflare Pages e migração para contas institucionais | **Aprovado** | 2026-10-13 |
 | [**ADR-008**](ADR-008-neon-hyperdrive.md) | Banco no Neon Postgres com Cloudflare Hyperdrive | **Aprovado** | 2026-10-28 |
 | [**ADR-009**](ADR-009-performance-ilhas-preact-imagens.md) | Performance: ilhas em Preact, `zod/mini` e imagens responsivas | **Aprovado** | 2026-10-15 |
+| [**ADR-010**](ADR-010-dependencias-reproduziveis-mkdocs.md) | Dependências reproduzíveis do portal e plano de migração do MkDocs | **Proposto** | 2026-11-29 |
 
 ---
 
@@ -28,6 +29,7 @@ Os **Architecture Decision Records (ADRs)** capturam as decisões arquiteturais 
 | ADR-003 → ADR-007 | Hospedagem: Vercel substituída por Cloudflare Pages |
 | ADR-006 | Parcialmente substituído: Workers, Hono, Drizzle e `postgres.js` continuam vigentes |
 | ADR-009 | Complementa o ADR-001 (Preact, `zod/mini`, imagens) |
+| ADR-010 | Independente: lock de dependências do portal e rota de migração do MkDocs/Material |
 | ADR-004, ADR-005 | Vigentes; valores de implementação anotados em cada registro |
 
 ## Estrutura Padrão de um ADR
