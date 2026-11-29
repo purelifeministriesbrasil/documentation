@@ -94,7 +94,7 @@ erDiagram
         timestamptz consented_at
         timestamptz confirm_sent_at
         timestamptz confirm_expires_at
-        timestamptz unsubscribed_at "nenhum código grava"
+        timestamptz unsubscribed_at "gravado no descadastro"
         smallint bounce_count
         timestamptz suppressed_at
     }
@@ -145,11 +145,11 @@ Resumo do comportamento **implementado**. A tabela completa, os detalhes do expu
 | Tabela | Expira? | Mecanismo |
 |---|---|---|
 | `triage_submissions` | Sim, 180 dias | Cron `0 3 * * *` nulifica código, programa, canal, ciphertexts, IVs e versão e marca `purged`; `created_month` permanece |
-| `contact_submissions` | Sim, 180 dias | Mesmo cron; o `subject` não é nulificado |
+| `contact_submissions` | Sim, 180 dias | Mesmo cron; o `subject` passa a `[removido]` |
 | `triage_consents`, `contact_consents` | Não | `revoked_at` existe, mas nenhum código o preenche |
-| `newsletter_subscriptions` | **Não** | Sem rota de descadastro; `unsubscribed_at` nunca é gravado |
+| `newsletter_subscriptions` | Parcial | Pendentes apagadas após 7 dias; canceladas anonimizadas após 30 dias (fica o hash; `unsubscribed_at` gravado no descadastro). **Confirmadas não expiram** |
 | `donation_intents`, `payment_charges` | **Não** | Prazo contábil/fiscal a definir pela organização |
-| `payment_webhook_events` | **Não** | Sem expurgo |
-| `audit_events` | **Não** | Sem expurgo; `ip_hash` existe e não é preenchido |
+| `payment_webhook_events` | Sim, 365 dias | Só eventos concluídos (`processed`, `ignored`, `dead_letter`) |
+| `audit_events` | Sim, 365 dias | `ip_hash` existe e não é preenchido |
 
-Os itens "Não" são **limitações conhecidas e decisões pendentes** (R1 em [Modelagem de Ameaças](../security/threat-model.md#5-riscos-e-pendencias-conhecidos)); nenhum prazo foi definido.
+Os itens "Não" e as inscrições confirmadas da newsletter são **decisões pendentes** (R-RET-2 para doações, atrelada à escolha do gateway). Prazos vigentes e histórico em [Inventário de Retenção](../security/data-retention.md).

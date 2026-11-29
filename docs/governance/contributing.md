@@ -36,7 +36,7 @@ Para validar as alterações localmente antes de submeter o Pull Request:
 
 ```bash
 # 1. Instalar as dependências no ambiente virtual Python
-pip install -r requirements.txt
+pip install --require-hashes -r requirements.txt
 
 # 2. Executar o servidor de desenvolvimento
 mkdocs serve
@@ -46,3 +46,13 @@ mkdocs build --strict
 ```
 
 Acesse `http://127.0.0.1:8000` e verifique a integridade dos links e da barra de navegação.
+
+### Atualizar dependências do portal
+
+`requirements.txt` é um **lock gerado** (35 pacotes, com hashes): não o edite à mão. Para atualizar, altere a faixa em `requirements.in` (se for preciso) e regenere:
+
+```bash
+uv pip compile requirements.in --universal --generate-hashes --python-version 3.12 -o requirements.txt
+```
+
+Depois rode `mkdocs build --strict` e abra o PR. Contexto e plano de migração do MkDocs: [ADR-010](../adrs/ADR-010-dependencias-reproduziveis-mkdocs.md).

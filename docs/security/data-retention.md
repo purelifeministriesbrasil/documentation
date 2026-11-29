@@ -3,7 +3,7 @@
 !!! success "Em vigor desde 21/11/2026"
     Os prazos abaixo foram **adotados pela coordenação do projeto** (sugestões técnicas), **implementados** (`backend`,
     PR #34) e **colocados em produção em 21/11/2026**: migration `0004` aplicada (com backup antes) e API publicada.
-    A primeira execução automática é a das 03:00 UTC de 22/11/2026 (ver [Colocar em vigor](#colocar-em-vigor)). A validação final dos prazos
+    A primeira execução automática, às 03:00 UTC de 22/11/2026, concluiu sem etapa com falha e com contadores 0, segundo a auditoria (log do Worker, evidências EV-034/064; **não reverificado** depois). O expurgo **com dados reais nunca foi exercitado**: nenhuma linha estava elegível (ver [Colocar em vigor](#colocar-em-vigor)). A validação final dos prazos
     cabe ao ministério e ao encarregado de dados; se algum mudar, altere
     [`retention-policy.ts`](https://github.com/purelifeministriesbrasil/backend/blob/main/src/application/retention-policy.ts),
     os testes e esta página. A Política de Privacidade já pode afirmar estes prazos.
@@ -43,8 +43,8 @@ ter o e-mail guardado cifrado, como em uma inscrição nova.
 
 Ordem seguida em produção (a API nova usa a coluna `purged_at`), registrada para futuras mudanças de prazo:
 
-1. **Backup** do banco (`./go-live-final.sh production backup`; exige as autorizações do operador).
-2. **Migration `0004`** (`./go-live-final.sh production migrate`): aditiva; relaxa `NOT NULL` do e-mail cifrado,
+1. **Backup** do banco. Na `0004` foi feito um `pg_dump -Fc` manual, sem cifra GPG e fora do `go-live-final.sh`; o caminho recomendado é `./go-live-final.sh production backup` (cifra com GPG, gera manifesto e é exigido pelo `migrate`).
+2. **Migration `0004`** (aplicada com `pnpm db:migrate`; o recomendado é `./go-live-final.sh production migrate`): aditiva; relaxa `NOT NULL` do e-mail cifrado,
    adiciona `purged_at`, duas `CHECK` e quatro índices.
 3. **Deploy API** (Actions → Deploy API → destino `domain`).
 4. Conferir no log do Worker o evento `cron.purge_completed` na próxima execução (03:00 UTC) e que
@@ -62,5 +62,5 @@ jurídicas), e a trava de placeholders impede a publicação enquanto houver lac
 
 ## Próxima ação
 
-1. Conferir, depois das 03:00 UTC de 22/11/2026, o evento `cron.purge_completed` com `failedSteps` vazio nos logs do Worker.
+1. ~~Conferir a primeira execução (22/11/2026)~~ — concluída pela auditoria: `cron.purge_completed`, contadores 0, sem `failedSteps`. **Pendente:** exercitar o expurgo com um registro elegível em ambiente de teste e conferir nos logs seguintes (`cron.purge_completed` com `failedSteps` vazio).
 2. Diretoria e encarregado validam os prazos e preenchem os campos da política.

@@ -1,0 +1,9 @@
+# Dependências DIRETAS (faixas de compatibilidade). Não instale este arquivo.
+# O conjunto completo e reproduzível (transitivas + hashes) fica em requirements.txt,
+# gerado com:
+#   uv pip compile requirements.in --universal --generate-hashes --python-version 3.12 -o requirements.txt
+mkdocs>=1.6.1,<2.0
+mkdocs-material>=9.8.1
+pymdown-extensions>=13.1
+mkdocs-git-revision-date-localized-plugin>=1.7.0,<2.0
+mkdocs-glightbox>=0.5.3,<0.6

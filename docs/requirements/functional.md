@@ -15,7 +15,7 @@ repositórios `frontend` e `backend`. Os valores exibidos no site (preços, cont
 * **Saída:** código de referência único no formato `PLM-XXXX-XXXX`.
 
 ### RF-002: Verificação Anti-Bot na Borda
-* **Descrição:** Triagem, contato, doação e newsletter (com JavaScript) são protegidos pelo Cloudflare Turnstile, sem captchas intrusivos.
+* **Descrição:** Triagem, contato e doação são protegidos pelo Cloudflare Turnstile, sem captchas intrusivos. **Newsletter:** o servidor só verifica o token **se ele vier**, e o formulário atual **não o envia**; a inscrição se apoia em honeypot, `Origin`, cooldown e rate limit. Turnstile obrigatório na newsletter está em `backend#49` / `frontend#53` (abertos, não mesclados).
 * **Comportamento:** token inválido ou ausente é rejeitado com `403` sem tocar no banco. Em produção, as chaves de teste do Turnstile são recusadas.
 
 ### RF-003: Confirmação, Gratuidade e Acolhimento Imediato
@@ -51,7 +51,7 @@ repositórios `frontend` e `backend`. Os valores exibidos no site (preços, cont
 ### RF-008: Inscrição na Newsletter Ministerial
 * **Descrição:** Inscrição com e-mail no rodapé e na Home, com **confirmação dupla** (link enviado por e-mail para `/newsletter/confirmar/`).
 * **Validação:** e-mail válido e campo-armadilha (*honeypot*); deduplicação por HMAC do e-mail, sem guardá-lo em claro; funciona também sem JavaScript.
-* **Limitação conhecida (R1):** **não há descadastro** (nem rota, nem link de cancelamento) e as inscrições não expiram. O status `unsubscribed` existe no banco, mas nenhum código o grava. Decisão pendente do encarregado e da liderança; ver [Controles de Privacidade](../security/lgpd-compliance.md#3-retencao-comportamento-atual-por-tabela).
+* **Descadastro e retenção:** link de cancelamento de uso único em cada e-mail (migration `0003`); pendentes são apagadas após 7 dias e canceladas são anonimizadas após 30 dias (migration `0004`, ver [Inventário de Retenção](../security/data-retention.md)). Inscrições **confirmadas** não expiram.
 
 ---
 
