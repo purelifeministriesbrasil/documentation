@@ -116,3 +116,35 @@ curl -sI https://www.purelifeministriesbrasil.org/sobre/    # 301 para https://p
 curl -sI https://api.purelifeministriesbrasil.org/          # 302 para o site (a raiz da API redireciona ao site)
 ./go-live-final.sh verify                                    # 7 verificações sem alterar dados
 ```
+
+## 5. Web Analytics da zona (P4-OPS-002, correção pendente)
+
+!!! warning "Alteração na zona Cloudflare: não aplicada por este documento"
+    **Decisão registrada em 29/11/2026 (coordenação do projeto, em conversa com a engenharia): desligar** a injeção do Web Analytics. O toggle é alterado por quem administra a zona; a issue só fecha depois da verificação abaixo.
+
+**Estado medido em 29/11/2026 (≈ 12:38 UTC)**
+
+| Verificação | Resultado |
+|---|---|
+| `curl` **sem** User-Agent de navegador em `/`, `/triagem/`, `/contato/`, `/politica-de-privacidade/` | 0 referências a `cloudflareinsights` — **resultado enganoso**: a injeção só ocorre para clientes que se apresentam como navegador |
+| `curl -A "<User-Agent de navegador>" -H "Accept: text/html"` em `/` e `/contato/` | **1 referência** em cada: `<script src="https://static.cloudflareinsights.com/beacon.min.js/…">` (token do beacon omitido aqui) |
+| CSP do site | `script-src` e `connect-src` **não** incluem `cloudflareinsights.com`; o navegador **bloqueia** o beacon (comportamento desejado enquanto a decisão não é aplicada) |
+| Política de Privacidade (`frontend` main) | Não menciona Web Analytics; a afirmação "sem rastreamento" está em revisão em `frontend#54` |
+
+**Como desligar** (documentação da Cloudflare, [Web Analytics — Get started](https://developers.cloudflare.com/web-analytics/get-started/)): no painel, **Web Analytics → Manage site** do hostname → trocar a configuração automática para **Disable** ("o snippet não será injetado"). As outras opções (excluir visitantes da UE; instalar o snippet manualmente) não atendem à decisão. O toggle exato na conta/zona **não foi localizado nesta sessão** (sem acesso ao painel); se o site não aparecer em *Web Analytics*, procure também o *Browser Insights/RUM* da zona e o *Metrics* do projeto Pages `purelife-site`.
+
+!!! danger "Não afrouxar a CSP"
+    A CSP **não** deve ganhar `static.cloudflareinsights.com` (`script-src`) nem `cloudflareinsights.com` (`connect-src`) para "fazer o beacon funcionar". Se a decisão mudar para **manter**, a ordem é: política de privacidade (cookies/terceiros) primeiro, ajuste mínimo da CSP depois, com PR no `frontend`.
+
+**Verificação depois da mudança** (o toggle pode levar minutos; o HTML pode estar em cache da borda):
+
+```bash
+UA="Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/130.0 Safari/537.36"
+for p in / /triagem/ /contato/ /politica-de-privacidade/; do
+  echo -n "$p: "; curl -s -A "$UA" -H "Accept: text/html" "https://purelifeministriesbrasil.org$p" | grep -c -i -E "cloudflareinsights|data-cf-beacon"
+done                                    # esperado: 0 em todas
+```
+
+Confirme também, no console de um navegador real com a aba *Network*, que **não há** requisição a `cloudflareinsights.com`, e que a CSP não mudou (`curl -sI` e comparar a diretiva `script-src`).
+
+**Critérios da issue**: decisão do responsável **registrada** (acima); requisições ao beacon coerentes com "desligado" (**ainda não**: o beacon é injetado); política e CSP coerentes (a CSP já não permite o beacon; a política não declara analytics, o que fica coerente **depois** de desligar); `script-src`/`connect-src` não ampliados (verdadeiro hoje).
