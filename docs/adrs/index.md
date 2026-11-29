@@ -17,6 +17,7 @@ Os **Architecture Decision Records (ADRs)** capturam as decisões arquiteturais 
 | [**ADR-007**](ADR-007-cloudflare-pages-contas-institucionais.md) | Frontend no Cloudflare Pages e migração para contas institucionais | **Aprovado** | 2026-10-13 |
 | [**ADR-008**](ADR-008-neon-hyperdrive.md) | Banco no Neon Postgres com Cloudflare Hyperdrive | **Aprovado** | 2026-10-28 |
 | [**ADR-009**](ADR-009-performance-ilhas-preact-imagens.md) | Performance: ilhas em Preact, `zod/mini` e imagens responsivas | **Aprovado** | 2026-10-15 |
+| [**ADR-012**](ADR-012-hyperdrive-sem-cache-de-consultas.md) | Hyperdrive sem cache de consultas (complementa o ADR-008) | **Proposto** | 2026-11-29 |
 
 ---
 
