@@ -12,8 +12,8 @@ restauração de serviços em caso de desastre.
 
 | Objetivo | Valor proposto | Situação |
 |---|---|---|
-| RPO | Até 7 dias, **se** a exportação manual semanal (seção 3) for de fato executada; dentro da janela do plano, o histórico do Neon pode ser mais fino | Não verificado; depende de execução humana e do plano do Neon |
-| RTO | 1 hora para restaurar o banco e reapontar o Hyperdrive | Nunca medido; sem simulação registrada |
+| RPO | **Proposto em 29/11/2026: ≤ 7 dias** (dump semanal agendado, seção 3.1). Dentro da janela do plano, o histórico do Neon pode ser mais fino | **Aguarda aprovação da instituição.** Não calculado: nenhum backup agendado existe ainda |
+| RTO | **Proposto em 29/11/2026: ≤ 4 horas** (substitui a meta anterior de 1 hora, que nunca foi medida) | **Aguarda aprovação.** Nunca medido em produção; ver o ensaio sintético na seção 5 |
 
 A janela de histórico do plano gratuito do Neon **não foi confirmada** em fonte oficial nesta auditoria. Consulte *Settings → Instant restore / History retention* no painel.
 
@@ -44,6 +44,64 @@ pg_dump "postgresql://<usuario>:<senha>@ep-<endpoint>.c-2.sa-east-1.aws.neon.tec
 
 O arquivo contém apenas **ciphertext** nos campos sensíveis, mas ainda assim é dado pessoal: guarde-o em
 armazenamento institucional com acesso restrito e apague cópias antigas conforme a política de retenção (ainda não definida).
+
+---
+
+### 3.1 Backup independente e agendado (arquitetura decidida em 29/11/2026, **não implantada**)
+
+!!! warning "Estado: planejado. Nada disto está configurado"
+    Decisões da coordenação em 29/11/2026: dump **agendado no GitHub Actions** e metas **propostas** de **RPO ≤ 7 dias** e **RTO ≤ 4 horas** (a instituição ainda precisa **aprovar** os valores; eles só serão "medidos" depois de uma restauração real). Os critérios da issue #22 continuam abertos.
+
+| Decisão | Proposta | Quem decide / pendência |
+|---|---|---|
+| Onde roda | Workflow semanal em um repositório **privado** dedicado (por exemplo `ops-backups`): os repositórios `backend` e `documentation` são **públicos**, e artefatos e logs de Actions de repositório público são legíveis por qualquer usuário do GitHub | Criar o repositório privado exige confirmação do responsável pela organização (**pendente**) |
+| Credencial do banco | Papel **somente leitura** do Neon, em segredo de *environment* protegido; nunca a URL do dono | Criar o papel e o segredo: responsável pelo Neon (**pendente**); ver P3-SEC-003 |
+| Formato | `pg_dump -Fc --no-owner` pela conexão **direta** (sem `-pooler`), com `pg_dump` da mesma versão principal do servidor | Versão do servidor Neon a confirmar no painel |
+| Verificação | `pg_restore --list` (precisa listar as tabelas esperadas) e `sha256` do arquivo | No workflow |
+| Cifra | GPG com **chave pública** da instituição; o repositório guarda só a pública. A chave **privada** fica no cofre da organização, **fora** do backup e fora do GitHub | Gerar e custodiar a chave: **pendente** (responsável da instituição) |
+| Retenção do arquivo | Proposta: 8 semanais; depois, apagar. Deve respeitar o [Inventário de Retenção](../security/data-retention.md): um backup guarda registros que o expurgo já removeu do banco ativo | **Decisão pendente** (pastor/encarregado) |
+| Monitoramento | Falha do workflow notifica os mantenedores por e-mail do GitHub; um segundo agendamento confere se existe artefato com menos de 8 dias | Implementar e testar o alerta: **pendente** |
+| Custódia da chave | Duas pessoas com acesso à chave privada; procedimento de perda de chave registrado | **Pendente** |
+
+Modelo do workflow (**não testado**, para revisão; ele não deve ser habilitado antes de a chave pública, o papel somente leitura e o repositório privado existirem):
+
+```yaml
+name: Backup do banco (modelo, não testado)
+on:
+  schedule: [{ cron: "0 6 * * 0" }]   # domingo 06:00 UTC
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  backup:
+    runs-on: ubuntu-latest
+    environment: backup               # segredos protegidos
+    steps:
+      - name: Instalar pg_dump da versão do servidor
+        run: echo "instalar postgresql-client-<versão do Neon> (passo a validar)"
+      - name: Dump, verificação e cifra
+        env:
+          PGURL: ${{ secrets.BACKUP_DATABASE_URL_RO }}     # conexão direta, papel somente leitura
+          GPG_PUBLIC_KEY: ${{ secrets.BACKUP_GPG_PUBLIC_KEY }}
+        run: |
+          set -euo pipefail
+          f="purelife_$(date -u +%Y%m%dT%H%M%SZ).dump"
+          pg_dump "$PGURL" -Fc --no-owner -f "$f"
+          pg_restore --list "$f" | grep -q "TABLE DATA public triage_submissions"
+          sha256sum "$f" > "$f.sha256"
+          printf '%s' "$GPG_PUBLIC_KEY" | gpg --import
+          gpg --batch --yes --trust-model always --encrypt --recipient "<impressão digital>" -o "$f.gpg" "$f"
+          rm -f "$f"
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: backup-semanal
+          path: |
+            *.gpg
+            *.sha256
+          retention-days: 56
+```
+
+Os trechos entre `<…>` são valores a decidir; o modelo **nunca** deve imprimir a URL, o dump em claro ou a chave. Um alerta de que o último backup tem mais de 8 dias é obrigatório antes de considerar o item concluído.
 
 ---
 
@@ -94,7 +152,8 @@ Faça **antes da entrega** e depois a cada trimestre ou mudança de provedor. O 
 
 | Data | Quem | Dump usado | Tempo total (RTO medido) | Resultado | Observações |
 |---|---|---|---|---|---|
-| (a preencher no primeiro teste) | | | | | |
+| 29/11/2026 12:43 UTC | Engenharia (assistente, a pedido) | Dump sintético: banco **local descartável** (PostgreSQL 18.7), migrations `0001`–`0004` aplicadas, 2.000 linhas em `audit_events` e 2.000 em `payment_webhook_events`, **nenhum dado real**; 137.956 B | **1,64 s** de ponta a ponta (dump 0,35 s; `pg_restore --list` 0,29 s; criar banco 0,64 s; restaurar 0,35 s) | **Procedimento validado, não é RTO.** Contagens iguais (2.000/2.000), 9 tabelas e 91 constraints na origem e no destino; `pg_restore` sem erro com `--exit-on-error` | **Cifra GPG NÃO executada** (o `gpg-agent` do Git for Windows não inicia neste ambiente); **sem rede, sem Neon, sem Hyperdrive**; `schema_migrations` não existe aqui (criada por `migrate.mjs`); a leitura com a chave do cofre (passo 6) **não foi feita**. Não vale como RTO nem como prova de restauração de produção |
+| (pendente) | | Backup real, não vazio, quando houver dado legítimo | | | RTO medido em produção: **pendente** |
 
-Se o tempo medido passar de 1 hora, ajuste a meta da seção 1 ou o processo. O resultado do teste é que valida (ou derruba) o RTO/RPO declarado; até lá ele continua "não verificado".
+Se o tempo medido passar da meta da seção 1 (proposta: 4 horas), ajuste a meta ou o processo. O resultado do teste é que valida (ou derruba) o RTO/RPO declarado; até lá ele continua "não verificado".
 
