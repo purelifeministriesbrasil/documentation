@@ -1,6 +1,6 @@
 # Testes e CI/CD
 
-O que cada repositório testa, o que cada pipeline executa e o que **não** é validado automaticamente. Baseline: backend `ca9737f`, frontend `4a08dfc`, documentation `beb4a18`.
+O que cada repositório testa, o que cada pipeline executa e o que **não** é validado automaticamente. Baseline: backend `ca9737f`, frontend `4a08dfc`, documentation `beb4a18` (07/11/2026). **Contagens reverificadas em 29/11/2026** contra backend `a9fc9bf` e frontend `760e3e5`: onde a linha abaixo traz um número novo, ele vem dessa contagem.
 
 ---
 
@@ -8,8 +8,8 @@ O que cada repositório testa, o que cada pipeline executa e o que **não** é v
 
 | Repositório | Ferramenta | O que existe | O que não existe |
 |---|---|---|---|
-| `backend` | Vitest (21 arquivos em `tests/`, 182 casos com banco descartável; os que exigem banco são pulados sem `TEST_DATABASE_URL`) | Casos de uso ponta a ponta com portas simuladas, cripto, scrubber, guardas de requisição, rotas Hono, configuração fail-closed, máquina de estados, webhooks e lease, expurgo, canário de PII e integração com Postgres real | Teste do ramo SQL da CLI `pastoral-inbox.mjs` (só as regras puras são testadas); teste de re-cifragem; teste de gateways contra sandbox real |
-| `frontend` | Verificações estruturais (sem framework de testes) | `astro check` + `tsc`, build, topologia (18 páginas estáticas, `_headers` com CSP), ausência de estilo inline | **Sem testes unitários** nem de componentes; sem teste de acessibilidade ou de desempenho |
+| `backend` | Vitest (**28 arquivos** `tests/*.test.ts` em `a9fc9bf`; número de casos **não reverificado** — rode `pnpm test`; os que exigem banco são pulados sem `TEST_DATABASE_URL`) | Casos de uso ponta a ponta com portas simuladas, cripto, scrubber, guardas de requisição, rotas Hono, configuração fail-closed, máquina de estados, webhooks e lease, expurgo, canário de PII e integração com Postgres real | Teste do ramo SQL da CLI `pastoral-inbox.mjs` (só as regras puras são testadas); teste de re-cifragem; teste de gateways contra sandbox real |
+| `frontend` | Verificações estruturais (sem framework de testes) | `astro check` + `tsc`, build, topologia (19 arquivos `.astro` em `src/pages` em `760e3e5`, `_headers` com CSP), ausência de estilo inline | **Sem testes unitários** nem de componentes; sem teste de acessibilidade ou de desempenho |
 | `documentation` | `mkdocs build --strict` (local e em PR) | Links, nav e avisos do MkDocs | Verificação de Mermaid; verificação automática contra o código |
 
 Mapa dos arquivos do backend: [`tests/README.md`](https://github.com/purelifeministriesbrasil/backend/blob/ca9737fb48cdcad70b7bfddfd9cb76ea65fd1e7d/tests/README.md). Regra do projeto: fluxo novo que manipula dado sensível precisa de um caso em [`canary.test.ts`](https://github.com/purelifeministriesbrasil/backend/blob/ca9737fb48cdcad70b7bfddfd9cb76ea65fd1e7d/tests/canary.test.ts).
@@ -22,7 +22,7 @@ Mapa dos arquivos do backend: [`tests/README.md`](https://github.com/purelifemin
 | `frontend` | [`ci.yml`](https://github.com/purelifeministriesbrasil/frontend/blob/4a08dfc03ef6f5cc6adf907da5bfa454960a9add/.github/workflows/ci.yml) | `push` e `pull_request` em `main` | Job `verify`: pnpm 12, Node 22, `pnpm ci:verify`. Job `deploy` (só `push` em `main`, ambiente `production`): rebuild com a site key real e `wrangler@3.114.0 pages deploy` no projeto `purelife-site` |
 | `documentation` | [`deploy-pages.yml`](https://github.com/purelifeministriesbrasil/documentation/blob/beb4a18febc32092b352f96eea984d9ace52a3ae/.github/workflows/deploy-pages.yml) | `push` em `main` e `workflow_dispatch` | Python 3.12, `pip install -r requirements.txt`, `mkdocs build --strict`, publica no GitHub Pages |
 
-O deploy do Worker é **manual** (`pnpm run deploy`), conforme o [runbook](../operations/deployment.md).
+O deploy do Worker é **manual**, disparado pelo workflow `deploy.yml` (`workflow_dispatch`, só em `main`, ambiente `production`) ou por `pnpm run deploy`, conforme o [runbook](../operations/deployment.md).
 
 Workflows adicionados nos PRs de R7 e R8 (2026-11-07):
 

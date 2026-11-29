@@ -35,7 +35,7 @@
 | Item | Regra |
 |---|---|
 | Mensagens de commit | [Conventional Commits](https://www.conventionalcommits.org/pt-br/) (`feat:`, `fix:`, `docs:`, `ci:`, `build:`…) |
-| Merge | Sempre por Pull Request, com checks verdes e revisão (`CODEOWNERS`) |
+| Merge | Sempre por Pull Request com checks verdes; revisão aprovada **não** é exigida enquanto houver um só mantenedor (decisão em [Proteção de Branches](../operations/branch-protection.md)) |
 | Site e documentação | Cada merge em `main` é uma release; reversão = *revert* do PR ou rollback no painel |
 | API | Release = execução do **Deploy API**; o id da versão anterior fica no log do workflow para `wrangler rollback` |
 | Migrations | Nunca editar uma migration aplicada; criar `NNNN_nome.sql` nova; backup antes de aplicar |
