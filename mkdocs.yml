@@ -179,6 +179,7 @@ nav:
       - Qualidade & DevOps:
           - Testes e CI/CD: quality/testing-and-cicd.md
           - Dependências, Segurança Contínua e Releases: quality/dependency-updates.md
+          - Matriz de Divergências (D1–D33): quality/drift-matrix.md
           - Proteção de Branches: operations/branch-protection.md
   - Governança:
       - Requisitos (SRS):
