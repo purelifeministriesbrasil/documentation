@@ -42,4 +42,4 @@ Veja [Contratos Comuns](common-schema.md): telefone, e-mail, versão da polític
 3. **Anti e-mail bombing**: reenvio de confirmação para o mesmo endereço no máximo a cada 15 minutos; inscrições `bounced`/`suppressed` nunca recebem novo envio.
 4. **Honeypot** (`website`) e, quando há JavaScript disponível no formulário, Turnstile.
 5. **Prova de consentimento**: `policy_version` e `consented_at` gravados.
-6. **Limitação conhecida (R1)**: não existe rota de descadastro nem expurgo de `newsletter_subscriptions`; o status `unsubscribed` existe no banco, mas nenhum código o grava. Ver [Controles de Privacidade](../security/lgpd-compliance.md#3-retencao-comportamento-atual-por-tabela).
+6. **Descadastro e retenção**: link de cancelamento de uso único (0003); pendentes apagadas após 7 dias e canceladas anonimizadas após 30 dias (0004). Ver [Controles de Privacidade](../security/lgpd-compliance.md).

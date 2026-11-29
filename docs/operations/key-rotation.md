@@ -21,8 +21,7 @@ pnpm run deploy
 
 Verificação: envie uma triagem de teste e confirme `key_version = 2` no banco.
 
-**Quando a chave antiga pode ser removida**: triagens e contatos são expurgados após 180 dias, mas e-mails de
-newsletter e de doadores **não expiram**. Mantenha `TRIAGE_KEY_V1` no Worker e no cofre enquanto existir qualquer
+**Quando a chave antiga pode ser removida**: triagens e contatos são expurgados após 180 dias e newsletters pendentes ou canceladas em 7 e 30 dias, mas inscrições **confirmadas** da newsletter e e-mails de doadores **não expiram**. Mantenha `TRIAGE_KEY_V1` no Worker e no cofre enquanto existir qualquer
 linha com `key_version = 1`:
 
 ```sql
