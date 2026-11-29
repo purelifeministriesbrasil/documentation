@@ -15,7 +15,7 @@ página registra o que foi aproveitado, o que foi descartado e como fazer a tran
 | Vencedores em Casa | Programa online por trimestre | Card **Online Vida Pura** (inscrição pela Hotmart) |
 | Para Esposas | Programa em “lançamento em breve” | Não exibido como programa (decisão da diretoria) |
 | Aconselhamento Suplementar | Página informativa | Não migrado; interessados usam o Contato |
-| Agenda de Conferência | Formulário para igrejas | Redirecionado para o Contato com o assunto “Conferência” |
+| Agenda de Conferência | Formulário para igrejas | Redirecionado para o Contato; a pré-seleção do assunto “Conferência” **não funciona** em `frontend` main (ver `frontend#56`, aberto) |
 | Cursos (WooCommerce) | Pós-graduação e Capacitação | Página `/curso/` com a **Formação Superior Sequencial em Sexualidade Humana sob Perspectiva Bíblica** |
 | Livro “Pilha de Máscaras” | Produto WooCommerce (R$ 50) | Editora, com capa real e autor Dustin Renz |
 | Vídeos | Página com vídeos do YouTube | Seção de mídias da Home |
@@ -46,7 +46,7 @@ compartilhados e a posição nos buscadores. Cada caminho vale com e sem barra f
 | `/vencedores-em-casa/`, `/para-esposas/`, `/curso/vencedores-em-casa/` | `/programas/` |
 | `/perguntas-frequentes-*/` | `/perguntas-frequentes/` |
 | `/contato-t/`, `/programa-de-aconselhamento-suplementar/` | `/contato/` |
-| `/agenda-de-conferencia/` | `/contato/?assunto=Conferencia` |
+| `/agenda-de-conferencia/` | `/contato/?assunto=Conferencia` (o parâmetro `assunto` é **ignorado** pelo formulário em `frontend` main; `frontend#56`, aberto, o implementa) |
 | `/doacao/`, `/a-doacao-falhou/`, `/donor-dashboard/` | `/doar/` |
 | `/confirmacao-da-doacao/` | `/doar/obrigado/` |
 | `/curso/pos-graduacao-…/`, `/curso/capacitacao-…/`, `/cursos-e-conferencias/` | `/curso/` |

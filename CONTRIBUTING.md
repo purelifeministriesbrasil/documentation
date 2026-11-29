@@ -36,7 +36,7 @@ Para validar as alterações localmente antes de submeter o Pull Request:
 
 ```bash
 # 1. Instalar as dependências no ambiente virtual Python
-pip install -r requirements.txt
+pip install --require-hashes -r requirements.txt
 
 # 2. Executar o servidor de desenvolvimento
 mkdocs serve

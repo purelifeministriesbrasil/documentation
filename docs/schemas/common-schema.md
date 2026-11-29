@@ -73,8 +73,8 @@ Resultados abaixo foram **executados contra o Zod real** do backend durante esta
 | Turnstile reprovado | `403` | [`turnstile.ts`](https://github.com/purelifeministriesbrasil/backend/blob/ca9737fb48cdcad70b7bfddfd9cb76ea65fd1e7d/src/infrastructure/security/turnstile.ts) |
 | Configuração da funcionalidade inválida | `503` | [`env.ts`](https://github.com/purelifeministriesbrasil/backend/blob/ca9737fb48cdcad70b7bfddfd9cb76ea65fd1e7d/src/infrastructure/config/env.ts) |
 
-!!! warning "`Origin` ausente é aceito"
-    A checagem só rejeita `Origin` **presente e diferente**. Clientes que não são navegadores podem omitir o cabeçalho; a proteção contra abuso depende do Turnstile e, se configurada, de regra de rate limiting na zona (R5).
+!!! warning "Checagem de origem não é autenticação"
+    A requisição é recusada (`403`) se **não tiver** `Origin` nem `Sec-Fetch-Site`, se `Origin` for diferente do site, ou se `Sec-Fetch-Site` não for `same-origin`/`same-site` (`request-guards.ts`). Um cliente que não é navegador pode enviar esses cabeçalhos; a proteção contra abuso depende do Turnstile (quando o token é exigido), do rate limit do Worker (`enforce` desde 14/11/2026) e da regra da zona.
 
 ### Limites de corpo por rota
 

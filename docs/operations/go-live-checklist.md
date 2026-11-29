@@ -59,7 +59,7 @@ Exige a autorização `PLM_ALLOW_MAIN_MERGE`, que só o operador define no próp
   repassada ao `pg_dump` só por variáveis `PG*` do processo filho — nunca em argumento de linha de comando.
 - O dump é validado com `pg_restore --list`, cifrado com GPG para o destinatário informado, gravado fora
   dos repositórios com permissão restrita; o arquivo em claro é removido e um manifesto registra os SHA-256.
-- Estado em produção: `0001`–`0003` aplicadas (a `0003` em 21/11/2026, com backup antes).
+- Estado em produção: `0001`–`0004` aplicadas (a `0004` em 21/11/2026, precedida de `pg_dump` manual sem GPG, fora deste script; ver [Inventário de Retenção](../security/data-retention.md#colocar-em-vigor)).
 
 ## 5. Verificação
 

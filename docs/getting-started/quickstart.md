@@ -88,7 +88,7 @@ TEST_DATABASE_URL=postgresql://postgres:postgres@127.0.0.1:5432/postgres pnpm te
 ```bash
 cd documentation
 python -m venv .venv && source .venv/bin/activate   # Windows: .venv\Scripts\Activate.ps1
-pip install -r requirements.txt
+pip install --require-hashes -r requirements.txt
 mkdocs serve                  # http://127.0.0.1:8000
 mkdocs build --strict         # deve terminar sem avisos
 ```

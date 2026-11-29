@@ -1,7 +1,7 @@
 # Hardening do Banco de Dados
 
-O banco é acessado **somente** pela API (Worker), conectada com o usuário dono das tabelas por meio do
-Hyperdrive. Nenhuma API pública de dados fica exposta: o Neon não publica o banco por HTTP, e o modelo também
+Em produção, o tráfego da aplicação passa **somente** pela API (Worker), conectada com o usuário dono das tabelas por meio do
+Hyperdrive. **Também há acesso direto, por `DATABASE_URL`**, de duas CLIs operadas pela equipe: `scripts/migrate.mjs` (migrations) e `scripts/pastoral-inbox.mjs` (caixa pastoral); elas usam o papel da URL informada, que a auditoria de 22/11/2026 encontrou como o dono das tabelas (P3-SEC-003 trata papéis separados). Nenhuma API pública de dados fica exposta: o Neon não publica o banco por HTTP, e o modelo também
 nega acesso às roles públicas que plataformas como o Supabase criam (`anon`, `authenticated`). Todo o hardening
 está versionado em `backend/drizzle/0002_supabase_hardening_and_rls.sql` e é aplicado por `pnpm db:migrate`.
 
