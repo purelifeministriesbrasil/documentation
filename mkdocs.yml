@@ -173,6 +173,7 @@ nav:
           - DNS, E-mail e Borda: operations/dns-and-email.md
           - Backup & Recuperação: operations/backup-recovery.md
           - Rotação de Chaves Criptográficas: operations/key-rotation.md
+          - Rotação do Token do Webhook Asaas: operations/asaas-webhook-token.md
           - Resposta a Incidentes: operations/incident-response.md
           - Observabilidade & Monitoramento: operations/observability.md
           - Hardening do Banco: operations/database-hardening.md
