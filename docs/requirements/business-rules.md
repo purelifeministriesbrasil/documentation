@@ -23,9 +23,9 @@ Conjunto de diretrizes mandatórias que orientam o tratamento de dados, limites 
 * **Regra:** Mensagens do formulário de contato institucional são retidas por 180 dias a partir do envio.
 * **Aplicação:** Mesmo cron da RN-002; dados de contato e mensagem são nulificados e o registro marcado `purged` (CHECK `contact_purged_clean`).
 
-### RN-002-B: Dados que Não Expiram (limitação conhecida)
-* **Situação implementada:** apenas triagens e contatos expiram. **Não expiram:** inscrições da newsletter, intenções de doação (e-mail cifrado e hash), cobranças, eventos de webhook, auditoria e registros de consentimento. Não existe rota de descadastro da newsletter.
-* **Status:** limitação conhecida e **decisão pendente** (R1). Nenhum prazo foi definido nem implementado. Ver [Retenção por tabela](../security/lgpd-compliance.md#3-retencao-comportamento-atual-por-tabela).
+### RN-002-B: Retenção dos demais conjuntos
+* **Situação implementada (21/11/2026):** newsletter pendente 7 dias e cancelada 30 dias (só o hash permanece), `audit_events` 1 ano, webhooks concluídos 1 ano. **Não expiram:** inscrições confirmadas da newsletter, intenções de doação e cobranças (só existem com o gateway ligado) e registros de consentimento.
+* **Status:** prazos adotados pela coordenação; R-RET-2 (doações) pendente até a escolha do gateway. Ver [Inventário de Retenção](../security/data-retention.md).
 
 ### RN-003: Restrição Estrita de Maioridade Legal (18+ Anos)
 * **Regra:** A submissão autônoma de triagem é permitida exclusivamente para indivíduos civilmente capazes (maiores de 18 anos).
