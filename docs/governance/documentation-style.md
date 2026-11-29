@@ -42,6 +42,12 @@ reversão · 8. Manutenção · 9. Governança.
 - Uma ADR aprovada **não é reescrita**: decisões novas geram ADR nova, e a antiga recebe o status
   *Substituído* com link para a sucessora.
 
+## Referências ao código
+
+- Links para o código usam **permalinks** (commit fixo). Cada página que os usa deve declarar a **baseline** e a data (`backend ca9737f`, `frontend 4a08dfc`, de 07/11/2026).
+- Ao conferir uma afirmação contra o código mais novo, cite o commit conferido na própria página (em 29/11/2026: backend `a9fc9bf`, frontend `760e3e5`) e só então troque o permalink; **não** troque o permalink sem reler o trecho, porque as linhas mudam.
+- Conteúdo histórico (planos, relatórios) deve vir datado e não pode ser lido como estado atual.
+
 ## Antes de abrir o PR
 
 ```bash
