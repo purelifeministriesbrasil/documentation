@@ -409,5 +409,5 @@ Executada em **21/11/2026**, com a zona ativa:
 - **Painel pastoral**: a leitura de dados cifrados é feita pela CLI auditada `scripts/pastoral-inbox.mjs`; um
   painel web (ex.: protegido por Cloudflare Access) é evolução recomendada.
 - **Publicação do site**: o deploy automático existe no workflow do `frontend` (seção 8.1); depende do segredo `CLOUDFLARE_API_TOKEN`, cuja configuração não foi verificada.
-- **Wrangler 3**: o repositório usa Wrangler 3; localmente o runtime cai para `compatibility_date` 2025-07-18.
+- **Wrangler**: o backend usa o Wrangler 4 do lockfile (`pnpm exec wrangler`); o job `deploy` do frontend ainda usa `npx --yes wrangler@3.114.0` (P4-OPS-001b).
   Atualizar para Wrangler 4 é recomendado em uma mudança dedicada.
