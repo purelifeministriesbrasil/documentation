@@ -121,6 +121,54 @@ binding presente, a API usa a conexão do Hyperdrive; sem ele, usa o segredo `DA
 **Verificação**: depois da etapa 7, `POST /api/forms/newsletter/confirm` com um token inexistente responde
 `410` em menos de 1 s (a consulta passou pelo banco).
 
+### 3.1 Cache de consultas do Hyperdrive (P5-REL-002, decisão pendente)
+
+!!! warning "Alteração de produção: não executar sem janela autorizada"
+    Esta seção **prepara** a mudança. Nada foi alterado em produção por este documento. A decisão está no [ADR-012](../adrs/ADR-012-hyperdrive-sem-cache-de-consultas.md) (Proposto).
+
+**Estado observado** (somente leitura, `wrangler hyperdrive get` com o Wrangler 4.162.0 do `backend`, em 29/11/2026 03:55 UTC): configuração `purelife-db` com `"caching": { "disabled": false }`; `max_age` e `stale_while_revalidate` **não** estão definidos, logo valem os padrões da Cloudflare (60 s e 15 s, segundo a [documentação do Hyperdrive](https://developers.cloudflare.com/hyperdrive/concepts/query-caching/)). Nenhum arquivo do `backend` define `caching`.
+
+**Por que importa** (fatos da documentação da Cloudflare): o Hyperdrive **não invalida** o cache quando a aplicação grava; um `SELECT` parametrizado igual pode devolver o resultado antigo por até `max_age` e, na janela `stale_while_revalidate`, por mais alguns segundos.
+
+**Onde o código lê depois de gravar** (`backend` `a9fc9bf`):
+
+| Caminho | Leitura | Dentro de transação? | Efeito possível com cache |
+|---|---|---|---|
+| `infrastructure/db/idempotency.ts:54` | `SELECT` do evento após o `INSERT … ON CONFLICT` não alterar linha | **Não** | Pode devolver estado antigo (por exemplo `processing` já concluído): a API responde `409` em vez de `200 duplicate`, e o provedor reenvia. É **inferência** do código e da documentação; **não foi reproduzida em produção** |
+| `contact-repository.ts`, `unit-of-work.ts`, `donation-repository.ts` (reencontrar o vencedor da chave) | `SELECT` após `INSERT … onConflictDoNothing` | Sim, em `db.transaction` | **Não extrapolado**: a documentação consultada não diz como o Hyperdrive trata consultas dentro de transações. Verificar no teste abaixo |
+
+**Mudança proposta** (aguarda aprovação do responsável Cloudflare/infra e janela):
+
+```bash
+cd backend
+pnpm exec wrangler hyperdrive get 9194030c37b94749ba819e8428d40edf          # antes: "disabled": false
+pnpm exec wrangler hyperdrive update 9194030c37b94749ba819e8428d40edf --caching-disabled
+pnpm exec wrangler hyperdrive get 9194030c37b94749ba819e8428d40edf          # depois: "disabled": true
+```
+
+A configuração do `wrangler.toml` não muda (o `id` é o mesmo). A mudança vale para as próximas conexões; o pool e a conexão rápida do Hyperdrive continuam funcionando sem cache.
+
+**Validação depois da mudança**
+
+1. **Retentativa idempotente**: envie duas vezes, em poucos segundos, a mesma requisição com o **mesmo** `Idempotency-Key` (UUID novo) para `POST /api/forms/contato` em ambiente de teste/integração (com Turnstile de teste), e confirme que as duas respostas trazem o **mesmo** código de referência e que há **uma** linha em `contact_submissions`. Para o webhook, reenvie o mesmo `id` de evento: esperado `200 {"duplicate":true}` após o primeiro `200`.
+2. **Suíte de integração**: `pnpm test` no `backend` com `TEST_DATABASE_URL` apontando para um banco **descartável** (os casos que exigem banco são pulados sem ela). Esses testes usam conexão direta, então **não exercitam o Hyperdrive**: não substituem o passo 1 contra o Worker real.
+3. **Latência**: meça antes e depois com a mesma chamada que a verificação da etapa 3 já usa (token inexistente → `410`), quatro vezes cada (o limite da rota é de 5 requisições por 60 s por IP):
+
+    ```bash
+    for i in 1 2 3 4; do
+      curl -s -o /dev/null -w "%{http_code} %{time_total}s\n" -X POST \
+        -H "Origin: https://purelifeministriesbrasil.org" -H "Content-Type: application/json" \
+        --data '{"token":"AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA"}' \
+        https://api.purelifeministriesbrasil.org/api/forms/newsletter/confirm
+      sleep 2
+    done
+    ```
+
+    Registre as medianas aqui, com data. Em 29/11/2026, **antes** da mudança, uma única chamada deste comando respondeu `410` em 1,02 s (amostra de 1, só para validar o comando; não é mediana). Sem cache, as consultas voltam a ir ao Neon; a latência por consulta pode subir. **Medidas "antes" e "depois": pendentes** (não executadas).
+4. **Observação contínua**: depois da mudança, acompanhe por alguns dias `webhook.*` e erros 5xx nos logs do Worker (`observability` está habilitado em `wrangler.toml`).
+
+**Rollback**: `pnpm exec wrangler hyperdrive update 9194030c37b94749ba819e8428d40edf --caching-disabled=false --max-age=60 --swr=15` (a ajuda do Wrangler 4.162.0 lista `--caching-disabled`, `--max-age` e `--swr`; a forma `=false` **não foi testada**, porque não alteramos produção). Se o comando recusar, recrie a configuração pela documentação da Cloudflare e atualize o `id` em `wrangler.toml`.
+
 ---
 
 ## 4. Cloudflare: Turnstile
