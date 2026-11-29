@@ -21,8 +21,7 @@ pnpm run deploy
 
 Verificação: envie uma triagem de teste e confirme `key_version = 2` no banco.
 
-**Quando a chave antiga pode ser removida**: triagens e contatos são expurgados após 180 dias, mas e-mails de
-newsletter e de doadores **não expiram**. Mantenha `TRIAGE_KEY_V1` no Worker e no cofre enquanto existir qualquer
+**Quando a chave antiga pode ser removida**: triagens e contatos são expurgados após 180 dias e newsletters pendentes ou canceladas em 7 e 30 dias, mas inscrições **confirmadas** da newsletter e e-mails de doadores **não expiram**. Mantenha `TRIAGE_KEY_V1` no Worker e no cofre enquanto existir qualquer
 linha com `key_version = 1`:
 
 ```sql
@@ -49,7 +48,8 @@ de exposição; nesse cenário, recalcule os hashes decifrando os e-mails (scrip
 | `DATABASE_URL` / Hyperdrive | Neon → *Branches → main → Roles → Reset password* | `wrangler hyperdrive update 9194030c37b94749ba819e8428d40edf --connection-string="<URL direta nova>"`, `wrangler secret put DATABASE_URL` (URL *pooled* nova), atualize `backend/.env` e o cofre |
 | `TURNSTILE_SECRET_KEY` | Cloudflare → Turnstile → widget → *Rotate secret* | `wrangler secret put TURNSTILE_SECRET_KEY` |
 | `RESEND_API_KEY` | Resend → API Keys | Crie a nova, publique com `wrangler secret put`, depois revogue a antiga |
-| `ASAAS_API_KEY` / `ASAAS_WEBHOOK_SECRET` | Asaas → Integrações | Atualize o token no cadastro do webhook **e** no Worker na mesma janela |
+| `ASAAS_API_KEY` | Asaas → Integrações | Publique com `wrangler secret put ASAAS_API_KEY` e revogue a antiga |
+| `ASAAS_WEBHOOK_SECRET` | Gerado por nós (cofre); cadastrado no webhook do Asaas | Procedimento completo, com janela, verificação e rollback: [Rotação do Token do Webhook do Asaas](asaas-webhook-token.md) |
 | `MERCADOPAGO_*` | Mercado Pago → Suas integrações | Renove credenciais / assinatura secreta e publique no Worker |
 
 `wrangler secret put` publica uma nova versão do Worker imediatamente; não é preciso `pnpm run deploy`.
