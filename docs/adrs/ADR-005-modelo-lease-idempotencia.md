@@ -1,6 +1,6 @@
 # ADR-005: Modelo de Lease Atômico para Idempotência de Webhooks
 
-- **Status**: Aprovado
+- **Status**: Aprovado (a seção de consequências foi corrigida pelo [ADR-011](ADR-011-garantias-reais-idempotencia-webhooks.md))
 - **Data**: 2026-09-24
 - **Decisores**: Equipe de Engenharia Pure Life Ministries Brasil
 

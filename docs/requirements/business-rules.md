@@ -23,9 +23,9 @@ Conjunto de diretrizes mandatórias que orientam o tratamento de dados, limites 
 * **Regra:** Mensagens do formulário de contato institucional são retidas por 180 dias a partir do envio.
 * **Aplicação:** Mesmo cron da RN-002; dados de contato e mensagem são nulificados e o registro marcado `purged` (CHECK `contact_purged_clean`).
 
-### RN-002-B: Dados que Não Expiram (limitação conhecida)
-* **Situação implementada:** apenas triagens e contatos expiram. **Não expiram:** inscrições da newsletter, intenções de doação (e-mail cifrado e hash), cobranças, eventos de webhook, auditoria e registros de consentimento. Não existe rota de descadastro da newsletter.
-* **Status:** limitação conhecida e **decisão pendente** (R1). Nenhum prazo foi definido nem implementado. Ver [Retenção por tabela](../security/lgpd-compliance.md#3-retencao-comportamento-atual-por-tabela).
+### RN-002-B: Retenção dos demais conjuntos
+* **Situação implementada (21/11/2026):** newsletter pendente 7 dias e cancelada 30 dias (só o hash permanece), `audit_events` 1 ano, webhooks concluídos 1 ano. **Não expiram:** inscrições confirmadas da newsletter, intenções de doação e cobranças (só existem com o gateway ligado) e registros de consentimento.
+* **Status:** prazos adotados pela coordenação; R-RET-2 (doações) pendente até a escolha do gateway. Ver [Inventário de Retenção](../security/data-retention.md).
 
 ### RN-003: Restrição Estrita de Maioridade Legal (18+ Anos)
 * **Regra:** A submissão autônoma de triagem é permitida exclusivamente para indivíduos civilmente capazes (maiores de 18 anos).
@@ -37,7 +37,7 @@ Conjunto de diretrizes mandatórias que orientam o tratamento de dados, limites 
 
 ### RN-004: Idempotência de Pagamentos e Webhooks
 * **Regra:** Nenhuma notificação de confirmação de PIX pode ser processada mais de uma vez, mesmo em caso de retentativas insistentes do gateway bancário.
-* **Aplicação:** Cada evento (corpo limitado a 64 000 bytes) é registrado em `payment_webhook_events` com chave única (provedor + ID do evento) e reivindicado por um *lease* de 60 segundos (`INSERT … ON CONFLICT DO UPDATE` condicional), com no máximo 5 tentativas. Reenvios de um evento já processado respondem `200 duplicate`; com lease ativo, `409`; esgotadas as 5 tentativas o evento vai para `dead_letter` (`200` e log de erro, sem reprocessar). Uma doação `confirmed` nunca regride. A idempotência na **criação** da cobrança não vale igualmente para os dois provedores: o Asaas não recebe a `Idempotency-Key` (R2).
+* **Aplicação:** Cada evento (corpo limitado a 64 000 bytes) é registrado em `payment_webhook_events` com chave única (provedor + ID do evento) e reivindicado por um *lease* de 60 segundos (`INSERT … ON CONFLICT DO UPDATE` condicional), com no máximo 5 tentativas. Reenvios de um evento já processado respondem `200 duplicate`; com lease ativo, `409`; esgotadas as 5 tentativas o evento vai para `dead_letter` (`200` e log de erro, sem reprocessar). Uma doação `confirmed` nunca regride **pela aplicação** (máquina de estados e atualização condicional `WHERE status = <anterior>`); o **banco não impede** a regressão (a única trigger de `payment_charges` mantém `updated_at`) e o lease não tem *fencing*: um lease expirado permite que uma segunda execução reivindique o evento. Ver [ADR-011](../adrs/ADR-011-garantias-reais-idempotencia-webhooks.md). A idempotência na **criação** da cobrança não vale igualmente para os dois provedores: o Asaas não recebe a `Idempotency-Key` (R2).
 
 ### RN-005: Limite Rígido de Submissão de Payload
 * **Regra:** Para mitigar ataques de negação de serviço e sobrecarga de memória, todas as submissões públicas possuem limite máximo inegociável de tamanho:
