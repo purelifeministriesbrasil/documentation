@@ -53,6 +53,8 @@ No pipeline, os valores vêm do workflow [`ci.yml`](https://github.com/purelifem
 | `TRIAGE_KEY_CURRENT_VERSION` | `1` | Versão de chave usada para novas cifras |
 | `EMAIL_FROM` | `Pure Life Ministries Brasil <nao-responda@purelifeministriesbrasil.org>` | Remetente |
 | `STAFF_NOTIFICATION_EMAIL` | `purelifeministriesbrasil1986@gmail.com` | Recebe avisos (sem dados pessoais) |
+| `NEWSLETTER_DAILY_CAP` | `80` | Teto global de e-mails de confirmação da newsletter por janela móvel de 24 h (inteiro de 1 a 1000; padrão 80). Valor inválido → 503 |
+| `TURNSTILE_ALLOWED_HOSTNAMES` | (não definido) | Hostnames extras (ex.: `www.purelifeministriesbrasil.org`) aceitos na resposta do Turnstile, separados por vírgula; o de `PUBLIC_SITE_ORIGIN` sempre vale. Só nome de host (sem esquema, porta ou caminho); valor inválido → 503 |
 | `ASAAS_API_BASE_URL` | `https://api.asaas.com/v3` | Sandbox: `https://api-sandbox.asaas.com/v3`. Após backend#16 é **obrigatório** com `PAYMENT_PROVIDER=asaas` (sem padrão; ausente → 503) |
 
 ## 3. Backend Worker — bindings
@@ -71,6 +73,7 @@ No pipeline, os valores vêm do workflow [`ci.yml`](https://github.com/purelifem
 | `HASH_PEPPER` | sim | `openssl rand -base64 32` (≥ 32 bytes) |
 | `TURNSTILE_SECRET_KEY` | sim | Cloudflare → Turnstile → widget |
 | `RESEND_API_KEY` | newsletter (com `EMAIL_FROM` e `STAFF_NOTIFICATION_EMAIL`) | Resend → API Keys (*Sending access*). Sem o trio completo, triagem/contato funcionam sem aviso à equipe e a newsletter responde 503 |
+| `RESEND_NEWSLETTER_API_KEY` | opcional | Chave exclusiva das mensagens públicas da newsletter; ausente, usa `RESEND_API_KEY`. A cota do Resend é por conta: isolar de fato os avisos internos exige outra conta ou plano |
 | `ASAAS_API_KEY` | se Asaas | Asaas → Integrações → API |
 | `ASAAS_WEBHOOK_SECRET` | se Asaas | Valor aleatório definido por você no cadastro do webhook |
 | `ASAAS_DONATION_CUSTOMER_ID` | se Asaas | ID `cus_…` do cliente “Doador Anônimo” |

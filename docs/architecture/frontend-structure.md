@@ -30,7 +30,7 @@ As 18 saídas são exigidas por [`verify-topology.mjs`](https://github.com/purel
 |---|---|
 | `components/layout/` | `Header`, `Footer`, `Navigation` (Astro) e `mobile-nav.ts` |
 | `components/home/` | Seções da Home (`Hero`, `MissionPillars`, `ProgramsSection`, `FAQPreview`, `NewsletterSection`, etc.) |
-| `components/forms/` | `TriageForm.tsx`, `ContactForm.tsx`, `Turnstile.tsx` (ilhas Preact), `NewsletterForm.astro` e `newsletter-enhance.ts` |
+| `components/forms/` | `TriageForm.tsx`, `ContactForm.tsx`, `Turnstile.tsx` (ilhas Preact), `NewsletterForm.astro` e a ilha `NewsletterSignup.tsx` |
 | `components/donations/` | `DonationForm.tsx` (PIX dinâmico) e `ManualPixDonation.tsx` (chave PIX do CNPJ) |
 | `components/ui/` | `Button`, `Container`, `SectionHeading`, `SkipLink` (Astro) e `Checkbox.tsx` |
 | `components/conference/` | `ConferenceHero` (cabeçalho de `/conferencia/`) e `ConferenceThemeCard` (cartão do tema, também usado na Home) |

@@ -53,7 +53,7 @@ Resultados abaixo foram **executados contra o Zod real** do backend durante esta
 | Triagem | mesma entrada com o campo extra `extra: 1` | **rejeitada** (`z.strictObject`) |
 | Triagem | `isAdult:false`, nome de 1 caractere, e-mail `"x"` | rejeitada: "Este formulário é destinado a maiores de 18 anos.", nome curto, e-mail inválido |
 | Contato | mensagem `"Oi"` | rejeitada: "Mensagem deve ter pelo menos 10 caracteres" |
-| Newsletter | sem `turnstileToken` (fallback sem JavaScript) | válida |
+| Newsletter | sem `turnstileToken` | **rejeitada** (campo obrigatório; a API responde `400 turnstile_required`) |
 | Newsletter | `website: "http://spam"` (honeypot preenchido) | rejeitada: "Campo de segurança inválido" |
 | Doação | `amountCents: 5000, frequency:"one_time", turnstileToken` | válida |
 | Doação | `amountCents: 100` | rejeitada: "Valor mínimo de R$ 5,00." |
