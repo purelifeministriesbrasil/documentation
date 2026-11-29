@@ -176,6 +176,7 @@ nav:
           - Observabilidade & Monitoramento: operations/observability.md
           - Hardening do Banco: operations/database-hardening.md
           - Migração do Site Antigo: operations/legacy-migration.md
+          - Descarte do Backup Legado (WordPress): operations/wordpress-backup-disposal.md
       - Qualidade & DevOps:
           - Testes e CI/CD: quality/testing-and-cicd.md
           - Dependências, Segurança Contínua e Releases: quality/dependency-updates.md
