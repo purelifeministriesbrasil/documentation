@@ -15,7 +15,7 @@ repositórios `frontend` e `backend`. Os valores exibidos no site (preços, cont
 * **Saída:** código de referência único no formato `PLM-XXXX-XXXX`.
 
 ### RF-002: Verificação Anti-Bot na Borda
-* **Descrição:** Triagem, contato e doação são protegidos pelo Cloudflare Turnstile, sem captchas intrusivos. **Newsletter:** o formulário do `frontend` exige o Turnstile (só com JavaScript; `frontend#53`, mesclado em 29/11/2026), mas o servidor só verifica o token **se ele vier**: um POST direto à API, sem token, ainda é aceito (honeypot, `Origin`, cooldown e rate limit continuam sendo a proteção nesse caso). Tornar o token obrigatório no servidor está em `backend#49` (aberto).
+* **Descrição:** Triagem, contato e doação são protegidos pelo Cloudflare Turnstile, sem captchas intrusivos. **Newsletter:** o token é **obrigatório no servidor** e verificado antes de qualquer gravação ou envio (`backend#49`, mesclado em 29/11/2026): sem token a API responde `400 turnstile_required`, com token inválido `403 turnstile_failed`; o formulário do `frontend` exige o Turnstile e, por isso, **sem JavaScript a inscrição não é enviada**.
 * **Comportamento:** token inválido ou ausente é rejeitado com `403` sem tocar no banco. Em produção, as chaves de teste do Turnstile são recusadas.
 
 ### RF-003: Confirmação, Gratuidade e Acolhimento Imediato
@@ -51,7 +51,7 @@ repositórios `frontend` e `backend`. Os valores exibidos no site (preços, cont
 ### RF-008: Inscrição na Newsletter Ministerial
 * **Descrição:** Inscrição com e-mail no rodapé e na Home, com **confirmação dupla** (link enviado por e-mail para `/newsletter/confirmar/`).
 * **Validação:** e-mail válido e campo-armadilha (*honeypot*); deduplicação por HMAC do e-mail, sem guardá-lo em claro; funciona também sem JavaScript.
-* **Descadastro e retenção:** link de cancelamento de uso único em cada e-mail (migration `0003`); pendentes são apagadas após 7 dias e canceladas são anonimizadas após 30 dias (migration `0004`, ver [Inventário de Retenção](../security/data-retention.md)). Inscrições **confirmadas** não expiram.
+* **Descadastro e retenção:** link de cancelamento de uso único em cada e-mail (migration `0003`); pendentes são apagadas após 7 dias e canceladas são anonimizadas após 30 dias (migration `0004`, ver [Inventário de Retenção](../security/data-retention.md)). Inscrições **confirmadas** não expiram. Envio de e-mails de confirmação limitado por um **teto global** (padrão **80 por 24 h**, `NEWSLETTER_DAILY_CAP`, máximo 1000; `backend#49`).
 
 ---
 
