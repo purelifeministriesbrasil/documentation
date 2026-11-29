@@ -40,6 +40,6 @@ Veja [Contratos Comuns](common-schema.md): telefone, e-mail, versão da polític
 1. **Double opt-in**: o e-mail recebe um link `https://purelifeministriesbrasil.org/newsletter/confirmar/#token=...`. O token fica no **fragmento** (não vai a servidores nem ao `Referer`) e a confirmação exige `POST` explícito da página — scanners de e-mail que fazem `GET` não confirmam inscrições.
 2. **Sem e-mail em claro**: deduplicação por `email_hash` (HMAC-SHA256 com `HASH_PEPPER`); o endereço fica cifrado. Apenas o SHA-256 do token é armazenado (válido por 48 h).
 3. **Anti e-mail bombing**: reenvio de confirmação para o mesmo endereço no máximo a cada 15 minutos; inscrições `bounced`/`suppressed` nunca recebem novo envio.
-4. **Honeypot** (`website`) e, quando há JavaScript disponível no formulário, Turnstile.
+4. **Honeypot** (`website`). O Turnstile é verificado **somente se o token for enviado**, e o formulário atual não o envia; torná-lo obrigatório está em `backend#49` / `frontend#53` (abertos).
 5. **Prova de consentimento**: `policy_version` e `consented_at` gravados.
 6. **Limitação conhecida (R1)**: não existe rota de descadastro nem expurgo de `newsletter_subscriptions`; o status `unsubscribed` existe no banco, mas nenhum código o grava. Ver [Controles de Privacidade](../security/lgpd-compliance.md#3-retencao-comportamento-atual-por-tabela).

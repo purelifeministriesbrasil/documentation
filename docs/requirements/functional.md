@@ -15,7 +15,7 @@ repositórios `frontend` e `backend`. Os valores exibidos no site (preços, cont
 * **Saída:** código de referência único no formato `PLM-XXXX-XXXX`.
 
 ### RF-002: Verificação Anti-Bot na Borda
-* **Descrição:** Triagem, contato, doação e newsletter (com JavaScript) são protegidos pelo Cloudflare Turnstile, sem captchas intrusivos.
+* **Descrição:** Triagem, contato e doação são protegidos pelo Cloudflare Turnstile, sem captchas intrusivos. **Newsletter:** o servidor só verifica o token **se ele vier**, e o formulário atual **não o envia**; a inscrição se apoia em honeypot, `Origin`, cooldown e rate limit. Turnstile obrigatório na newsletter está em `backend#49` / `frontend#53` (abertos, não mesclados).
 * **Comportamento:** token inválido ou ausente é rejeitado com `403` sem tocar no banco. Em produção, as chaves de teste do Turnstile são recusadas.
 
 ### RF-003: Confirmação, Gratuidade e Acolhimento Imediato

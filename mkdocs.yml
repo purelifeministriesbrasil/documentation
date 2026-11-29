@@ -145,6 +145,7 @@ nav:
           - ADR-007 — Cloudflare Pages & Contas Institucionais: adrs/ADR-007-cloudflare-pages-contas-institucionais.md
           - ADR-008 — Neon Postgres & Hyperdrive: adrs/ADR-008-neon-hyperdrive.md
           - ADR-009 — Performance (Preact, zod/mini, imagens): adrs/ADR-009-performance-ilhas-preact-imagens.md
+          - ADR-011 — Garantias reais da idempotência de webhooks: adrs/ADR-011-garantias-reais-idempotencia-webhooks.md
   - Segurança & LGPD:
       - Modelagem de Ameaças: security/threat-model.md
       - Controles de Privacidade (LGPD): security/lgpd-compliance.md

@@ -17,6 +17,7 @@ Os **Architecture Decision Records (ADRs)** capturam as decisões arquiteturais 
 | [**ADR-007**](ADR-007-cloudflare-pages-contas-institucionais.md) | Frontend no Cloudflare Pages e migração para contas institucionais | **Aprovado** | 2026-10-13 |
 | [**ADR-008**](ADR-008-neon-hyperdrive.md) | Banco no Neon Postgres com Cloudflare Hyperdrive | **Aprovado** | 2026-10-28 |
 | [**ADR-009**](ADR-009-performance-ilhas-preact-imagens.md) | Performance: ilhas em Preact, `zod/mini` e imagens responsivas | **Aprovado** | 2026-10-15 |
+| [**ADR-011**](ADR-011-garantias-reais-idempotencia-webhooks.md) | Garantias reais da idempotência de webhooks (corrige as consequências do ADR-005) | **Proposto** | 2026-11-29 |
 
 ---
 
@@ -29,6 +30,7 @@ Os **Architecture Decision Records (ADRs)** capturam as decisões arquiteturais 
 | ADR-006 | Parcialmente substituído: Workers, Hono, Drizzle e `postgres.js` continuam vigentes |
 | ADR-009 | Complementa o ADR-001 (Preact, `zod/mini`, imagens) |
 | ADR-004, ADR-005 | Vigentes; valores de implementação anotados em cada registro |
+| ADR-011 | Corrige as consequências do ADR-005 (duplicidade é possível e neutralizada, não inexistente) |
 
 ## Estrutura Padrão de um ADR
 
