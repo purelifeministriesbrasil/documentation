@@ -64,6 +64,50 @@ O limite da Cloudflare **complementa** o do Worker (`RATE_LIMIT_MODE = "enforce"
 `[[ratelimits]]`): o do Worker conta por endpoint; o da borda corta rajadas antes de chegarem ao Worker. No
 plano Free só existe **uma** regra de rate limiting e o período fixo é 10 s.
 
+### 3.1 HTTP → HTTPS na API e HSTS (P4-OPS-008, correção pendente)
+
+!!! warning "Alteração na zona Cloudflare: não aplicada por este documento"
+    A mudança abaixo é feita por quem administra a zona (sem credencial de zona nesta sessão). O estado atual está medido; o estado final só pode ser marcado depois de repetir a verificação.
+
+**Estado medido em 29/11/2026 (≈ 03:58 UTC, `curl` a partir de uma máquina da equipe)**
+
+| Verificação | Resultado |
+|---|---|
+| `GET http://api.purelifeministriesbrasil.org/health` | `200`, **sem redirect** (também nas portas 8080, 8880, 2052, 2082, 2086 e 2095) |
+| `POST http://api.purelifeministriesbrasil.org/api/forms/newsletter/confirm` (token inexistente, nenhuma escrita) | `410`: a API **processou** a requisição por HTTP, em vez de redirecionar |
+| `GET https://api.purelifeministriesbrasil.org/health` | `200` |
+| HSTS em `https://api…` | `max-age=15552000; includeSubDomains` (180 dias; o Hono `secureHeaders` emite esse valor — inferência pelo código, o header foi observado) |
+| HSTS em `https://purelifeministriesbrasil.org` | `max-age=31536000; includeSubDomains` |
+| `http://purelifeministriesbrasil.org/` e `https://www…` | `301` para `https://purelifeministriesbrasil.org/`; `https://www…` **não** envia HSTS |
+| HSTS preload | não configurado |
+
+O HSTS do apex, com `includeSubDomains`, cobre `api.` **nos navegadores que já visitaram o apex por HTTPS**; a API também emite o seu. O HSTS **não** protege clientes que não são navegadores nem o primeiro acesso: por isso o redirect é necessário.
+
+**Mudança proposta** (Cloudflare, zona `purelifeministriesbrasil.org`):
+
+1. *SSL/TLS → Edge Certificates → **Always Use HTTPS** → ligado* (o modo de criptografia não pode estar em **Off**; ver a [documentação](https://developers.cloudflare.com/ssl/edge-certificates/additional-options/always-use-https/)). A opção redireciona `http` para `https` em **todos** os hosts da zona e **não** é só da API.
+2. A documentação da Cloudflare **não diz** se o redirect cobre as portas HTTP não padrão (8080, 8880, 2052, 2082, 2086, 2095); a Cloudflare as proxia por padrão ([portas](https://developers.cloudflare.com/fundamentals/reference/network-ports/)). **Teste cada porta depois da mudança.** Bloquear portas fora de 80/443 usa a regra do WAF *Anomaly:Port – Non Standard Port*, que a documentação cita para planos **pagos**; esta zona está no plano Free, então essa regra **provavelmente não está disponível** (a confirmar no painel). Se alguma porta continuar respondendo `200` por HTTP, registre como risco aceito ou como pendência.
+3. Não mexer no HSTS agora; `preload` fica como decisão futura (exige `max-age` ≥ 1 ano e é difícil de reverter).
+
+**Verificação depois da mudança** (todas devem passar; guarde a saída com data):
+
+```bash
+for p in 80 8080 8880 2052 2082 2086 2095; do
+  echo -n "porta $p: "; curl -s -o /dev/null -w "%{http_code} %{redirect_url}\n" --max-time 8 "http://api.purelifeministriesbrasil.org:$p/health"
+done                                                          # esperado: 301/308 para https://…
+curl -s -o /dev/null -w "%{http_code}\n" -X POST -H "Origin: https://purelifeministriesbrasil.org" -H "Content-Type: application/json" \
+  --data '{"token":"AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA"}' http://api.purelifeministriesbrasil.org/api/forms/newsletter/confirm
+                                                              # esperado: 301/308, NUNCA 410 (a API não pode processar por HTTP)
+curl -sI https://api.purelifeministriesbrasil.org/health | grep -i -E "^HTTP|strict-transport"   # 200 e HSTS
+curl -s -o /dev/null -w "%{http_code}\n" https://api.purelifeministriesbrasil.org/health          # 200
+```
+
+Um redirect `301/308` de um `POST` faz muitos clientes repetirem como `GET`; isso é aceitável aqui, porque nenhum cliente legítimo usa HTTP (o site e o webhook do Asaas usam `https://`).
+
+**Rollback**: desligar **Always Use HTTPS** no mesmo painel (efeito imediato) e repetir a verificação. Risco conhecido: um cliente que chame a API por `http://` passa a receber redirect; o frontend e o webhook usam `https://`.
+
+**Critérios da issue ainda abertos**: redirect observado em todas as portas aplicáveis; nenhuma submissão aceita por HTTP (hoje **falha**, ver o `POST` acima); HTTPS funcional depois da mudança. Marque cada um apenas com a saída real.
+
 ## 4. Verificação rápida
 
 ```bash
@@ -72,3 +116,35 @@ curl -sI https://www.purelifeministriesbrasil.org/sobre/    # 301 para https://p
 curl -sI https://api.purelifeministriesbrasil.org/          # 302 para o site (a raiz da API redireciona ao site)
 ./go-live-final.sh verify                                    # 7 verificações sem alterar dados
 ```
+
+## 5. Web Analytics da zona (P4-OPS-002, correção pendente)
+
+!!! warning "Alteração na zona Cloudflare: não aplicada por este documento"
+    **Decisão registrada em 29/11/2026 (coordenação do projeto, em conversa com a engenharia): desligar** a injeção do Web Analytics. O toggle é alterado por quem administra a zona; a issue só fecha depois da verificação abaixo.
+
+**Estado medido em 29/11/2026 (≈ 12:38 UTC)**
+
+| Verificação | Resultado |
+|---|---|
+| `curl` **sem** User-Agent de navegador em `/`, `/triagem/`, `/contato/`, `/politica-de-privacidade/` | 0 referências a `cloudflareinsights` — **resultado enganoso**: a injeção só ocorre para clientes que se apresentam como navegador |
+| `curl -A "<User-Agent de navegador>" -H "Accept: text/html"` em `/` e `/contato/` | **1 referência** em cada: `<script src="https://static.cloudflareinsights.com/beacon.min.js/…">` (token do beacon omitido aqui) |
+| CSP do site | `script-src` e `connect-src` **não** incluem `cloudflareinsights.com`; o navegador **bloqueia** o beacon (comportamento desejado enquanto a decisão não é aplicada) |
+| Política de Privacidade (`frontend` main) | Não menciona Web Analytics; a afirmação "sem rastreamento" está em revisão em `frontend#54` |
+
+**Como desligar** (documentação da Cloudflare, [Web Analytics — Get started](https://developers.cloudflare.com/web-analytics/get-started/)): no painel, **Web Analytics → Manage site** do hostname → trocar a configuração automática para **Disable** ("o snippet não será injetado"). As outras opções (excluir visitantes da UE; instalar o snippet manualmente) não atendem à decisão. O toggle exato na conta/zona **não foi localizado nesta sessão** (sem acesso ao painel); se o site não aparecer em *Web Analytics*, procure também o *Browser Insights/RUM* da zona e o *Metrics* do projeto Pages `purelife-site`.
+
+!!! danger "Não afrouxar a CSP"
+    A CSP **não** deve ganhar `static.cloudflareinsights.com` (`script-src`) nem `cloudflareinsights.com` (`connect-src`) para "fazer o beacon funcionar". Se a decisão mudar para **manter**, a ordem é: política de privacidade (cookies/terceiros) primeiro, ajuste mínimo da CSP depois, com PR no `frontend`.
+
+**Verificação depois da mudança** (o toggle pode levar minutos; o HTML pode estar em cache da borda):
+
+```bash
+UA="Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/130.0 Safari/537.36"
+for p in / /triagem/ /contato/ /politica-de-privacidade/; do
+  echo -n "$p: "; curl -s -A "$UA" -H "Accept: text/html" "https://purelifeministriesbrasil.org$p" | grep -c -i -E "cloudflareinsights|data-cf-beacon"
+done                                    # esperado: 0 em todas
+```
+
+Confirme também, no console de um navegador real com a aba *Network*, que **não há** requisição a `cloudflareinsights.com`, e que a CSP não mudou (`curl -sI` e comparar a diretiva `script-src`).
+
+**Critérios da issue**: decisão do responsável **registrada** (acima); requisições ao beacon coerentes com "desligado" (**ainda não**: o beacon é injetado); política e CSP coerentes (a CSP já não permite o beacon; a política não declara analytics, o que fica coerente **depois** de desligar); `script-src`/`connect-src` não ampliados (verdadeiro hoje).

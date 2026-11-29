@@ -30,7 +30,7 @@ Parâmetros arquiteturais de segurança, desempenho, disponibilidade e usabilida
 * **Política:** O banco não tem API pública de dados; somente a API (Worker), por meio do Hyperdrive, lê e grava. As roles públicas `anon`/`authenticated`, quando existem, não têm nenhum privilégio. Ver [Hardening do Banco](../operations/database-hardening.md).
 
 ### RNF-004: Criptografia em Trânsito e em Repouso
-* **Em Trânsito:** HTTPS obrigatório com HSTS (`max-age=31536000; includeSubDomains`); conexões com o banco com `sslmode=require`.
+* **Em Trânsito:** HTTPS com HSTS (`max-age=31536000; includeSubDomains`) no site; a API também precisa redirecionar HTTP→HTTPS ("Always Use HTTPS" na zona — ver P4-OPS-008); conexões com o banco com `sslmode=require`.
 * **Em Repouso:** Criptografia de campo AES-256-GCM com Dados Associados Autenticados (AAD) vinculados a `entidade:id:campo:versão`.
 
 ---

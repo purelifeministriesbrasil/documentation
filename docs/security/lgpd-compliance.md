@@ -32,15 +32,15 @@ Esta página registra **controles técnicos implementados** e o que ainda depend
 | Tabela | Dados pessoais | Prazo / mecanismo implementado | Situação |
 |---|---|---|---|
 | `triage_submissions` | Contato e relato cifrados, código, programa, canal | `retention_until` = envio + **180 dias**; cron diário `0 3 * * *` (03:00 UTC, 00:00 em Brasília) nulifica código, programa, canal, ciphertexts, IVs e versão e marca `purged`. Independe do status. `created_month` permanece | Implementado |
-| `contact_submissions` | Contato e mensagem cifrados, código | Idem, 180 dias. `subject` fica em claro e **não é nulificado** pelo expurgo | Implementado (ver limitação do assunto) |
+| `contact_submissions` | Contato e mensagem cifrados, código | Idem, 180 dias; no expurgo o `subject` vira `[removido]` | Implementado |
 | `triage_consents`, `contact_consents` | Sem PII direta (finalidade, versão, rota, datas) | **Não são removidos** no expurgo; `revoked_at` existe mas nenhum código o preenche | Decisão pendente |
-| `newsletter_subscriptions` | E-mail cifrado + HMAC | **Sem prazo e sem rota de descadastro.** O status `unsubscribed` existe no CHECK e é tratado na reinscrição, mas nada o grava | **Limitação conhecida / decisão pendente** |
+| `newsletter_subscriptions` | E-mail cifrado + HMAC | Pendentes apagadas após 7 dias; canceladas anonimizadas após 30 dias (fica só o hash); descadastro por link de uso único | Implementado (0003/0004) |
 | `donation_intents` | `donor_email_hash`, `donor_email_cipher` (opcionais) | **Sem expurgo** | **Limitação conhecida / decisão pendente** |
 | `payment_charges` | Sem PII; payload PIX | **Sem expurgo** (obrigações contábeis a definir pela organização) | Decisão pendente |
-| `payment_webhook_events` | Sem PII (IDs do provedor) | **Sem expurgo** | **Limitação conhecida / decisão pendente** |
-| `audit_events` | Operador (e-mail em `actor`), motivo, IDs | **Sem expurgo**; `ip_hash` existe mas não é preenchido | **Limitação conhecida / decisão pendente** |
+| `payment_webhook_events` | Sem PII (IDs do provedor) | Concluídos (`processed`, `ignored`, `dead_letter`) apagados após 1 ano | Implementado (0004) |
+| `audit_events` | Operador (e-mail em `actor`), motivo, IDs | Apagados após 1 ano; `ip_hash` existe mas não é preenchido | Implementado (0004) |
 
-Nenhum prazo adicional foi definido ou implementado nesta documentação.
+Prazos de newsletter, auditoria e webhooks adotados em 21/11/2026 ([Inventário de Retenção](data-retention.md)).
 
 ### Detalhes do expurgo
 
@@ -52,7 +52,7 @@ Nenhum prazo adicional foi definido ou implementado nesta documentação.
 | Ordem | Triagens primeiro, depois contatos, na mesma execução |
 | Garantia no banco | CHECK `triage_purged_clean` e `contact_purged_clean` |
 | Logs | `cron.purge_completed` (só contagens), `cron.purge_failed`, `cron.purge_skipped` |
-| Falha parcial | Uma exceção no expurgo de triagens interrompe a execução **antes** dos contatos; a próxima execução reprocessa. Não há alerta configurado além do log |
+| Falha parcial | Etapas independentes (triagem, contatos, newsletter, housekeeping); a falha de uma não bloqueia as outras e gera e-mail à equipe (sem PII, no máximo um a cada 3 dias por etapa) |
 
 ## 4. Direitos do titular
 
