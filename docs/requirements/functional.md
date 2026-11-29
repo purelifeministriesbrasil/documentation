@@ -51,7 +51,7 @@ repositórios `frontend` e `backend`. Os valores exibidos no site (preços, cont
 ### RF-008: Inscrição na Newsletter Ministerial
 * **Descrição:** Inscrição com e-mail no rodapé e na Home, com **confirmação dupla** (link enviado por e-mail para `/newsletter/confirmar/`).
 * **Validação:** e-mail válido e campo-armadilha (*honeypot*); deduplicação por HMAC do e-mail, sem guardá-lo em claro; funciona também sem JavaScript.
-* **Limitação conhecida (R1):** **não há descadastro** (nem rota, nem link de cancelamento) e as inscrições não expiram. O status `unsubscribed` existe no banco, mas nenhum código o grava. Decisão pendente do encarregado e da liderança; ver [Controles de Privacidade](../security/lgpd-compliance.md#3-retencao-comportamento-atual-por-tabela).
+* **Descadastro e retenção:** link de cancelamento de uso único em cada e-mail (migration `0003`); pendentes são apagadas após 7 dias e canceladas são anonimizadas após 30 dias (migration `0004`, ver [Inventário de Retenção](../security/data-retention.md)). Inscrições **confirmadas** não expiram.
 
 ---
 

@@ -11,7 +11,7 @@ copyright: "© 2026 Pure Life Ministries Brasil — Liderando Cristãos à Purez
 theme:
   name: material
   language: pt-BR
-  logo: assets/images/PLM_Logo-header.png
+  logo: assets/images/PLM_Logo-header.webp
   favicon: assets/images/favicon.png
   icon:
     repo: fontawesome/brands/github
@@ -145,6 +145,7 @@ nav:
           - ADR-007 — Cloudflare Pages & Contas Institucionais: adrs/ADR-007-cloudflare-pages-contas-institucionais.md
           - ADR-008 — Neon Postgres & Hyperdrive: adrs/ADR-008-neon-hyperdrive.md
           - ADR-009 — Performance (Preact, zod/mini, imagens): adrs/ADR-009-performance-ilhas-preact-imagens.md
+          - ADR-010 — Dependências reproduzíveis e migração do MkDocs: adrs/ADR-010-dependencias-reproduziveis-mkdocs.md
           - ADR-011 — Garantias reais da idempotência de webhooks: adrs/ADR-011-garantias-reais-idempotencia-webhooks.md
   - Segurança & LGPD:
       - Modelagem de Ameaças: security/threat-model.md
@@ -173,6 +174,7 @@ nav:
           - DNS, E-mail e Borda: operations/dns-and-email.md
           - Backup & Recuperação: operations/backup-recovery.md
           - Rotação de Chaves Criptográficas: operations/key-rotation.md
+          - Rotação do Token do Webhook Asaas: operations/asaas-webhook-token.md
           - Resposta a Incidentes: operations/incident-response.md
           - Observabilidade & Monitoramento: operations/observability.md
           - Hardening do Banco: operations/database-hardening.md
