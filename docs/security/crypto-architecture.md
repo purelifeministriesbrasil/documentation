@@ -1,6 +1,6 @@
 # Arquitetura Criptográfica e Proteção em Repouso
 
-Campos sensíveis são cifrados no Worker com **AES-256-GCM** e **AAD** antes de chegarem ao banco. A decisão está no [ADR-004](../adrs/ADR-004-criptografia-aes-gcm-aad.md); esta página descreve o que o código faz. Baseline auditada: backend `ca9737f`.
+Campos sensíveis são cifrados no Worker com **AES-256-GCM** e **AAD** antes de chegarem ao banco. A decisão está no [ADR-004](../adrs/ADR-004-criptografia-aes-gcm-aad.md); esta página descreve o que o código faz. Baseline auditada: backend `ca9737f` (07/11/2026). **Desde então** `src/infrastructure/config/env.ts` e `scripts/pastoral-inbox.mjs` mudaram; os links abaixo apontam para o commit da baseline. Backend `main` em 29/11/2026: `a9fc9bf`.
 
 !!! info "Escopo da afirmação"
     Esta página descreve **controles técnicos implementados e testados**. Não é parecer jurídico nem garantia de que não existam outras falhas.
