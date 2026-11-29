@@ -42,6 +42,17 @@ reversão · 8. Manutenção · 9. Governança.
 - Uma ADR aprovada **não é reescrita**: decisões novas geram ADR nova, e a antiga recebe o status
   *Substituído* com link para a sucessora.
 
+## Imagens e logotipo
+
+- Publique cada imagem no tamanho exibido, com margem de 2× a 3× para telas de alta densidade; não publique o arquivo-mestre.
+- O logotipo do cabeçalho (`docs/assets/images/PLM_Logo-header.webp`) é exibido com 28 px de altura (≈ 23×28 px, medido no navegador em 29/11/2026) por regra de `assets/stylesheets/extra.css`. Ele é um **WebP sem perdas** de 69×84 px (3×), gerado a partir do PNG-mestre com reamostragem Lanczos.
+- Ao trocar o logotipo, mantenha a altura natural entre 56 e 84 px e confira o cabeçalho nos temas claro e escuro (o cabeçalho é escuro nos dois e o logotipo é branco).
+
+| Item (#31, 29/11/2026) | Antes | Depois |
+|---|---|---|
+| Logotipo do cabeçalho | `PLM_Logo-header.png`, PNG 131×160, 3.286 B | `PLM_Logo-header.webp`, WebP sem perdas 69×84, 1.444 B |
+| Original publicado no site | `PLM_Logo.png`, PNG 5394×6584, 309.236 B, sem referência | removido de `docs/` (continua no histórico do Git, commit `ce496b0`) |
+
 ## Antes de abrir o PR
 
 ```bash
