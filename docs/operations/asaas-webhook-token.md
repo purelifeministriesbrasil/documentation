@@ -118,7 +118,7 @@ Não revogue a versão anterior no cofre até a verificação do §5 passar. Em 
 
 ## 8. Evidência de rotação (pendente)
 
-Nenhuma rotação foi executada ainda; o gateway está desligado. Quando houver sandbox do Asaas habilitado, registre aqui, **sem o valor do token**:
+Nenhuma rotação foi executada ainda; o gateway está desligado e, em 30/11/2026, a coordenação informou que **não há sandbox do Asaas** disponível. A rotação de teste (e os campos pendentes abaixo) só pode ser feita quando houver sandbox habilitado e o gateway for ligado; registre aqui, **sem o valor do token**:
 
 | Campo | Valor |
 |---|---|
@@ -127,7 +127,7 @@ Nenhuma rotação foi executada ainda; o gateway está desligado. Quando houver 
 | Eventos com `400` durante a janela e se foram reentregues | pendente |
 | Fila do Asaas ativa após a troca (captura sem segredo) | pendente |
 | Resultado do teste com o token antigo (`400`) | pendente |
-| Revisão de operações / backend | pendente |
+| Revisão de operações / backend | **Feita em 30/11/2026 por `pedrohpsantos`** (coordenação/administrador), que declarou ter revisado o runbook em ambos os papéis. Revisão **por uma só pessoa**: não houve segundo revisor de backend. Isto não substitui a rotação de teste |
 
 ## Melhoria futura (não implementada)
 
