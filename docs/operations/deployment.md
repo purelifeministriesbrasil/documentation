@@ -290,6 +290,9 @@ O deploy usa o segredo `CLOUDFLARE_API_TOKEN` do repositório e o `concurrency` 
 !!! info "O que não foi verificado"
     A existência do segredo `CLOUDFLARE_API_TOKEN`, da variável `PUBLIC_TURNSTILE_SITE_KEY` e do *environment* `production` no GitHub, e o resultado de execuções reais do job `deploy`, **não foram verificados** nesta auditoria; o fluxo acima descreve o que o workflow declara.
 
+!!! info "Integração Git do Cloudflare Pages (conferida em 30/11/2026)"
+    No painel (*Workers e Pages → `purelife-site` → Configurações → Build*), o projeto está conectado ao repositório `purelifeministriesbrasil/frontend` (ramificação de produção `main`, comando `npm run build`, saída `dist`), mas **"Implantações automáticas: Desabilitado"** e o card do projeto mostra "Implantações pausadas". Ou seja, existe um **terceiro caminho potencial** (a integração Git), **hoje desligado**: nenhum push dispara publicação por ela. Os caminhos ativos são os do workflow do `frontend` (seção 8.1) e a publicação manual (8.2). Ligar as implantações automáticas criaria um segundo publicador em paralelo ao workflow e exige decisão explícita. Leitura somente; nada foi alterado no painel.
+
 ### 8.2 Publicação manual (contingência)
 
 A partir de um build local:
