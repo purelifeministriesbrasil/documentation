@@ -1,5 +1,8 @@
 # Rotação do Token do Webhook do Asaas
 
+!!! warning "Asaas fora de uso (decisão de 30/11/2026)"
+    A coordenação informou em 30/11/2026 que **o Asaas não será usado por enquanto**: a doação é apenas por **chave Pix**. Este runbook fica **pronto e sem rotação de teste**. **Antes de ativar o gateway**, execute a rotação de teste num sandbox do Asaas e preencha a seção 8; só então ligue `PAYMENT_PROVIDER`. A issue [#29](https://github.com/purelifeministriesbrasil/documentation/issues/29) foi encerrada como **não aplicável** (not planned), não como concluída.
+
 !!! abstract "Resumo"
     Runbook para trocar o token que autentica os webhooks do Asaas (`asaas-access-token` ↔ `ASAAS_WEBHOOK_SECRET`), em rotação **normal** e **emergencial**, e para tratar reentregas. Escrito em 29/11/2026 a partir do código do `backend` (`a9fc9bf`) e da documentação oficial do Asaas. **Revisão por operações e backend: pendente. Rotação de teste: pendente** (ver [§8](#8-evidencia-de-rotacao-pendente)).
 
@@ -118,7 +121,7 @@ Não revogue a versão anterior no cofre até a verificação do §5 passar. Em 
 
 ## 8. Evidência de rotação (pendente)
 
-Nenhuma rotação foi executada ainda; o gateway está desligado. Quando houver sandbox do Asaas habilitado, registre aqui, **sem o valor do token**:
+Nenhuma rotação foi executada ainda; o gateway está desligado e, em 30/11/2026, a coordenação informou que **não há sandbox do Asaas** disponível. A rotação de teste (e os campos pendentes abaixo) só pode ser feita quando houver sandbox habilitado e o gateway for ligado; registre aqui, **sem o valor do token**:
 
 | Campo | Valor |
 |---|---|
@@ -127,7 +130,7 @@ Nenhuma rotação foi executada ainda; o gateway está desligado. Quando houver 
 | Eventos com `400` durante a janela e se foram reentregues | pendente |
 | Fila do Asaas ativa após a troca (captura sem segredo) | pendente |
 | Resultado do teste com o token antigo (`400`) | pendente |
-| Revisão de operações / backend | pendente |
+| Revisão de operações / backend | **Feita em 30/11/2026 por `pedrohpsantos`** (coordenação/administrador), que declarou ter revisado o runbook em ambos os papéis. Revisão **por uma só pessoa**: não houve segundo revisor de backend. Isto não substitui a rotação de teste |
 
 ## Melhoria futura (não implementada)
 

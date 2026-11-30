@@ -12,10 +12,10 @@ restauração de serviços em caso de desastre.
 
 | Objetivo | Valor proposto | Situação |
 |---|---|---|
-| RPO | **Proposto em 29/11/2026: ≤ 7 dias** (dump semanal agendado, seção 3.1). Dentro da janela do plano, o histórico do Neon pode ser mais fino | **Aguarda aprovação da instituição.** Não calculado: nenhum backup agendado existe ainda |
-| RTO | **Proposto em 29/11/2026: ≤ 4 horas** (substitui a meta anterior de 1 hora, que nunca foi medida) | **Aguarda aprovação.** Nunca medido em produção; ver o ensaio sintético na seção 5 |
+| RPO | **≤ 7 dias** (dump semanal agendado, seção 3.1). Dentro da janela do plano, o histórico do Neon pode ser mais fino | **Aprovado em 30/11/2026 por `pedrohpsantos` (coordenação)**, no chat da sessão. **Não calculado:** nenhum backup agendado existe ainda |
+| RTO | **≤ 4 horas** (substitui a meta anterior de 1 hora, que nunca foi medida) | **Meta aprovada em 30/11/2026** pela mesma pessoa. **Nunca medido em produção**; ver o ensaio sintético na seção 5 |
 
-A janela de histórico do plano gratuito do Neon **não foi confirmada** em fonte oficial nesta auditoria. Consulte *Settings → Instant restore / History retention* no painel.
+**Janela de histórico do Neon, observada no painel em 30/11/2026** (*Backup & Restore* do branch `production`): plano **Free**, "restaurar de qualquer ponto nas últimas **6 horas**"; **sem snapshots agendados** ("Upgrade for schedules"). Logo, o dump semanal em GitHub Actions é o **único** backup além de 6 horas — o RPO de 7 dias depende totalmente dele.
 
 !!! note "Retenção e backups"
     Dumps e pontos de restauração podem conter registros que o expurgo diário já removeu do banco ativo. A política de retenção desses arquivos é uma decisão pendente (ver [Controles de Privacidade](../security/lgpd-compliance.md#3-retencao-comportamento-atual-por-tabela)).
@@ -50,7 +50,9 @@ armazenamento institucional com acesso restrito e apague cópias antigas conform
 ### 3.1 Backup independente e agendado (arquitetura decidida em 29/11/2026, **não implantada**)
 
 !!! warning "Estado: planejado. Nada disto está configurado"
-    Decisões da coordenação em 29/11/2026: dump **agendado no GitHub Actions** e metas **propostas** de **RPO ≤ 7 dias** e **RTO ≤ 4 horas** (a instituição ainda precisa **aprovar** os valores; eles só serão "medidos" depois de uma restauração real). Os critérios da issue #22 continuam abertos.
+    Decisões da coordenação em 29/11/2026: dump **agendado no GitHub Actions** e metas de **RPO ≤ 7 dias** e **RTO ≤ 4 horas**, **aprovadas em 30/11/2026** pela coordenação (os valores só serão "medidos" depois de uma restauração real).
+
+    **Estado dos critérios da issue #22 em 30/11/2026:** metas aprovadas ✔; backup agendado/cifrado/verificado ✘ (a coordenação **adiou** a criação do repositório privado e das chaves); restauração isolada com RTO medido ✘ (só o ensaio sintético da seção 5). A issue **continua aberta**.
 
 | Decisão | Proposta | Quem decide / pendência |
 |---|---|---|
