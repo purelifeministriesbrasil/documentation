@@ -68,7 +68,7 @@ flowchart TD
   - `ContactForm.tsx`: Formulário de contato institucional.
   - `ManualPixDonation.tsx`: Chave PIX do CNPJ com cópia e envio de comprovante (padrão).
   - `DonationForm.tsx`: PIX dinâmico pela API, ligado por `PUBLIC_ENABLE_PIX_GATEWAY=true`.
-  - `newsletter-enhance.ts`: Captação progressiva de informativos por e-mail com fallback sem JavaScript.
+  - `NewsletterSignup.tsx`: Captação de informativos por e-mail (ilha; exige JavaScript e Turnstile).
 - **Conteúdo editável**: contatos, programas, depoimentos, fotos, linha do tempo e viagem em `src/lib/site-config.ts`
   e `src/data/` ([Gestão de Conteúdo do Site](../operations/content-management.md)).
 - **Redirecionamentos**: `public/_redirects` leva os endereços do site antigo para as páginas novas (301).

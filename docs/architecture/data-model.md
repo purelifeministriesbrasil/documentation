@@ -98,6 +98,10 @@ erDiagram
         smallint bounce_count
         timestamptz suppressed_at
     }
+    newsletter_send_reservations {
+        bigint id PK
+        timestamptz reserved_at "instante da reserva de envio; sem dados pessoais"
+    }
     audit_events {
         uuid id PK
         text actor
@@ -148,6 +152,7 @@ Resumo do comportamento **implementado**. A tabela completa, os detalhes do expu
 | `contact_submissions` | Sim, 180 dias | Mesmo cron; o `subject` passa a `[removido]` |
 | `triage_consents`, `contact_consents` | Não | `revoked_at` existe, mas nenhum código o preenche |
 | `newsletter_subscriptions` | Parcial | Pendentes apagadas após 7 dias; canceladas anonimizadas após 30 dias (fica o hash; `unsubscribed_at` gravado no descadastro). **Confirmadas não expiram** |
+| `newsletter_send_reservations` | Sim, 24 h | Sem dados pessoais (só o instante). Linhas com mais de 24 h são apagadas a cada reserva; a tabela nunca passa do teto diário |
 | `donation_intents`, `payment_charges` | **Não** | Prazo contábil/fiscal a definir pela organização |
 | `payment_webhook_events` | Sim, 365 dias | Só eventos concluídos (`processed`, `ignored`, `dead_letter`) |
 | `audit_events` | Sim, 365 dias | `ip_hash` existe e não é preenchido |

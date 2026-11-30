@@ -15,8 +15,8 @@ repositórios `frontend` e `backend`. Os valores exibidos no site (preços, cont
 * **Saída:** código de referência único no formato `PLM-XXXX-XXXX`.
 
 ### RF-002: Verificação Anti-Bot na Borda
-* **Descrição:** Triagem, contato e doação são protegidos pelo Cloudflare Turnstile, sem captchas intrusivos. **Newsletter:** o token é **obrigatório no servidor** e verificado antes de qualquer gravação ou envio (`backend#49`, mesclado em 29/11/2026): sem token a API responde `400 turnstile_required`, com token inválido `403 turnstile_failed`; o formulário do `frontend` exige o Turnstile e, por isso, **sem JavaScript a inscrição não é enviada**.
-* **Comportamento:** token inválido ou ausente é rejeitado com `403` sem tocar no banco. Em produção, as chaves de teste do Turnstile são recusadas.
+* **Descrição:** Triagem, contato e doação são protegidos pelo Cloudflare Turnstile, sem captchas intrusivos. **Newsletter:** o formulário do `frontend` exige o Turnstile (só com JavaScript; `frontend#53`) e o servidor também: sem token, ou com token inválido, a API recusa antes de gravar ou enviar qualquer e-mail (`backend#49`, mesclado em 29/11/2026). Em todos os fluxos, o servidor confere ainda o `hostname` e a `action` devolvidos pelo Siteverify (`backend#55`). Um teto global de 80 confirmações por janela de 24 h protege a cota de e-mail.
+* **Comportamento:** na newsletter, uma requisição JSON sem token recebe `400 turnstile_required` e um token recusado recebe `403 turnstile_failed`, antes de qualquer gravação. O fluxo HTML está descrito no [contrato da newsletter](../schemas/newsletter-schema.md). Em produção, as chaves de teste do Turnstile são recusadas.
 
 ### RF-003: Confirmação, Gratuidade e Acolhimento Imediato
 * **Descrição:** Após o envio, o sistema exibe o código de referência e reforça o sigilo pastoral.
