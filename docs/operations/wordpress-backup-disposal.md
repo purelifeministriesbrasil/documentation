@@ -87,11 +87,30 @@ Preencha e arquive fora do repositório. **Não inclua conteúdo, nomes de pesso
 | Credenciais do WordPress trocadas ou instalação desativada | Sim, em AAAA-MM-DD / Pendente |
 | Assinatura do responsável e de uma testemunha | |
 
-## 6. Critérios da issue #30: estado em 29/11/2026
+## 6. Registro do descarte (30/11/2026)
+
+!!! info "Declaração do responsável, não verificada pelo assistente"
+    Em 30/11/2026, `pedrohpsantos` (coordenação) declarou, no chat da sessão, que **excluiu o backup do WordPress e esvaziou a lixeira**. O assistente **nunca abriu nem copiou o conteúdo** e **não tem como verificar** a exclusão: o que segue é o registro da declaração.
+
+| Campo do termo (seção 5) | Registro |
+|---|---|
+| Responsável pelo descarte | `pedrohpsantos` (coordenação) |
+| Data do descarte | 30/11/2026 (hora não informada) |
+| Método | Exclusão dos arquivos e **lixeira esvaziada** (declarado) |
+| Inventário (nomes, tamanhos, SHA-256) | **Não informado** se foi gerado antes de apagar |
+| `cipher /w` / criptografia de disco | **Não informado** |
+| Outras cópias (nuvem sincronizada, e-mail, disco externo, agência) | **Não informado** |
+| Confirmação escrita da agência | **Não informado** |
+| Credenciais do WordPress trocadas ou instalação desativada | **Não informado** (continua pendente no [Checklist de Go-live](go-live-checklist.md)) |
+| Assinatura e testemunha | **Não informado** |
+
+## 7. Critérios da issue #30: estado em 30/11/2026
 
 | Critério | Estado |
 |---|---|
-| Responsável e finalidade documentados | **Pendente**: o responsável não está nomeado; a finalidade residual ("nenhuma") aguarda confirmação por escrito |
-| Retenção e acesso aprovados | Decisão de **não reter** registrada; aprovação formal da diretoria/encarregado **pendente** |
-| Backup cifrado ou descartado de forma verificável | **Pendente**: nada foi descartado; o procedimento e o termo estão prontos |
+| Responsável e finalidade documentados | **Atendido em parte**: responsável registrado (`pedrohpsantos`); finalidade residual "nenhuma" **declarada**, sem confirmação escrita |
+| Retenção e acesso aprovados | Decisão de **não reter** registrada e executada pela coordenação; aprovação formal da diretoria/encarregado **não registrada** |
+| Backup cifrado ou descartado de forma verificável | **Declarado, não verificável**: faltam inventário prévio, tratamento de outras cópias e confirmação da agência |
 | Nenhuma credencial ou dado pessoal copiado para GitHub, logs ou artefatos | **Verdadeiro até aqui**: o conteúdo nunca foi aberto nem copiado para escrever este documento |
+
+A issue [#30](https://github.com/purelifeministriesbrasil/documentation/issues/30) só fecha quando os campos "Não informado" acima forem preenchidos ou aceitos formalmente.
