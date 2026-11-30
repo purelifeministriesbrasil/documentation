@@ -1,7 +1,7 @@
 # ADR-012 — Hyperdrive sem cache de consultas
 
-- **Status**: Proposto (aguarda aprovação do responsável Cloudflare/infra; complementa o [ADR-008](ADR-008-neon-hyperdrive.md), que não é alterado)
-- **Data**: 2026-11-29
+- **Status**: Aceito e aplicado em 2026-11-30 (decisão da coordenação, confirmada em chat; complementa o [ADR-008](ADR-008-neon-hyperdrive.md), que não é alterado). Validação parcial: ver [Deploy §3.1](../operations/deployment.md)
+- **Data**: 2026-11-29 (proposta); 2026-11-30 (aceite e aplicação)
 - **Decisores**: Equipe de Engenharia Pure Life Ministries Brasil
 
 ---
