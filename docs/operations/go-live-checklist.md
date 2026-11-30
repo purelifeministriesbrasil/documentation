@@ -13,7 +13,7 @@ os três repositórios (fora deles); sem argumentos ele roda só `preflight`, qu
 
 ## 1. Pré-condições (não técnicas)
 
-- [ ] **Backup independente** agendado, cifrado, com integridade validada e **uma restauração isolada medida**, e RPO/RTO aprovados pela instituição ([Backup & Recuperação](backup-recovery.md#31-backup-independente-e-agendado-arquitetura-decidida-em-29112026-nao-implantada); issue #22). **Não marcar sem evidência**; bloqueia o recebimento de dados sensíveis reais (R1 da auditoria).
+- [ ] **Backup independente** agendado, cifrado, com integridade validada e **uma restauração isolada medida**, e RPO/RTO aprovados pela instituição (**metas aprovadas em 30/11/2026: RPO ≤ 7 d, RTO ≤ 4 h; o restante do item segue pendente**; [Backup & Recuperação](backup-recovery.md#31-backup-independente-e-agendado-arquitetura-decidida-em-29112026-nao-implantada); issue #22). **Não marcar sem evidência**; bloqueia o recebimento de dados sensíveis reais (R1 da auditoria).
 - [ ] Política de Privacidade preenchida e aprovada (frontend#14 sem `[PREENCHER`; ver
       [Inventário de Retenção](../security/data-retention.md)).
 - [x] Decisões de retenção R-RET-1, 3, 4 e 5 adotadas e implementadas em 21/11/2026 (R-RET-2 só se o gateway for ligado). Migration `0004` aplicada e API publicada em 21/11/2026 ([detalhes](../security/data-retention.md#colocar-em-vigor)).
