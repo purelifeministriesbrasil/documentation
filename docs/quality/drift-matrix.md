@@ -32,7 +32,7 @@ PRs: [26a #38](https://github.com/purelifeministriesbrasil/documentation/pull/38
 | D9 | `security/crypto-architecture.md` | Baseline `ca9737f` desatualizada | BAIXO | Corrigido (main) | `a9fc9bf` | Rótulo datado, 26c #40 | idem |
 | D10 | `operations/key-rotation.md` | Newsletter "nunca expira" | BAIXO | Corrigido (main) | `retention-policy.ts` | 26a #38 | idem |
 | D11 | `operations/deployment.md` | Só dois caminhos de publicação; a integração Git do Pages também está ativa | BAIXO | Depende de terceiros | Painel Cloudflare Pages (**sem acesso nesta sessão**) | Não alterado; conferir o painel | — |
-| D12 | (sem página) | Beacon de Web Analytics na zona, sem menção na política | BAIXO | Depende de terceiros | `curl` com User-Agent de navegador em 29/11/2026: o HTML do apex **contém** `<script src="https://static.cloudflareinsights.com/beacon.min.js/…">` (sem User-Agent de navegador, o `curl` não o recebe); o toggle da zona não foi localizado | Issue [#25](https://github.com/purelifeministriesbrasil/documentation/issues/25) | — |
+| D12 | `operations/dns-and-email.md` §5 | Beacon de Web Analytics na zona, sem menção na política | BAIXO | Corrigido (main) | `curl` com User-Agent de navegador em 30/11/2026 (≈ 14:34 UTC): **0** referências a `cloudflareinsights` em `/`, `/triagem/`, `/contato/`, `/politica-de-privacidade/`; RUM em **Desabilitar** no painel; CSP sem `cloudflareinsights` | Issue [#25](https://github.com/purelifeministriesbrasil/documentation/issues/25), `dns-and-email.md` §5 | `curl` |
 | D13 | `operations/branch-protection.md` | 0 aprovações com um mantenedor | — | **Consistente** | `gh api` em 29/11/2026 (`required_approving_review_count: 0`) | Nenhuma | `gh api` |
 | D14 | `security/data-retention.md` | Primeira execução do cron "a conferir" | BAIXO | Corrigido (main) | Evidência da auditoria (EV-034/064), **não reverificada** | 26a #38 | idem |
 | D15 | `frontend` `politica-de-privacidade.astro` | "Não compartilhada com terceiros"; reautenticação | MÉDIO | Corrigido no `frontend` (parcial) | `politica-de-privacidade.astro` em `b73e897` lista Cloudflare, Neon e Resend como operadores | [frontend#54](https://github.com/purelifeministriesbrasil/frontend/pull/54) (mesclado). **A frase sobre reautenticação não foi reconferida**; validação jurídica da política segue pendente | leitura do código |
@@ -58,7 +58,7 @@ PRs: [26a #38](https://github.com/purelifeministriesbrasil/documentation/pull/38
 ## Resultado em 29/11/2026
 
 - **Consistentes, sem ação:** D13, D16, D17.
-- **Sem alteração em nenhum PR (dependem de verificação ou decisão externa):** D11 (painel Cloudflare), D12 (#25), D20 (#22).
+- **Sem alteração em nenhum PR (dependem de verificação ou decisão externa):** D11 (painel Cloudflare), D20 (#22).
 - **Corrigido na `main`, com dependência aberta:** D31 (trigger futura), D15 (validação jurídica da política) e D19/D33 (parciais).
-- **Corrigido na `main`, sem dependência aberta:** D1–D10, D14, D18, D21–D30, D32 (D7 depois do merge de frontend#56).
+- **Corrigido na `main`, sem dependência aberta:** D1–D10, D12, D14, D18, D21–D30, D32 (D7 depois do merge de frontend#56).
 - A issue #26 **não pode ser encerrada** até as dependências acima serem resolvidas ou aceitas formalmente.
