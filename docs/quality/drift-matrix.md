@@ -44,7 +44,7 @@ PRs: [26a #38](https://github.com/purelifeministriesbrasil/documentation/pull/38
 | D21 | `requirements/functional.md` RF-002 | Newsletter protegida por Turnstile | MÉDIO | Corrigido (main) | `backend` `newsletter.ts` em `f02355d` (token obrigatório, `400`/`403`) e frontend `b73e897` | Doc em 26b #39 e #48, atualizada nesta revisão; código: [backend#49](https://github.com/purelifeministriesbrasil/backend/pull/49) e [frontend#53](https://github.com/purelifeministriesbrasil/frontend/pull/53) (mesclados) | leitura do código |
 | D22 | `requirements/functional.md` RF-008 | "Sem descadastro" | BAIXO | Corrigido (main) | `0003/0004` | 26a #38 | idem |
 | D23 | `requirements/business-rules.md` RN-002-B | Só triagem e contato expiram | BAIXO | Corrigido (main) | `retention-policy.ts` | 26a #38 | idem |
-| D24 | `requirements/non-functional.md` RNF-004 | "HTTPS obrigatório com HSTS" | MÉDIO | Corrigido (main) na doc / Depende de terceiros (zona) | `curl -I` em 29/11/2026: `http://api…` → **200 sem redirect** (e nas portas 8080, 8880, 2052, 2082, 2086, 2095) | Doc em 26b #39; correção na zona: issue [#24](https://github.com/purelifeministriesbrasil/documentation/issues/24) | `curl` |
+| D24 | `requirements/non-functional.md` RNF-004 | "HTTPS obrigatório com HSTS" | MÉDIO | Corrigido (main) | `curl` em 30/11/2026 (≈ 14:34 UTC): `http://api…` → **301** para HTTPS nas 7 portas (80, 8080, 8880, 2052, 2082, 2086, 2095); `POST` por HTTP → 301 (antes 410); `https://api…/health` → 200 com HSTS. Antes (29/11): 200 sem redirect | Doc em 26b #39; zona: "Sempre usar HTTPS" ligado em 30/11/2026, issue [#24](https://github.com/purelifeministriesbrasil/documentation/issues/24) | `curl` |
 | D25 | `security/data-retention.md` | 0004 via `go-live-final.sh` | MÉDIO | Corrigido (main) | Registro operacional (auditoria) | 26a #38 | idem |
 | D26 | `operations/deployment.md` | "Wrangler 3" | BAIXO | Corrigido (main) | `backend/package.json` (`^4.162.0`); `frontend/ci.yml:95` (`3.114.0`) | 26c #40 | idem |
 | D27 | `quality/dependency-updates.md` | Merge exige revisão CODEOWNERS | BAIXO | Corrigido (main) | Proteção da `main` (0 aprovações) | 26c #40 | idem |
@@ -59,6 +59,6 @@ PRs: [26a #38](https://github.com/purelifeministriesbrasil/documentation/pull/38
 
 - **Consistentes, sem ação:** D13, D16, D17.
 - **Sem alteração em nenhum PR (dependem de verificação ou decisão externa):** D11 (painel Cloudflare), D20 (#22).
-- **Corrigido na `main`, com dependência aberta:** D24 (#24 e zona), D31 (trigger futura), D15 (validação jurídica da política) e D19/D33 (parciais).
-- **Corrigido na `main`, sem dependência aberta:** D1–D10, D12, D14, D18, D21–D23, D25–D30, D32 (D7 depois do merge de frontend#56).
+- **Corrigido na `main`, com dependência aberta:** D31 (trigger futura), D15 (validação jurídica da política) e D19/D33 (parciais).
+- **Corrigido na `main`, sem dependência aberta:** D1–D10, D12, D14, D18, D21–D30, D32 (D7 depois do merge de frontend#56).
 - A issue #26 **não pode ser encerrada** até as dependências acima serem resolvidas ou aceitas formalmente.
