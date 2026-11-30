@@ -1,5 +1,8 @@
 # Rotação do Token do Webhook do Asaas
 
+!!! warning "Asaas fora de uso (decisão de 30/11/2026)"
+    A coordenação informou em 30/11/2026 que **o Asaas não será usado por enquanto**: a doação é apenas por **chave Pix**. Este runbook fica **pronto e sem rotação de teste**. **Antes de ativar o gateway**, execute a rotação de teste num sandbox do Asaas e preencha a seção 8; só então ligue `PAYMENT_PROVIDER`. A issue [#29](https://github.com/purelifeministriesbrasil/documentation/issues/29) foi encerrada como **não aplicável** (not planned), não como concluída.
+
 !!! abstract "Resumo"
     Runbook para trocar o token que autentica os webhooks do Asaas (`asaas-access-token` ↔ `ASAAS_WEBHOOK_SECRET`), em rotação **normal** e **emergencial**, e para tratar reentregas. Escrito em 29/11/2026 a partir do código do `backend` (`a9fc9bf`) e da documentação oficial do Asaas. **Revisão por operações e backend: pendente. Rotação de teste: pendente** (ver [§8](#8-evidencia-de-rotacao-pendente)).
 
