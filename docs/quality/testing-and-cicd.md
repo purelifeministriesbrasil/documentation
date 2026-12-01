@@ -97,7 +97,8 @@ Método, repetível: `pnpm build` no frontend; servir `dist/` com um servidor es
 |---|---|
 | axe-core 4.14.1 | 18 páginas em 375 e 1280 px. Após a publicação de [frontend#71](https://github.com/purelifeministriesbrasil/frontend/pull/71), as 36 verificações responderam HTTP 200 e terminaram com zero violações nas regras WCAG 2.0/2.1 A/AA e boas práticas selecionadas. A rolagem percorreu o conteúdo e aguardou as animações. |
 | Lighthouse 13.6.0 | Sete páginas no domínio oficial, em mobile e desktop, após [frontend#70](https://github.com/purelifeministriesbrasil/frontend/pull/70). Nas 14 medições, desempenho de 98 a 100, acessibilidade e boas práticas 100. SEO 100 nas páginas indexáveis e 69 na triagem, configurada com `noindex`. Medição de laboratório com Chrome Headless Shell 149. |
-| Validação humana | Falta percorrer contato, triagem e newsletter com NVDA ou VoiceOver e conferir a navegação em um celular físico. |
+| Teclado | No domínio oficial, Tab e Shift+Tab alcançaram os campos de contato e newsletter e permitiram sair e voltar. Na entrada da triagem, Tab alcançou as duas opções de idade. |
+| Validação humana | O guia da coordenação registra a conferência anterior em celular físico. Falta percorrer os três fluxos com NVDA ou VoiceOver. |
 
 ### Auditoria de responsividade (21/11/2026)
 

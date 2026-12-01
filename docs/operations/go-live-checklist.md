@@ -86,10 +86,8 @@ Mostra e valida o procedimento (rollback do Worker, do Pages, restauração do b
       ([passo 12](deployment.md#12-desativacao-do-legado)).
 - [x] Migration `0004` aplicada e API publicada (retenção em vigor).
 - [x] Política de Privacidade publicada (item 1).
-- [ ] Conferir o site em celulares reais (a auditoria automática em 12 resoluções já passou; ver
-      [Testes e CI/CD](../quality/testing-and-cicd.md)).
-
-
+- [x] O guia de go-live da coordenação registra a conferência anterior em celular físico. A verificação desta entrega em duas larguras foi automatizada.
+- [x] As sete verificações do script de go-live passaram no domínio oficial após o deploy de frontend#71, incluindo leitura pela API, cabeçalhos de segurança e `no-store` na triagem.
 - [x] Newsletter verificada ponta a ponta em 30/11/2026, com recebimento no Gmail, autenticação e cancelamento pelo link do e-mail ([registro](dns-and-email.md)).
 - [x] Lighthouse e axe executados no domínio publicado ([resultados](../quality/testing-and-cicd.md)).
 - [ ] Aceite humano com leitor de tela nos três formulários.
