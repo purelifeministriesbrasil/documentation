@@ -79,14 +79,13 @@ node -e "console.log(require('crypto').randomBytes(32).toString('base64'))"   # 
 1. **Criar o projeto** no Neon com a conta institucional, na região **AWS São Paulo (`aws-sa-east-1`)**. A região
    não pode ser alterada depois.
 2. **Strings de conexão** (*Connect*):
-    - **Direta** (host **sem** `-pooler`) → migrations, caixa pastoral e Hyperdrive.
-    - **Com pooling** (host **com** `-pooler`) → segredo `DATABASE_URL` do Worker, usado só como reserva do Hyperdrive.
+    - **Direta** (host **sem** `-pooler`) → Hyperdrive com `plm_runtime`, migrations com a role dona e caixa pastoral com uma role por operador.
     - Use `?sslmode=require` e **remova** `&channel_binding=require`, que o driver da API não suporta.
 3. **Aplicar as migrations** (fonte única de verdade: `backend/drizzle/`):
 
     ```bash
     cd backend
-    export DATABASE_URL='postgresql://<usuario>:<senha>@ep-<endpoint>.c-2.sa-east-1.aws.neon.tech/neondb?sslmode=require'
+    export MIGRATION_DATABASE_URL='postgresql://<usuario>:<senha>@ep-<endpoint>.c-2.sa-east-1.aws.neon.tech/neondb?sslmode=require'
     pnpm db:migrate:dry-run   # lista: 0001_initial.sql, 0002_supabase_hardening_and_rls.sql
     pnpm db:migrate
     ```
@@ -115,8 +114,7 @@ pnpm exec wrangler hyperdrive create purelife-db \
   --connection-string="postgresql://<usuario>:<senha>@ep-<endpoint>.c-2.sa-east-1.aws.neon.tech/neondb?sslmode=require"
 ```
 
-Copie o `id` retornado para o bloco `[[hyperdrive]]` do `backend/wrangler.toml` (binding `HYPERDRIVE`). Com o
-binding presente, a API usa a conexão do Hyperdrive; sem ele, usa o segredo `DATABASE_URL`.
+Configure o Hyperdrive com `plm_runtime` e copie o `id` para o bloco `[[hyperdrive]]` do `backend/wrangler.toml` (binding `HYPERDRIVE`). Esse binding fornece a conexão do Worker em produção.
 
 **Verificação**: depois da etapa 7, `POST /api/forms/newsletter/confirm` com um token inexistente responde
 `410` em menos de 1 s (a consulta passou pelo banco).
@@ -148,21 +146,16 @@ pnpm exec wrangler hyperdrive get 9194030c37b94749ba819e8428d40edf          # de
 
 A configuração do `wrangler.toml` não muda (o `id` é o mesmo). A mudança vale para as próximas conexões; o pool e a conexão rápida do Hyperdrive continuam funcionando sem cache.
 
-**Validação depois da mudança** (o que foi e o que **não** foi feito)
+**Evidência operacional de 30/11/2026.** O painel do Hyperdrive e uma consulta de leitura pelo Wrangler mostraram o cache desabilitado. O Worker se conecta pelo binding com a role `plm_runtime`.
 
-| Item | Resultado |
-|---|---|
-| Estado da configuração | Painel: "**O caching está desabilitado para esta configuração.**" (a mensagem permaneceu depois de recarregar a página). O `wrangler hyperdrive get` **não** foi executado nesta sessão |
-| Métricas do Hyperdrive, **antes** (painel, últimas 24 h, 30/11/2026 ≈ 14:28 UTC) | 12 consultas; **0** *hit*, **0** *miss*, **12** *uncacheable*; latência de consulta 4 ms; 0 erros; 1 conexão aberta; 0 clientes em espera. Ou seja, no período, **nenhuma consulta foi servida do cache** |
-| Métricas do Hyperdrive, **depois** | **Não coletadas**: o painel agrega por intervalo e não houve tempo de acumular tráfego representativo. Repetir em alguns dias |
-| `GET https://api…/health` (5 amostras, 30/11/2026) | `200` em todas, 0,24 s a 0,41 s |
-| Latência da chamada de referência (`POST` token inexistente → `410`), **depois**, 30/11/2026 14:37 UTC, 4 amostras | 1,02 s, 0,23 s, 0,24 s, 0,25 s; a primeira inclui conexão fria. **Sem série "antes"** (só uma amostra de 1,02 s em 29/11): **não há comparação válida** |
-| Retentativa idempotente contra o Worker real (passo 1 acima) | **NOT RUN**: exigiria gravar em produção (ou um ambiente de integração com Turnstile de teste, que não existe nesta sessão) |
-| `pnpm test` no `backend` | **NOT RUN**: o `pnpm` 12.18 do `packageManager` não está instalado nesta máquina (sem `corepack`); `npm ci` não aplica porque o lockfile é `pnpm-lock.yaml` |
-| Observação contínua de `webhook.*` e 5xx | **Pendente** (alguns dias) |
+| Janela de produção (UTC) | Consultas registradas pelo Hyperdrive | Latência média por classificação |
+|---|---|---|
+| Antes, de 29/11 às 14:28 até 30/11 às 14:28 | 12 concluídas, todas `uncacheable` | 4 ms |
+| Depois, em 30/11, das 14:32 às 21:44 | 50 concluídas, sem erro de consulta registrado | 33 `transaction` a 7 ms, 16 `uncacheable` a 132 ms e 1 `disabled` a 9 ms |
 
-!!! warning "Critérios da issue ainda sem evidência"
-    Teste de retentativa idempotente, comparação de latência antes/depois e métricas pós-mudança **não** estão provados. A issue [#23](https://github.com/purelifeministriesbrasil/documentation/issues/23) continua aberta até esses itens serem executados (por quem tem `pnpm` e um ambiente de integração) e anexados aqui.
+Fonte: [métricas do Hyperdrive](https://developers.cloudflare.com/hyperdrive/observability/metrics/), dataset `hyperdriveQueriesAdaptiveGroups`, filtrado pela configuração e agrupado por `cacheStatus` e `eventStatus`. As janelas tiveram durações e perfis de tráfego diferentes. A medição caracteriza o tráfego observado. A parcela de latência causada pela configuração permanece indeterminada. A chamada HTTP de referência tinha apenas uma amostra anterior.
+
+O [teste de integração da rota de contato](https://github.com/purelifeministriesbrasil/backend/pull/69) enviou duas requisições idênticas em sequência ao aplicativo e conferiu o mesmo protocolo, uma submissão e um consentimento em PostgreSQL descartável. Ele usa um verificador de teste e envio de e-mail desativado. Os [670 testes do backend](https://github.com/purelifeministriesbrasil/backend/actions/runs/46516517377) passaram. Em produção, a [newsletter](dns-and-email.md) exerceu leitura e escrita pelo binding, envio de e-mail, confirmação e cancelamento. Os testes de integração de idempotência e as métricas de produção são evidências distintas para a [issue #23](https://github.com/purelifeministriesbrasil/documentation/issues/23).
 
 **Rollback**: `pnpm exec wrangler hyperdrive update 9194030c37b94749ba819e8428d40edf --caching-disabled=false --max-age=60 --swr=15` (a ajuda do Wrangler 4.162.0 lista `--caching-disabled`, `--max-age` e `--swr`; a forma `=false` **não foi testada**. Pelo painel, o rollback é o botão **Habilitar** em *Caching*, que pede de novo a idade máxima e o *stale-while-revalidate*; o rollback pelo painel também **não foi exercitado**). Se o comando recusar, recrie a configuração pela documentação da Cloudflare e atualize o `id` em `wrangler.toml`.
 
@@ -238,7 +231,6 @@ pnpm exec wrangler login            # autentique com a conta da ORGANIZAÇÃO
 pnpm exec wrangler whoami           # confirme a conta e o account ID
 
 # Segredos obrigatórios (cada comando pede o valor; cole do cofre)
-pnpm exec wrangler secret put DATABASE_URL           # Neon com pooling (reserva do Hyperdrive)
 pnpm exec wrangler secret put TRIAGE_KEY_V1
 pnpm exec wrangler secret put HASH_PEPPER
 pnpm exec wrangler secret put TURNSTILE_SECRET_KEY
@@ -278,12 +270,12 @@ O projeto `purelife-site` recebe o site de duas formas. O caminho normal é o **
 
 ### 8.1 Pipeline automático (padrão)
 
-[`.github/workflows/ci.yml`](https://github.com/purelifeministriesbrasil/frontend/blob/4a08dfc03ef6f5cc6adf907da5bfa454960a9add/.github/workflows/ci.yml) do `frontend`:
+[`.github/workflows/ci.yml`](https://github.com/purelifeministriesbrasil/frontend/blob/a3aa6d9872f6c552e0ef2fd006bfed531b9f2422/.github/workflows/ci.yml) do `frontend`:
 
 | Job | Quando roda | O que faz |
 |---|---|---|
 | `verify` | `push` e `pull_request` para `main` | pnpm 12 + Node 22, `pnpm install --frozen-lockfile`, `pnpm ci:verify` (typecheck, build com geração do CSP, verificações de topologia e de estilo inline) com valores públicos de teste |
-| `deploy` | somente `push` em `main`, depois de `verify`, no *environment* `production` | Repete o build com `PUBLIC_TURNSTILE_SITE_KEY` vinda da variável do repositório (falha se vazia) e executa `npx wrangler@3.114.0 pages deploy dist --project-name=purelife-site --branch=main` |
+| `deploy` | somente `push` em `main`, depois de `verify`, no *environment* `production` | Repete o build com `PUBLIC_TURNSTILE_SITE_KEY` vinda da variável do repositório (falha se vazia) e executa `pnpm exec wrangler pages deploy dist --project-name=purelife-site --branch=main` |
 
 O deploy usa o segredo `CLOUDFLARE_API_TOKEN` do repositório e o `concurrency` `pages-production` (sem cancelar execuções em andamento). `PUBLIC_ENABLE_PIX_GATEWAY` fica `"false"` no pipeline: **ligar o PIX dinâmico exige alterar o workflow** (alteração fora do escopo desta documentação).
 
@@ -381,12 +373,7 @@ Executada em **21/11/2026**, com a zona ativa:
 3. **Vercel**: não faz mais parte do projeto (confirmado pelo responsável em 07/11/2026); o `vercel.json` foi retirado do repositório. Nada a fazer, exceto conferir que nenhum domínio ainda aponta para ela.
 4. **Cloudflare pessoal**: remova Workers, rotas e widgets Turnstile antigos.
 5. **Rotacione** qualquer credencial que tenha circulado fora do cofre (senhas de contas, chaves de API,
-   senha do banco). Após trocar a senha do Neon, atualize o Hyperdrive e o segredo:
-
-    ```bash
-    pnpm exec wrangler hyperdrive update <id> --connection-string="postgresql://…"
-    pnpm exec wrangler secret put DATABASE_URL
-    ```
+   senha do banco). Siga o procedimento para a credencial afetada em [Rotação de Chaves](key-rotation.md).
 
 ---
 

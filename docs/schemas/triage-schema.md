@@ -1,5 +1,7 @@
 # Esquema de Validação: Formulário de Triagem Confidencial
 
+Referências de código desta página: backend `ca9737f` (2026-10-29).
+
 Valida a solicitação de triagem pastoral no cliente (ilha `TriageForm`) e novamente no Worker antes de qualquer persistência.
 
 !!! info "Fonte de verdade"

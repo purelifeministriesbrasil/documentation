@@ -6,7 +6,7 @@
 
 ---
 
-## 1. Contexto
+## 1. Contexto da auditoria de 22/11/2026
 
 O ADR-005 afirma, em "Impactos Positivos", **"zero risco de processamento duplicado de ofertas ou doações"**. A auditoria de 22/11/2026 (divergência D32) mostrou que o enunciado é exagerado. Conferência no `backend` (`a9fc9bf`):
 
@@ -23,7 +23,7 @@ Corrigir o enunciado do ADR-005 sem reescrevê-lo:
 2. Resposta ao provedor, por situação, conforme o contrato em [Esquema de Doações](../schemas/donation-schema.md): `200 duplicate`, `409` com lease ativo, `500` em falha (retoma), `200` em `dead_letter` (o provedor **não** reenvia; recuperação é humana).
 3. Quando houver risco de efeito colateral **não idempotente** (e-mail ao doador, lançamento contábil), ele precisa ter sua própria chave de idempotência; nenhum desses efeitos existe hoje no fluxo de webhook.
 
-## 3. Alternativas Consideradas
+## 3. Alternativas consideradas em 29/11/2026
 
 | Alternativa | Por que não agora |
 |---|---|
@@ -31,8 +31,13 @@ Corrigir o enunciado do ADR-005 sem reescrevê-lo:
 | Trigger no banco que proíba regressão de estado (`P3-SEC-002b`/`004` da auditoria) | Migration nova (`0005`), com backup prévio; planejada pela auditoria, ainda **não implementada** |
 | Manter o texto "zero risco" | Afirmação que o código não sustenta |
 
-## 4. Consequências
+## 4. Consequências da proposta de 29/11/2026
 
 - A documentação (`RN-004` e o runbook de rotação do token do Asaas, quando mesclado) passa a dizer "efeito único" e descreve a duplicidade possível.
 - Reavaliar este ADR junto com a escolha do gateway e com a migration `0005`.
 - Esta correção é **documental**: nenhum teste novo foi escrito nem executado; os testes citados (`backend/tests/webhook.test.ts`) são os existentes.
+
+
+## Implementação de 30/11/2026
+
+O [backend#61](https://github.com/purelifeministriesbrasil/backend/pull/61) introduziu um token novo a cada reivindicação ou retomada. Apenas o titular atual conclui a linha em processamento. O [backend#62](https://github.com/purelifeministriesbrasil/backend/pull/62) introduziu a guarda de transições da cobrança no banco. `confirmed → refunded` continua permitido. A evidência cobre a implementação e seus testes de integração. A ativação de um gateway e o aceite operacional são decisões separadas.

@@ -37,6 +37,10 @@ entrada):
 | Confirmação da newsletter | Quem se inscreveu | Botão de confirmação, link de cancelamento, validade de 48 h |
 | Avisos à equipe (contato, triagem, alertas de expurgo) | `STAFF_NOTIFICATION_EMAIL` | Somente o código de referência; **nunca** dados pessoais (US-5.5) |
 
+### Teste de entrega em 30/11/2026
+
+Uma inscrição foi enviada pelo formulário do domínio oficial depois da verificação da Cloudflare. Às 18h41 de Brasília, o destinatário de teste recebeu **Confirme sua inscrição — Pure Life Ministries Brasil** na caixa de entrada do Gmail, aba Promoções. O cabeçalho de autenticação do Gmail registrou `spf=pass`, `dkim=pass` e `dmarc=pass`. O link da mensagem abriu a página oficial, que confirmou a inscrição. O link de descadastro abriu uma segunda página, e o site confirmou o processamento do cancelamento após o clique. A evidência pública preserva o endereço do destinatário e os tokens de uso único.
+
 ### Identidade visual
 
 Os modelos ficam em `backend/src/application/emails/templates.ts` (funções puras que devolvem `{ text, html }`):

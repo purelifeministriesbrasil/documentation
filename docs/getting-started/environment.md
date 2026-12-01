@@ -1,5 +1,7 @@
 # Variáveis de Ambiente e Configuração
 
+Referências de código desta página: backend `ca9737f` (2026-10-29), frontend `4a08dfc` (2026-10-29).
+
 Segurança por padrão: o frontend só recebe valores **públicos**; todos os segredos ficam no Worker
 (`wrangler secret put`) ou no cofre da organização. O Worker valida a configuração de cada funcionalidade a cada
 requisição e **falha fechado** (`503` + log com os nomes das chaves inválidas, nunca os valores).
@@ -61,13 +63,12 @@ No pipeline, os valores vêm do workflow [`ci.yml`](https://github.com/purelifem
 
 | Binding | Tipo | Descrição |
 |---|---|---|
-| `HYPERDRIVE` | Hyperdrive (`purelife-db`) | Conexão com o Neon pela borda; quando presente, tem precedência sobre `DATABASE_URL` |
+| `HYPERDRIVE` | Hyperdrive (`purelife-db`) | Conexão do Worker de produção com o Neon pela role `plm_runtime` |
 
 ## 4. Backend Worker — segredos (`wrangler secret put <NOME>`)
 
 | Segredo | Obrigatório | Como obter |
 |---|---|---|
-| `DATABASE_URL` | sim (reserva) | Neon → *Connect* → conexão **com pooling** (host com `-pooler`), `?sslmode=require` |
 | `TRIAGE_KEY_V1` | sim | `openssl rand -base64 32` ou `node -e "console.log(require('crypto').randomBytes(32).toString('base64'))"` (exatamente 32 bytes) |
 | `TRIAGE_KEY_V2…` | rotação | Mesma regra; ver [Rotação de Chaves](../operations/key-rotation.md) |
 | `HASH_PEPPER` | sim | `openssl rand -base64 32` (≥ 32 bytes) |
@@ -107,9 +108,9 @@ Com o binding do Hyperdrive no `wrangler.toml`, defina também a variável de am
 
 | Variável | Uso |
 |---|---|
-| `DATABASE_URL` | `pnpm db:migrate` e caixa pastoral (conexão **direta** do Neon, sem `-pooler`) |
+| `MIGRATION_DATABASE_URL` | `pnpm db:migrate` com a role dona (conexão direta do Neon, sem `-pooler`) |
+| `PASTORAL_DATABASE_URL` | Caixa pastoral com a role individual do operador (conexão direta do Neon) |
 | `TRIAGE_KEY_V1` (…`Vn`) | Caixa pastoral (decifra localmente) |
-| `OPERATOR` | Identificação de quem lê dados na caixa pastoral (gravada em `audit_events`) |
 | `TEST_DATABASE_URL` | Testes de integração — **somente** banco descartável (tabelas são truncadas) |
 
 Os scripts leem o arquivo com `node --env-file=.env scripts/<script>.mjs`.

@@ -26,9 +26,9 @@ Em **Connect** (topo do painel):
 
 | Uso | Tipo | Host | Onde vai |
 |---|---|---|---|
-| Hyperdrive (produção) | Direta | `ep-….sa-east-1.aws.neon.tech` (sem `-pooler`) | `wrangler hyperdrive create` |
-| Reserva do Worker | Com pooling | `ep-…-pooler.sa-east-1.aws.neon.tech` | segredo `DATABASE_URL` do Worker |
-| Migrations e caixa pastoral | Direta | sem `-pooler` | `backend/.env` (fora do git) |
+| Hyperdrive (produção) | Direta | `ep-….sa-east-1.aws.neon.tech` (sem `-pooler`) | Configuração do Hyperdrive com `plm_runtime` |
+| Migrations | Direta | sem `-pooler` | `MIGRATION_DATABASE_URL` com a role dona, no cofre de migrações |
+| Caixa pastoral | Direta | sem `-pooler` | `PASTORAL_DATABASE_URL` com a role individual do operador |
 
 !!! warning "Parâmetros da URL"
     Mantenha `?sslmode=require` e **remova** `&channel_binding=require`: o driver `postgres.js` usado pela API não
@@ -38,7 +38,7 @@ Em **Connect** (topo do painel):
 
 ```bash
 cd backend
-export DATABASE_URL='postgresql://<usuario>:<senha>@ep-<endpoint>.c-2.sa-east-1.aws.neon.tech/neondb?sslmode=require'
+export MIGRATION_DATABASE_URL='postgresql://<usuario>:<senha>@ep-<endpoint>.c-2.sa-east-1.aws.neon.tech/neondb?sslmode=require'
 pnpm db:migrate:dry-run
 pnpm db:migrate
 ```
@@ -74,8 +74,7 @@ então a migration funciona igual no Neon, no Postgres local e no CI.
 pnpm exec wrangler hyperdrive create purelife-db --connection-string='<conexão direta>'
 ```
 
-Copie o `id` para o bloco `[[hyperdrive]]` do `backend/wrangler.toml` (binding `HYPERDRIVE`). Com o binding
-presente, a API usa o Hyperdrive; sem ele, cai para o segredo `DATABASE_URL`.
+Copie o `id` para o bloco `[[hyperdrive]]` do `backend/wrangler.toml` (binding `HYPERDRIVE`). Em produção, esse binding fornece a conexão do Worker com `plm_runtime`.
 
 ## 5. Verificar
 

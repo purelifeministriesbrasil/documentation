@@ -1,5 +1,7 @@
 # Diagramas de Sequência
 
+Referências de código desta página: backend `ca9737f` (2026-10-29).
+
 Fluxos reais implementados em `backend/src` e `frontend/src`. O navegador **nunca** acessa o banco: toda
 escrita passa pelo Worker (`https://api.purelifeministriesbrasil.org`).
 

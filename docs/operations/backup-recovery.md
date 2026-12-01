@@ -47,63 +47,18 @@ armazenamento institucional com acesso restrito e apague cópias antigas conform
 
 ---
 
-### 3.1 Backup independente e agendado (arquitetura decidida em 29/11/2026, **não implantada**)
+### 3.1 Backup independente e agendado
 
-!!! warning "Estado: planejado. Nada disto está configurado"
-    Decisões da coordenação em 29/11/2026: dump **agendado no GitHub Actions** e metas de **RPO ≤ 7 dias** e **RTO ≤ 4 horas**, **aprovadas em 30/11/2026** pela coordenação (os valores só serão "medidos" depois de uma restauração real).
+Em 30/11/2026 foi criado o [repositório privado de operação](https://github.com/purelifeministriesbrasil/ops-backups). Ele contém o backup semanal, a verificação diária da idade da cópia e o ensaio de recuperação. A ativação de produção depende da instituição.
 
-    **Estado dos critérios da issue #22 em 30/11/2026:** metas aprovadas ✔; backup agendado/cifrado/verificado ✘ (a coordenação **adiou** a criação do repositório privado e das chaves); restauração isolada com RTO medido ✘ (só o ensaio sintético da seção 5). A issue **continua aberta**.
+| Critério | Evidência ou decisão pendente |
+|---|---|
+| RPO e RTO | A coordenação aprovou perda máxima de 7 dias e recuperação em até 4 horas. A medição real segue pendente. |
+| Recuperação sintética | O [ensaio privado](https://github.com/purelifeministriesbrasil/ops-backups/actions/runs/46516164160) gerou o dump com uma role de leitura, cifrou com GPG, conferiu SHA-256, decifrou, restaurou 11 tabelas e releu um registro fictício em outra base. |
+| Acesso de produção | Confirmar versão do Postgres e conexão direta de leitura integral sob RLS para a role dedicada. Configurar os secrets no repositório privado. |
+| Custódia e retenção | O ministério ainda precisa indicar quem guarda a chave privada e aprovar o prazo das cópias. Oito semanas é a proposta apresentada. |
+| Aceite operacional | Ativar o agendamento, conferir um artefato real, verificar o alerta de cópia vencida, restaurar isoladamente e validar a leitura com as chaves da aplicação. Registrar a duração e a idade da cópia na [issue #22](https://github.com/purelifeministriesbrasil/documentation/issues/22). |
 
-| Decisão | Proposta | Quem decide / pendência |
-|---|---|---|
-| Onde roda | Workflow semanal em um repositório **privado** dedicado (por exemplo `ops-backups`): os repositórios `backend` e `documentation` são **públicos**, e artefatos e logs de Actions de repositório público são legíveis por qualquer usuário do GitHub | Criar o repositório privado exige confirmação do responsável pela organização (**pendente**) |
-| Credencial do banco | Papel **somente leitura** do Neon, em segredo de *environment* protegido; nunca a URL do dono | Criar o papel e o segredo: responsável pelo Neon (**pendente**); ver P3-SEC-003 |
-| Formato | `pg_dump -Fc --no-owner` pela conexão **direta** (sem `-pooler`), com `pg_dump` da mesma versão principal do servidor | Versão do servidor Neon a confirmar no painel |
-| Verificação | `pg_restore --list` (precisa listar as tabelas esperadas) e `sha256` do arquivo | No workflow |
-| Cifra | GPG com **chave pública** da instituição; o repositório guarda só a pública. A chave **privada** fica no cofre da organização, **fora** do backup e fora do GitHub | Gerar e custodiar a chave: **pendente** (responsável da instituição) |
-| Retenção do arquivo | Proposta: 8 semanais; depois, apagar. Deve respeitar o [Inventário de Retenção](../security/data-retention.md): um backup guarda registros que o expurgo já removeu do banco ativo | **Decisão pendente** (pastor/encarregado) |
-| Monitoramento | Falha do workflow notifica os mantenedores por e-mail do GitHub; um segundo agendamento confere se existe artefato com menos de 8 dias | Implementar e testar o alerta: **pendente** |
-| Custódia da chave | Duas pessoas com acesso à chave privada; procedimento de perda de chave registrado | **Pendente** |
-
-Modelo do workflow (**não testado**, para revisão; ele não deve ser habilitado antes de a chave pública, o papel somente leitura e o repositório privado existirem):
-
-```yaml
-name: Backup do banco (modelo, não testado)
-on:
-  schedule: [{ cron: "0 6 * * 0" }]   # domingo 06:00 UTC
-  workflow_dispatch:
-permissions:
-  contents: read
-jobs:
-  backup:
-    runs-on: ubuntu-latest
-    environment: backup               # segredos protegidos
-    steps:
-      - name: Instalar pg_dump da versão do servidor
-        run: echo "instalar postgresql-client-<versão do Neon> (passo a validar)"
-      - name: Dump, verificação e cifra
-        env:
-          PGURL: ${{ secrets.BACKUP_DATABASE_URL_RO }}     # conexão direta, papel somente leitura
-          GPG_PUBLIC_KEY: ${{ secrets.BACKUP_GPG_PUBLIC_KEY }}
-        run: |
-          set -euo pipefail
-          f="purelife_$(date -u +%Y%m%dT%H%M%SZ).dump"
-          pg_dump "$PGURL" -Fc --no-owner -f "$f"
-          pg_restore --list "$f" | grep -q "TABLE DATA public triage_submissions"
-          sha256sum "$f" > "$f.sha256"
-          printf '%s' "$GPG_PUBLIC_KEY" | gpg --import
-          gpg --batch --yes --trust-model always --encrypt --recipient "<impressão digital>" -o "$f.gpg" "$f"
-          rm -f "$f"
-      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
-        with:
-          name: backup-semanal
-          path: |
-            *.gpg
-            *.sha256
-          retention-days: 56
-```
-
-Os trechos entre `<…>` são valores a decidir; o modelo **nunca** deve imprimir a URL, o dump em claro ou a chave. Um alerta de que o último backup tem mais de 8 dias é obrigatório antes de considerar o item concluído.
 
 ---
 
@@ -120,8 +75,7 @@ Os trechos entre `<…>` são valores a decidir; o modelo **nunca** deve imprimi
 
     1. Crie um banco vazio (ou um projeto novo na região São Paulo).
     2. Restaure: `pg_restore -d "<conexão direta>" --no-owner -v backup_purelife_AAAAMMDD.dump`.
-    3. Se a conexão mudou, atualize o Hyperdrive (`wrangler hyperdrive update <id> --connection-string=…`)
-       e o segredo `DATABASE_URL`.
+    3. Se a conexão mudou, atualize o Hyperdrive com a conexão direta de `plm_runtime` no banco de destino.
 
 **Verificação** (em qualquer caso):
 
@@ -146,9 +100,9 @@ Faça **antes da entrega** e depois a cada trimestre ou mudança de provedor. O 
 1. **Anote a hora de início** (para medir o RTO).
 2. **Crie o destino descartável.** No Neon: *Branches → Create branch* a partir do ponto atual, com nome `teste-restauracao-AAAAMMDD`; copie a conexão **direta** desse branch. Local: `createdb purelife_restore_test`.
 3. **Restaure o dump** no destino: `pg_restore -d "<conexão do destino>" --no-owner -v backup_purelife_AAAAMMDD.dump`. Esperado: termina sem erros fatais (avisos de ownership são normais).
-4. **Confira as migrations:** `SELECT filename FROM public.schema_migrations ORDER BY filename;`. Esperado: `0001` a `0003` e `0004` (aplicada em produção em 21/11/2026) ([retenção](../security/data-retention.md#colocar-em-vigor)).
+4. **Confira as migrations:** `SELECT filename FROM public.schema_migrations ORDER BY filename;`. Compare nomes e checksums com o manifesto da origem na data do dump e valide com o migrador em modo de leitura.
 5. **Confira contagens** (as da seção 4) e compare com a produção na mesma hora (podem diferir por novos envios).
-6. **Prove que o dado é legível com as chaves do cofre.** No `backend`, defina no shell (sem gravar em arquivo) `DATABASE_URL` do **destino de teste**, `TRIAGE_KEY_V1` (do cofre) e `OPERATOR` (seu e-mail). Rode `node scripts/pastoral-inbox.mjs list`, escolha **um** código e rode `node scripts/pastoral-inbox.mjs show <CÓDIGO> --reason "teste de restauração"`. Esperado: os campos aparecem em texto legível. Erro de descriptografia significa que a chave do cofre não corresponde ao dump: trate como falha do teste.
+6. **Prove que o dado é legível com as chaves do cofre.** No `backend`, defina no shell (sem gravar em arquivo) `PASTORAL_DATABASE_URL` da role individual no **destino de teste** e a chave `TRIAGE_KEY_V1` do cofre. Rode `node scripts/pastoral-inbox.mjs list`, escolha **um** código e rode `node scripts/pastoral-inbox.mjs show <CÓDIGO> --reason "teste de restauração"`. Esperado: os campos aparecem em texto legível. Erro de descriptografia significa que a chave do cofre não corresponde ao dump: trate como falha do teste.
 7. **Descarte o destino** (apagar o branch do Neon ou `dropdb`) e apague o dump de teste conforme a política de retenção.
 8. **Registre** no quadro abaixo.
 

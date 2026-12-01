@@ -1,6 +1,6 @@
 # Testes e CI/CD
 
-O que cada repositório testa, o que cada pipeline executa e o que **não** é validado automaticamente. Baseline: backend `ca9737f`, frontend `4a08dfc`, documentation `beb4a18` (07/11/2026). **Contagens reverificadas em 29/11/2026** contra backend `a9fc9bf` e frontend `760e3e5`: onde a linha abaixo traz um número novo, ele vem dessa contagem.
+Estado em 30/11/2026, com as execuções do [backend](https://github.com/purelifeministriesbrasil/backend/actions/runs/46516517377) e do [frontend](https://github.com/purelifeministriesbrasil/frontend/actions/runs/46516350219). As medições de novembro nas seções seguintes estão datadas.
 
 ---
 
@@ -8,8 +8,8 @@ O que cada repositório testa, o que cada pipeline executa e o que **não** é v
 
 | Repositório | Ferramenta | O que existe | O que não existe |
 |---|---|---|---|
-| `backend` | Vitest (**28 arquivos** `tests/*.test.ts` em `a9fc9bf`; número de casos **não reverificado** — rode `pnpm test`; os que exigem banco são pulados sem `TEST_DATABASE_URL`) | Casos de uso ponta a ponta com portas simuladas, cripto, scrubber, guardas de requisição, rotas Hono, configuração fail-closed, máquina de estados, webhooks e lease, expurgo, canário de PII e integração com Postgres real | Teste do ramo SQL da CLI `pastoral-inbox.mjs` (só as regras puras são testadas); teste de re-cifragem; teste de gateways contra sandbox real |
-| `frontend` | Verificações estruturais (sem framework de testes) | `astro check` + `tsc`, build, topologia (19 arquivos `.astro` em `src/pages` em `760e3e5`, `_headers` com CSP), ausência de estilo inline | **Sem testes unitários** nem de componentes; sem teste de acessibilidade ou de desempenho |
+| `backend` | Vitest com PostgreSQL 17 | 46 arquivos, 670 testes aprovados. Inclui migrations, acessos, domínios, rotas e retentativa de contato sobre banco real descartável. | Teste da recuperação real de produção e aceite de gateways externos |
+| `frontend` | Vitest e Playwright | 6 arquivos e 80 testes de unidade/componentes aprovados. 42 testes de navegador aprovados. Build com CSP, checagem de tipos e topologia. | Validação humana com leitor de tela |
 | `documentation` | `mkdocs build --strict` (local e em PR) | Links, nav e avisos do MkDocs | Verificação de Mermaid; verificação automática contra o código |
 
 Mapa dos arquivos do backend: [`tests/README.md`](https://github.com/purelifeministriesbrasil/backend/blob/ca9737fb48cdcad70b7bfddfd9cb76ea65fd1e7d/tests/README.md). Regra do projeto: fluxo novo que manipula dado sensível precisa de um caso em [`canary.test.ts`](https://github.com/purelifeministriesbrasil/backend/blob/ca9737fb48cdcad70b7bfddfd9cb76ea65fd1e7d/tests/canary.test.ts).
@@ -18,8 +18,8 @@ Mapa dos arquivos do backend: [`tests/README.md`](https://github.com/purelifemin
 
 | Repositório | Workflow | Gatilhos | Jobs / etapas |
 |---|---|---|---|
-| `backend` | [`ci.yml`](https://github.com/purelifeministriesbrasil/backend/blob/ca9737fb48cdcad70b7bfddfd9cb76ea65fd1e7d/.github/workflows/ci.yml) | `push` e `pull_request` em `main` | Postgres 17 como serviço; pnpm 12, Node 22; `pnpm lint` (ESLint + fronteiras); `pnpm typecheck`; cria roles `anon`/`authenticated`; `pnpm db:migrate`; prova que `anon` não lê `triage_submissions`; `pnpm test` (com `TEST_DATABASE_URL`); `wrangler deploy --dry-run` (bundle). **Não publica o Worker** |
-| `frontend` | [`ci.yml`](https://github.com/purelifeministriesbrasil/frontend/blob/4a08dfc03ef6f5cc6adf907da5bfa454960a9add/.github/workflows/ci.yml) | `push` e `pull_request` em `main` | Job `verify`: pnpm 12, Node 22, `pnpm ci:verify`. Job `deploy` (só `push` em `main`, ambiente `production`): rebuild com a site key real e `wrangler@3.114.0 pages deploy` no projeto `purelife-site` |
+| `backend` | [`ci.yml`](https://github.com/purelifeministriesbrasil/backend/blob/40588b546ded7d0a9c2f64625d1c0a02f6407f6e/.github/workflows/ci.yml) | `push` e `pull_request` em `main` | Postgres 17 como serviço; pnpm 12, Node 22; `pnpm lint` (ESLint + fronteiras); `pnpm typecheck`; cria roles `anon`/`authenticated`; `pnpm db:migrate`; prova que `anon` não lê `triage_submissions`; `pnpm test` (com `TEST_DATABASE_URL`); `wrangler deploy --dry-run` (bundle). **Não publica o Worker** |
+| `frontend` | [`ci.yml`](https://github.com/purelifeministriesbrasil/frontend/blob/a3aa6d9872f6c552e0ef2fd006bfed531b9f2422/.github/workflows/ci.yml) | `push` e `pull_request` em `main` | Job `verify`: pnpm 12, Node 22, `pnpm ci:verify`. Job `deploy` (só `push` em `main`, ambiente `production`): rebuild com a site key real e `pnpm exec wrangler pages deploy` no projeto `purelife-site` |
 | `documentation` | [`deploy-pages.yml`](https://github.com/purelifeministriesbrasil/documentation/blob/beb4a18febc32092b352f96eea984d9ace52a3ae/.github/workflows/deploy-pages.yml) | `push` em `main` e `workflow_dispatch` | Python 3.12, `pip install -r requirements.txt`, `mkdocs build --strict`, publica no GitHub Pages |
 
 O deploy do Worker é **manual**, disparado pelo workflow `deploy.yml` (`workflow_dispatch`, só em `main`, ambiente `production`) ou por `pnpm run deploy`, conforme o [runbook](../operations/deployment.md).
@@ -29,7 +29,7 @@ Workflows adicionados nos PRs de R7 e R8 (2026-11-07):
 | Repositório | Workflow | Gatilhos | O que faz |
 |---|---|---|---|
 | `documentation` | `validate-docs.yml` | `pull_request` para `main` e manual | `pip install -r requirements.txt` e `mkdocs build --strict` em diretório temporário; não publica nada |
-| `backend`, `frontend` | `schema-sync.yml` | `pull_request` (só avisa), `push` em `main`, semanal e manual (falha) | Compara `src/schemas/` com o do repositório irmão; em PR só emite aviso, porque a outra metade da mudança ainda não está na `main` |
+| `backend`, `frontend` | `schema-sync.yml` | `pull_request`, `push` em `main`, semanal e manual (falha) | Compara `src/schemas/` com o do repositório irmão; o check é obrigatório em PR que altera `src/schemas` e informativo para os demais |
 | `backend`, `frontend` | `ci.yml` | (já existente) | Passo `verify-package-manager` garante que o pnpm em uso é o de `packageManager` (12.18.0) e que a action não declara `version:` |
 
 ### Validação da documentação em PR
@@ -76,7 +76,7 @@ Limitações da reprodução: o PostgreSQL 17.5 veio de um binário embutido (`e
 - Estado real de produção (Cloudflare, Neon, Resend, DNS, gateways).
 - Existência do segredo `CLOUDFLARE_API_TOKEN`, da variável `PUBLIC_TURNSTILE_SITE_KEY` e do ambiente `production` no GitHub.
 - Core Web Vitals, acessibilidade e as medidas de tamanho do ADR-009 (R9).
-- Wrangler: o backend foi atualizado para o Wrangler 4 (`^4.158.0`, PR #14) e validado com `wrangler deploy --dry-run`, sem deploy real; o primeiro deploy manual deve ser conferido. O deploy do frontend na CI ainda usa `wrangler@3.114.0 pages deploy`, fora do escopo desta mudança.
+- Publicações de produção têm histórico próprio. O [deploy do Worker](https://github.com/purelifeministriesbrasil/backend/actions/runs/46516141881) e a [publicação do site](https://github.com/purelifeministriesbrasil/frontend/actions/runs/46516774573) passaram em 30/11/2026.
 
 Riscos relacionados: [R1–R9](../security/threat-model.md#5-riscos-e-pendencias-conhecidos).
 
@@ -91,8 +91,14 @@ Método, repetível: `pnpm build` no frontend; servir `dist/` com um servidor es
 | axe-core, 16 páginas × 2 larguras | 4 regras violadas antes; **0 violações** depois das correções (frontend #13) | Teste automático cobre só parte do WCAG; não substitui leitor de tela e navegação por teclado feitos por pessoas |
 | Lighthouse local | Acessibilidade 100 e SEO 100 nas 7 páginas; desempenho 96 a 100; melhor prática 96 a 100 | Sem CDN, sem os cabeçalhos do Cloudflare e sem rede real: **não é medição do site publicado** |
 
-**Pendente (R6):** repetir Lighthouse (PageSpeed Insights) e axe contra o domínio publicado, e testar leitor de tela (NVDA ou VoiceOver) nos formulários de contato, triagem e newsletter.
+### Verificação no domínio publicado em 30/11/2026
 
+| Verificação | Resultado |
+|---|---|
+| axe-core 4.14.1 | 18 páginas em 375 e 1280 px. Após a publicação de [frontend#71](https://github.com/purelifeministriesbrasil/frontend/pull/71), as 36 verificações responderam HTTP 200 e terminaram com zero violações nas regras WCAG 2.0/2.1 A/AA e boas práticas selecionadas. A rolagem percorreu o conteúdo e aguardou as animações. |
+| Lighthouse 13.6.0 | Sete páginas no domínio oficial, em mobile e desktop, após [frontend#70](https://github.com/purelifeministriesbrasil/frontend/pull/70). Nas 14 medições, desempenho de 98 a 100, acessibilidade e boas práticas 100. SEO 100 nas páginas indexáveis e 69 na triagem, configurada com `noindex`. Medição de laboratório com Chrome Headless Shell 149. |
+| Teclado | No domínio oficial, Tab e Shift+Tab alcançaram os campos de contato e newsletter e permitiram sair e voltar. Na entrada da triagem, Tab alcançou as duas opções de idade. |
+| Validação humana | O guia da coordenação registra a conferência anterior em celular físico. Falta percorrer os três fluxos com NVDA ou VoiceOver. |
 
 ### Auditoria de responsividade (21/11/2026)
 
