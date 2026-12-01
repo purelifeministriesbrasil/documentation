@@ -22,9 +22,9 @@ não pelo painel do banco.
 1. Usar o **Neon Postgres** (plano gratuito) na região **AWS São Paulo (`aws-sa-east-1`)**, com as mesmas
    migrations de `backend/drizzle/`, sem alteração.
 2. Conectar a API ao banco pelo **Cloudflare Hyperdrive** (configuração `purelife-db`, binding `HYPERDRIVE`),
-   criado com a conexão **direta** do Neon. O segredo `DATABASE_URL` (conexão com pooling do Neon) permanece
-   como reserva: `readDatabaseUrl` usa o Hyperdrive quando o binding existe.
-3. Migrations e caixa pastoral usam a conexão direta, definida em `backend/.env` (fora do git).
+   criado com a conexão **direta** do Neon. A configuração original incluía `DATABASE_URL` como reserva. A
+   [separação de credenciais](https://github.com/purelifeministriesbrasil/backend/issues/36) passou a usar apenas o Hyperdrive com `plm_runtime` em produção.
+3. Migrations e caixa pastoral usam conexões diretas com credenciais distintas, conforme o [runbook de roles](https://github.com/purelifeministriesbrasil/backend/blob/main/docs/runbooks/db-roles.md).
 4. Remover o parâmetro `channel_binding=require` das URLs, que o driver `postgres.js` não suporta.
 
 ## 3. Alternativas consideradas

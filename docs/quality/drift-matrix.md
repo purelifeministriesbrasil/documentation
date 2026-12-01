@@ -1,7 +1,7 @@
 # Matriz de Divergências Documentais (D1–D33)
 
 !!! abstract "Resumo"
-    Registro das 33 divergências entre a documentação, o código, o SQL, os workflows e o runtime, apontadas pela auditoria de 22/11/2026 (issue [#26](https://github.com/purelifeministriesbrasil/documentation/issues/26)). Para cada linha: fonte da verdade, ação, PR e estado de validação. **Atualizada em 29/11/2026, depois do merge dos PRs 26a–26d (#38–#41).** "Corrigido (main)" vale na `main` desta documentação; "Em PR" ainda não.
+    Registro das 33 divergências entre a documentação, o código, o SQL, os workflows e o runtime, apontadas pela auditoria de 22/11/2026 (issue [#26](https://github.com/purelifeministriesbrasil/documentation/issues/26)). Para cada linha: fonte da verdade, ação, PR e estado de validação. **Atualizada em 30/11/2026 com as evidências dos três repositórios.** "Corrigido (main)" vale na `main` desta documentação; "Em PR" ainda não.
 
 ## Como ler
 
@@ -39,7 +39,7 @@ PRs: [26a #38](https://github.com/purelifeministriesbrasil/documentation/pull/38
 | D16 | `operations/database-hardening.md` | CI testa `anon`/RLS | — | **Consistente** | Auditoria | Nenhuma | — |
 | D17 | `security/data-retention.md` | 180/180/7/30/365/365 | — | **Consistente** | `retention-policy.ts` | Nenhuma | leitura do código |
 | D18 | `operations/go-live-checklist.md` | "0001–0003 aplicadas" | BAIXO | Corrigido (main) | Registro operacional (auditoria) | 26c #40 | idem |
-| D19 | 21 páginas | Permalinks de baseline antiga | BAIXO | Corrigido (main), parcial | `a9fc9bf`, `760e3e5` | Regra de permalink e rótulo datado em `documentation-style.md`, 26c #40. **Permalinks não foram trocados em massa**: as linhas mudam | idem |
+| D19 | Referências ao código | Permalinks históricos sem contexto | BAIXO | Referências verificadas | Objetos Git dos três repositórios | Cada caminho e intervalo de linhas referenciado foi conferido no commit indicado. As páginas sem data receberam a referência da revisão. | Engenharia |
 | D20 | `operations/backup-recovery.md` | RPO de 7 dias com dump semanal, sem teste | MÉDIO | Depende de terceiros | Painel Neon + teste de restauração | Issue [#22](https://github.com/purelifeministriesbrasil/documentation/issues/22) | — |
 | D21 | `requirements/functional.md` RF-002 | Newsletter protegida por Turnstile | MÉDIO | Corrigido (main) | Frontend exige Turnstile ([frontend#53](https://github.com/purelifeministriesbrasil/frontend/pull/53)); backend também ([backend#49](https://github.com/purelifeministriesbrasil/backend/pull/49), `newsletter.ts`, `newsletter/schema.ts`), com `hostname` e `action` conferidos ([backend#55](https://github.com/purelifeministriesbrasil/backend/pull/55)) | Doc em 26b #39, atualizada em 29/11/2026 após o merge de backend#49 e #55 | leitura do código |
 | D22 | `requirements/functional.md` RF-008 | "Sem descadastro" | BAIXO | Corrigido (main) | `0003/0004` | 26a #38 | idem |
@@ -51,14 +51,13 @@ PRs: [26a #38](https://github.com/purelifeministriesbrasil/documentation/pull/38
 | D28 | `backend` `.github/CODEOWNERS` | Revisão "exigida pela proteção" | BAIXO | Corrigido (main) | `gh api` em 29/11/2026 (`required_approving_review_count: 0`) | [backend#53](https://github.com/purelifeministriesbrasil/backend/pull/53) | `gh api` |
 | D29 | `security/threat-model.md` | Rate limit em modo `log` | MÉDIO | Corrigido (main) | `wrangler.toml` `enforce` (commit `41a4381`, 14/11/2026) | 26b #39 | idem |
 | D30 | `security/threat-model.md` T8 | `Origin` ausente aceito | BAIXO | Corrigido (main) | `request-guards.ts` (sem Origin e sem `Sec-Fetch-Site` → 403) | 26b #39 | idem |
-| D31 | `requirements/business-rules.md` RN-004 | "`confirmed` nunca regride" | BAIXO | Corrigido (main) na doc / latente (código) | `donation-repository.ts:150`; só trigger de `updated_at` | 26b #39; trigger em `P3-SEC-002b`/`004` (fora desta matriz) | idem |
+| D31 | RN-004 | Transição de cobrança e conclusão do lease | BAIXO | Corrigido (main) | [backend#61](https://github.com/purelifeministriesbrasil/backend/pull/61), [backend#62](https://github.com/purelifeministriesbrasil/backend/pull/62) | RN-004 e ADR-011 atualizados em 30/11/2026 | Engenharia |
 | D32 | `adrs/ADR-005…` | "Zero risco de duplicidade" | BAIXO | Corrigido (main) | `idempotency.ts`, `process-payment-event.ts` | ADR-011 (Proposto), 26b #39 | idem |
-| D33 | `quality/testing-and-cicd.md` | Contagens e deploy manual | BAIXO | Corrigido (main), parcial | 28 arquivos de teste, 19 `.astro`, `deploy.yml` | 26c #40. **Número de casos de teste não reverificado** | idem |
+| D33 | Testes e CI/CD | Contagens e deploy manual | BAIXO | Corrigido (main) | [CI backend](https://github.com/purelifeministriesbrasil/backend/actions/runs/46516517377), [CI frontend](https://github.com/purelifeministriesbrasil/frontend/actions/runs/46516350219) | Totais obtidos dos jobs, com etapas de build e publicação conferidas | Engenharia |
 
-## Resultado em 29/11/2026
+## Resultado em 30/11/2026
 
 - **Consistentes, sem ação:** D13, D16, D17.
-- **Sem alteração em nenhum PR (dependem de verificação ou decisão externa):** D20 (#22).
-- **Corrigido na `main`, com dependência aberta:** D31 (trigger futura) e D19/D33 (parciais). D15 tem aceite **informado** pela coordenação, sem documento.
-- **Corrigido na `main`, sem dependência aberta:** D1–D12, D14, D18, D21–D30, D32 (D7 depois do merge de frontend#56).
+- **Corrigido na `main`, com dependência aberta:** D20 depende do aceite operacional de #22. D15 tem aceite **informado** pela coordenação, sem documento.
+- **Corrigido na `main`, sem dependência aberta:** D1–D12, D14, D18–D19, D21–D33 (D7 depois do merge de frontend#56).
 - A issue #26 **não pode ser encerrada** até as dependências acima serem resolvidas ou aceitas formalmente.

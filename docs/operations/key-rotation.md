@@ -45,7 +45,8 @@ de exposição; nesse cenário, recalcule os hashes decifrando os e-mails (scrip
 
 | Segredo | Onde gerar | Passos |
 |---|---|---|
-| `DATABASE_URL` / Hyperdrive | Neon → *Branches → main → Roles → Reset password* | `wrangler hyperdrive update 9194030c37b94749ba819e8428d40edf --connection-string="<URL direta nova>"`, `wrangler secret put DATABASE_URL` (URL *pooled* nova), atualize `backend/.env` e o cofre |
+| `plm_runtime` | Neon, na branch de produção | Atualize o cofre e a conexão direta do Hyperdrive conforme o [runbook de roles](https://github.com/purelifeministriesbrasil/backend/blob/main/docs/runbooks/db-roles.md). Valide uma rota que consulta o banco. |
+| Role dona das migrations | Neon, na branch de produção | Atualize `MIGRATION_DATABASE_URL` somente no cofre de migrações. Valide a conexão com `pnpm db:migrate:dry-run`. |
 | `TURNSTILE_SECRET_KEY` | Cloudflare → Turnstile → widget → *Rotate secret* | `wrangler secret put TURNSTILE_SECRET_KEY` |
 | `RESEND_API_KEY` | Resend → API Keys | Crie a nova, publique com `wrangler secret put`, depois revogue a antiga |
 | `ASAAS_API_KEY` | Asaas → Integrações | Publique com `wrangler secret put ASAAS_API_KEY` e revogue a antiga |

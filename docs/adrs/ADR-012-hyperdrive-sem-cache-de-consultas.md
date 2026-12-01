@@ -1,6 +1,6 @@
 # ADR-012 — Hyperdrive sem cache de consultas
 
-- **Status**: Aceito e aplicado em 2026-11-30 (decisão da coordenação, confirmada em chat; complementa o [ADR-008](ADR-008-neon-hyperdrive.md), que não é alterado). Validação parcial: ver [Deploy §3.1](../operations/deployment.md)
+- **Status**: Aceito e aplicado em 2026-11-30 (decisão da coordenação, confirmada em chat; complementa o [ADR-008](ADR-008-neon-hyperdrive.md), que não é alterado). Configuração, métricas e teste de integração em [Deploy §3.1](../operations/deployment.md)
 - **Data**: 2026-11-29 (proposta); 2026-11-30 (aceite e aplicação)
 - **Decisores**: Equipe de Engenharia Pure Life Ministries Brasil
 
@@ -27,7 +27,7 @@ Desativar o cache de consultas na configuração `purelife-db` (`wrangler hyperd
 
 ## 4. Consequências
 
-- Todas as consultas passam a ir ao Neon: a latência por consulta pode subir. **Não medida** (medidas antes/depois: pendentes, ver o procedimento em [Runbook de Implantação](../operations/deployment.md#31-cache-de-consultas-do-hyperdrive-p5-rel-002-decisao-pendente)).
+- A medição contou 12 consultas antes e 50 depois, com mudança na composição do tráfego. Latências por grupo e limites da comparação estão no [runbook](../operations/deployment.md#31-cache-de-consultas-do-hyperdrive-p5-rel-002-aplicado-em-30112026).
 - A mudança é operacional (não altera código nem `wrangler.toml`). Rollback documentado no runbook.
 - O caminho dentro de transação **não foi extrapolado**: a documentação consultada não diz como o Hyperdrive trata consultas em transações; o teste de retentativa do runbook deve cobrir isso.
-- O status deste ADR passa a **Aprovado** apenas depois da aprovação registrada e da execução, com a saída de `wrangler hyperdrive get` mostrando `"disabled": true`.
+- Em 30/11/2026, a consulta de leitura pelo Wrangler confirmou cache desabilitado e origem com a role `plm_runtime`.

@@ -7,15 +7,14 @@ os três repositórios (fora deles); sem argumentos ele roda só `preflight`, qu
 !!! info "Situação em 21/11/2026"
     **No ar:** site, `www` → raiz, API em `api.`, e-mails com a identidade visual, limite de abuso no Worker e na
     borda, proteção de branches. Contato, triagem e newsletter testados no domínio oficial; `verify` com 7/7
-    PASS; migration `0003` aplicada; registros de teste apagados. **Pendente:** Política de Privacidade e
+    PASS; migration `0003` aplicada; registros de teste apagados. **Naquela data estavam pendentes:** Política de Privacidade e
     decisões de retenção (pastor/jurídico), transferência do registro do domínio, desligamento do legado.
     Health check **não** equivale a teste ponta a ponta.
 
 ## 1. Pré-condições (não técnicas)
 
-- [ ] **Backup independente** agendado, cifrado, com integridade validada e **uma restauração isolada medida**, e RPO/RTO aprovados pela instituição (**metas aprovadas em 30/11/2026: RPO ≤ 7 d, RTO ≤ 4 h; o restante do item segue pendente**; [Backup & Recuperação](backup-recovery.md#31-backup-independente-e-agendado-arquitetura-decidida-em-29112026-nao-implantada); issue #22). **Não marcar sem evidência**; bloqueia o recebimento de dados sensíveis reais (R1 da auditoria).
-- [ ] Política de Privacidade preenchida e aprovada (frontend#14 sem `[PREENCHER`; ver
-      [Inventário de Retenção](../security/data-retention.md)).
+- [ ] **Backup independente** agendado, cifrado, com integridade validada e **uma restauração isolada medida**, e RPO/RTO aprovados pela instituição (**metas aprovadas em 30/11/2026: RPO ≤ 7 d, RTO ≤ 4 h; o restante do item segue pendente**; [Backup & Recuperação](backup-recovery.md#31-backup-independente-e-agendado); issue #22). **Não marcar sem evidência**; bloqueia o recebimento de dados sensíveis reais (R1 da auditoria).
+- [x] Política publicada em 30/11/2026 pelo [frontend#69](https://github.com/purelifeministriesbrasil/frontend/pull/69). O responsável adotou as decisões técnicas sem revisão jurídica, conforme [frontend#41](https://github.com/purelifeministriesbrasil/frontend/issues/41).
 - [x] Decisões de retenção R-RET-1, 3, 4 e 5 adotadas e implementadas em 21/11/2026 (R-RET-2 só se o gateway for ligado). Migration `0004` aplicada e API publicada em 21/11/2026 ([detalhes](../security/data-retention.md#colocar-em-vigor)).
 - [x] `RATE_LIMIT_MODE = "enforce"` (bloqueio de abuso ativo desde 14/11/2026).
 - [x] [Proteção de branches](branch-protection.md) aplicada (13/11/2026).
@@ -38,7 +37,7 @@ teste definidas explicitamente — nunca o `.env` local), `mkdocs build --strict
 
 - [x] backend#16 e frontend#15 juntos (o `schema-sync` falha em `main` se só um entrar) — mesclados.
 - [x] documentation (sincronização) — mesclado; esta página e as demais foram atualizadas em 21/11/2026.
-- [ ] frontend#14 só depois da política aprovada; antes, trazer `main` por merge commit.
+- [x] frontend#14 encerrado e substituído pelo frontend#69, mesclado e publicado.
 
 ```bash
 ./go-live-final.sh production merge <repo> <número-do-PR> <sha-do-head>
@@ -86,6 +85,11 @@ Mostra e valida o procedimento (rollback do Worker, do Pages, restauração do b
 - [ ] Desligar o WordPress/OVH, remover a conta Cloudflare antiga e rotacionar credenciais
       ([passo 12](deployment.md#12-desativacao-do-legado)).
 - [x] Migration `0004` aplicada e API publicada (retenção em vigor).
-- [ ] Política de Privacidade publicada (item 1).
+- [x] Política de Privacidade publicada (item 1).
 - [ ] Conferir o site em celulares reais (a auditoria automática em 12 resoluções já passou; ver
       [Testes e CI/CD](../quality/testing-and-cicd.md)).
+
+
+- [x] Newsletter verificada ponta a ponta em 30/11/2026, com recebimento no Gmail, autenticação e cancelamento pelo link do e-mail ([registro](dns-and-email.md)).
+- [x] Lighthouse e axe executados no domínio publicado ([resultados](../quality/testing-and-cicd.md)).
+- [ ] Aceite humano com leitor de tela nos três formulários.

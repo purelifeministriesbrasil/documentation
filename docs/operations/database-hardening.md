@@ -1,11 +1,12 @@
 # Hardening do Banco de Dados
 
-Em produção, o tráfego da aplicação passa **somente** pela API (Worker), conectada com o usuário dono das tabelas por meio do
-Hyperdrive. **Também há acesso direto, por `DATABASE_URL`**, de duas CLIs operadas pela equipe: `scripts/migrate.mjs` (migrations) e `scripts/pastoral-inbox.mjs` (caixa pastoral); elas usam o papel da URL informada, que a auditoria de 22/11/2026 encontrou como o dono das tabelas (P3-SEC-003 trata papéis separados). Nenhuma API pública de dados fica exposta: o Neon não publica o banco por HTTP, e o modelo também
+Em produção, a API (Worker) se conecta com `plm_runtime` por meio do Hyperdrive. As migrations usam a role dona por `MIGRATION_DATABASE_URL`. A caixa pastoral usa `PASTORAL_DATABASE_URL` com uma role individual. Os privilégios dessas roles estão no [runbook do backend](https://github.com/purelifeministriesbrasil/backend/blob/main/docs/runbooks/db-roles.md). Nenhuma API pública de dados fica exposta: o Neon não publica o banco por HTTP, e o modelo também
 nega acesso às roles públicas que plataformas como o Supabase criam (`anon`, `authenticated`). Todo o hardening
 está versionado em `backend/drizzle/0002_supabase_hardening_and_rls.sql` e é aplicado por `pnpm db:migrate`.
 
 ---
+
+Em 30/11/2026, a coordenação informou a rotação da senha da role dona. O Worker já usava `plm_runtime` pelo Hyperdrive. A lista de roles de produção mostrava os grupos pastorais de leitura e edição. Falta indicar nominalmente os atendentes e conceder os acessos individuais correspondentes.
 
 ## 1. Modelo de ameaça corrigido
 
@@ -55,8 +56,7 @@ RESET ROLE;
 ## 3. Recomendações adicionais
 
 1. **2FA obrigatório** para todos os membros da conta Neon e da Cloudflare.
-2. **Senha do banco**: troque sempre que tiver circulado fora do cofre. Depois, atualize o Hyperdrive
-   (`wrangler hyperdrive update <id> --connection-string=…`) e o segredo `DATABASE_URL`.
+2. **Senha do banco**: troque sempre que tiver circulado fora do cofre. Siga o procedimento da credencial afetada em [Rotação de Chaves](key-rotation.md).
 3. **IP Allow** (planos pagos do Neon): restrinja conexões diretas aos IPs necessários.
 4. **Backups**: confirme a janela de restauração do plano ([Backup & Recuperação](backup-recovery.md)).
 5. **Nunca** crie políticas RLS permissivas nem exponha uma API de dados sobre as tabelas do ministério: toda

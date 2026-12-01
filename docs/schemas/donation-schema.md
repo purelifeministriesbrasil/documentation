@@ -1,5 +1,7 @@
 # Esquema de Validação: Doações e PIX Dinâmico
 
+Referências de código desta página: backend `ca9737f` (2026-10-29).
+
 Valida a criação de cobranças PIX (ilha `DonationForm`) e define os contratos de resposta e de eventos de webhook.
 
 !!! info "Fonte de verdade"
