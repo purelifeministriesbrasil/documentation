@@ -35,7 +35,7 @@ Variáveis de build: ver [Variáveis de Ambiente](../getting-started/environment
 | Comando | Finalidade | Pré-requisito / risco |
 |---|---|---|
 | `pnpm dev` | `wrangler dev` (`http://localhost:8787`) | `.dev.vars` local |
-| `pnpm lint` | ESLint em `src` + [`verify-boundaries.mjs`](https://github.com/purelifeministriesbrasil/backend/blob/f5d1388700c768901ab236b24c8cd2b4db9a0be2/scripts/verify-boundaries.mjs) | |
+| `pnpm lint` | ESLint (`eslint .`) + [`verify-boundaries.mjs`](https://github.com/purelifeministriesbrasil/backend/blob/f5d1388700c768901ab236b24c8cd2b4db9a0be2/scripts/verify-boundaries.mjs) + [`verify-actions-pinned.mjs`](https://github.com/purelifeministriesbrasil/backend/blob/f5d1388700c768901ab236b24c8cd2b4db9a0be2/scripts/verify-actions-pinned.mjs) | Falha se uma Action de terceiros em `.github/workflows` não estiver fixada por SHA completo com a versão em comentário |
 | `pnpm verify:boundaries` | Só as regras de dependência entre camadas | Ver [Camadas do Backend](../architecture/backend-layers.md) |
 | `pnpm typecheck` / `pnpm build` | `tsc --noEmit` (ambos fazem o mesmo) | |
 | `pnpm test` | Vitest; testes com banco são pulados sem `TEST_DATABASE_URL` | |
