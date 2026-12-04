@@ -26,8 +26,8 @@
 - [ ] **Responsável nomeado** (nome e papel) para a custódia até o descarte e para executar o procedimento. Indicado em 04/12/2026: **Tiago**.
 - [ ] **Finalidade residual**: confirmar por escrito que o backup **não é mais necessário** (o site novo não depende dele; a migração foi concluída em 21/11/2026).
 - [ ] **Sem obrigação de guarda**: o jurídico/encarregado confirma que não há dever legal, contábil, fiscal ou contratual de manter esses dados (por exemplo, registros de doação ou pedidos). Se houver, **não descarte**: siga o caminho "reter cifrado" do item 6.
-- [ ] **Outras cópias**: listar onde mais o arquivo pode existir (ver item 3).
-- [ ] **Aviso à agência**: pedir que ela descarte as suas cópias e confirme por escrito (a agência é uma terceira parte que também tem o dado).
+- [ ] **Outras cópias**: listar onde mais o arquivo pode existir (ver item 3). Verificado em 04/12/2026, informado pela coordenação: nenhuma outra cópia encontrada.
+- [ ] **Aviso à agência**: pedir que ela descarte as suas cópias e confirme por escrito (a agência é uma terceira parte que também tem o dado). Aviso enviado em 04/12/2026; confirmação escrita da agência pendente.
 
 ## 3. Onde procurar outras cópias (sem abrir arquivos)
 
