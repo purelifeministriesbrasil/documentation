@@ -36,7 +36,7 @@ ter o e-mail guardado cifrado, como em uma inscrição nova.
 | R-RET-1 | `newsletter_subscriptions` | `email_cipher`, `email_hash`, hashes de token | Pendentes 7 dias; canceladas 30 dias, mantendo só o hash | **Em vigor** (migration `0004` aplicada em 21/11/2026) |
 | R-RET-2 | `donation_intents.donor_email_cipher` | E-mail cifrado do doador | **Sem decisão**: só existe se o gateway de pagamento for ligado (`PUBLIC_ENABLE_PIX_GATEWAY=false` hoje); decidir com o contador antes de ligar | Não aplicável hoje |
 | R-RET-3 | `payment_webhook_events` | Não diretamente (sem payload) | 1 ano para eventos concluídos | **Em vigor** |
-| R-RET-4 | `audit_events` | `actor`, `reason` (texto livre), `ip_hash`, `metadata` | 1 ano | **Em vigor** |
+| R-RET-4 | `audit_events` | `actor` (identidade da role de login, desde 0011), `reason` (texto livre), `ip_hash`, `metadata` | 1 ano; **imutável** para as roles comuns desde 0010; expurgo só por `purge_audit_events()`, que recusa janela mais nova que a retenção e grava `audit.purged` | **Em vigor** |
 | R-RET-5 | `contact_submissions.subject` | Texto livre em claro (2–100 caracteres) | Apagar junto com o restante (valor neutro `[removido]`) | Implementado (não exige migration) |
 
 ## Colocar em vigor

@@ -1,6 +1,6 @@
 # ADR-011 — Garantias reais da idempotência de webhooks
 
-- **Status**: Proposto (corrige as consequências do [ADR-005](ADR-005-modelo-lease-idempotencia.md); a decisão do ADR-005 continua vigente)
+- **Status**: Substituído em partes pelo [ADR-013](ADR-013-fencing-lease-e-guarda-de-transicao.md) (04/12/2026): as seções 1 e 3 sobre fencing e trigger de regressão estão **superadas**; a correção do enunciado do ADR-005 (§2) continua válida. Este ADR não é reescrito.
 - **Data**: 2026-11-29
 - **Decisores**: Equipe de Engenharia Pure Life Ministries Brasil
 

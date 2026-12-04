@@ -38,7 +38,7 @@ Esta página registra **controles técnicos implementados** e o que ainda depend
 | `donation_intents` | `donor_email_hash`, `donor_email_cipher` (opcionais) | **Sem expurgo** | **Limitação conhecida / decisão pendente** |
 | `payment_charges` | Sem PII; payload PIX | **Sem expurgo** (obrigações contábeis a definir pela organização) | Decisão pendente |
 | `payment_webhook_events` | Sem PII (IDs do provedor) | Concluídos (`processed`, `ignored`, `dead_letter`) apagados após 1 ano | Implementado (0004) |
-| `audit_events` | Operador (e-mail em `actor`), motivo, IDs | Apagados após 1 ano; `ip_hash` existe mas não é preenchido | Implementado (0004) |
+| `audit_events` | Identidade da role de login do operador (`actor`), motivo, IDs | Apagados após 1 ano pela função `purge_audit_events()`; `ip_hash` existe mas não é preenchido | Implementado (0004); imutável (0010); ator definido pelo banco (0011) |
 
 Prazos de newsletter, auditoria e webhooks adotados em 21/11/2026 ([Inventário de Retenção](data-retention.md)).
 
