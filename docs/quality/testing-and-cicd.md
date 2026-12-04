@@ -38,7 +38,7 @@ Workflows adicionados nos PRs de R7 e R8 (2026-11-07):
 | Repositório | Workflow | Gatilhos | O que faz |
 |---|---|---|---|
 | `documentation` | `validate-docs.yml` | `pull_request` para `main` e manual | `pip install -r requirements.txt` e `mkdocs build --strict` em diretório temporário; não publica nada |
-| `backend`, `frontend` | `schema-sync.yml` | `pull_request`, `push` em `main`, semanal e manual (falha) | Compara `src/schemas/` com o do repositório irmão; o check é obrigatório em PR que altera `src/schemas` e informativo para os demais |
+| `backend`, `frontend` | `schema-sync.yml` | `pull_request`, `push` em `main`, semanal e manual (falha) | Compara `src/schemas/` com o do repositório irmão pelo script `verify-schema-sync.mjs` (cópia idêntica nos dois repositórios); o check é obrigatório em PR que altera `src/schemas` e informativo para os demais |
 | `backend`, `frontend` | `ci.yml` | (já existente) | Passo `verify-package-manager` garante que o pnpm em uso é o de `packageManager` (12.18.0) e que a action não declara `version:` |
 
 ### Validação da documentação em PR
