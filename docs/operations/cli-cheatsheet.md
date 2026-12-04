@@ -48,7 +48,7 @@ node --env-file=.env scripts/migrate.mjs
 
 ### Caixa pastoral
 
-[`scripts/pastoral-inbox.mjs`](https://github.com/purelifeministriesbrasil/backend/blob/ca9737fb48cdcad70b7bfddfd9cb76ea65fd1e7d/scripts/pastoral-inbox.mjs) decifra **localmente** triagens e contatos. Variáveis: `PASTORAL_DATABASE_URL` (role **individual** do operador, membro de `plm_pastoral`; alterar status exige também `plm_pastoral_editor`) e `TRIAGE_KEY_V<n>` (todas as versões em uso). Não existe mais `OPERATOR`: o ator gravado em `audit_events` é a própria role de login, definida pelo banco. Execute só em máquina confiável e não redirecione a saída para arquivos compartilhados.
+[`scripts/pastoral-inbox.mjs`](https://github.com/purelifeministriesbrasil/backend/blob/main/scripts/pastoral-inbox.mjs) decifra **localmente** triagens e contatos. Variáveis: `PASTORAL_DATABASE_URL` (role **individual** do operador, membro de `plm_pastoral`; alterar status exige também `plm_pastoral_editor`) e `TRIAGE_KEY_V<n>` (todas as versões em uso). Não existe mais `OPERATOR`: o ator gravado em `audit_events` é a própria role de login, definida pelo banco. Execute só em máquina confiável e não redirecione a saída para arquivos compartilhados.
 
 | Comando | O que faz | Auditoria |
 |---|---|---|
