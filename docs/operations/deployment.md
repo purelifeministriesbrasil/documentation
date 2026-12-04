@@ -1,5 +1,12 @@
 # Runbook de Implantação nas Contas Institucionais (Cloudflare + Neon)
 
+!!! note "Baseline de código atualizada em 04/12/2026"
+    Os permalinks desta página foram movidos para o `main` atual (conferência de que cada caminho existe no novo commit):
+
+    - frontend: `21a5c87` (era `a3aa6d9`)
+
+    Os textos com baseline original foram escritos contra o commit anterior. **Não foram todos reconferidos** contra o código novo; a releitura depende de quem altera a página.
+
 Este runbook leva o ecossistema das contas pessoais de desenvolvimento para as **contas institucionais do
 Pure Life Ministries Brasil**, com o site no **Cloudflare Pages**, a API no **Cloudflare Workers** e o banco no
 **Neon Postgres** (São Paulo), acessado pela API por meio do **Cloudflare Hyperdrive**.
@@ -270,7 +277,7 @@ O projeto `purelife-site` recebe o site de duas formas. O caminho normal é o **
 
 ### 8.1 Pipeline automático (padrão)
 
-[`.github/workflows/ci.yml`](https://github.com/purelifeministriesbrasil/frontend/blob/a3aa6d9872f6c552e0ef2fd006bfed531b9f2422/.github/workflows/ci.yml) do `frontend`:
+[`.github/workflows/ci.yml`](https://github.com/purelifeministriesbrasil/frontend/blob/21a5c876df1513a1f3982c225febb2e7e854e5af/.github/workflows/ci.yml) do `frontend`:
 
 | Job | Quando roda | O que faz |
 |---|---|---|

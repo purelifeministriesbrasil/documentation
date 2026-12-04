@@ -1,5 +1,12 @@
 # Regras de Negócio (RNs) & Governança Pastoral
 
+!!! note "Baseline de código atualizada em 04/12/2026"
+    Os permalinks desta página foram movidos para o `main` atual (conferência de que cada caminho existe no novo commit):
+
+    - backend: `f5d1388` (era `ca9737f`)
+
+    Os textos com baseline original foram escritos contra o commit anterior. **Não foram todos reconferidos** contra o código novo; a releitura depende de quem altera a página.
+
 Conjunto de diretrizes mandatórias que orientam o tratamento de dados, limites operacionais e políticas éticas do ministério.
 
 ---
@@ -47,11 +54,11 @@ Conjunto de diretrizes mandatórias que orientam o tratamento de dados, limites 
 
 ### RN-005-A: Newsletter: Confirmação e Reenvio
 * **Regra:** a inscrição só vale após confirmação por e-mail (*double opt-in*). O token tem validade de **48 horas** e o reenvio da confirmação para o mesmo endereço só ocorre após **15 minutos**.
-* **Aplicação:** `NEWSLETTER_CONFIRM_TTL_HOURS` e `NEWSLETTER_RESEND_COOLDOWN_SECONDS` em [`subscribe-newsletter.ts`](https://github.com/purelifeministriesbrasil/backend/blob/ca9737fb48cdcad70b7bfddfd9cb76ea65fd1e7d/src/application/usecases/subscribe-newsletter.ts).
+* **Aplicação:** `NEWSLETTER_CONFIRM_TTL_HOURS` e `NEWSLETTER_RESEND_COOLDOWN_SECONDS` em [`subscribe-newsletter.ts`](https://github.com/purelifeministriesbrasil/backend/blob/f5d1388700c768901ab236b24c8cd2b4db9a0be2/src/application/usecases/subscribe-newsletter.ts).
 
 ### RN-005-B: Códigos de Referência
 * **Regra:** triagem usa `PLM-XXXX-XXXX` e contato `CTT-XXXX-XXXX`, com caracteres do alfabeto Crockford Base32 (sem I, L, O, U) e 40 bits de entropia de CSPRNG.
-* **Aplicação:** [`reference-code.ts`](https://github.com/purelifeministriesbrasil/backend/blob/ca9737fb48cdcad70b7bfddfd9cb76ea65fd1e7d/src/application/reference-code.ts). O código é anulado no expurgo.
+* **Aplicação:** [`reference-code.ts`](https://github.com/purelifeministriesbrasil/backend/blob/f5d1388700c768901ab236b24c8cd2b4db9a0be2/src/application/reference-code.ts). O código é anulado no expurgo.
 
 ### RN-006: Higienização de Logs (Zero PII em Telemetria)
 * **Regra:** Nenhum dado pessoal identificável (nome, e-mail, telefone, relato, token bancário ou cookie) pode ser registrado em logs da Cloudflare ou de plataformas de APM.

@@ -1,18 +1,26 @@
 # Variáveis de Ambiente e Configuração
 
+!!! note "Baseline de código atualizada em 04/12/2026"
+    Os permalinks desta página foram movidos para o `main` atual (conferência de que cada caminho existe no novo commit):
+
+    - backend: `f5d1388` (era `ca9737f`)
+    - frontend: `21a5c87` (era `4a08dfc`)
+
+    Os textos com baseline original foram escritos contra o commit anterior. **Não foram todos reconferidos** contra o código novo; a releitura depende de quem altera a página.
+
 Referências de código desta página: backend `ca9737f` (2026-10-29), frontend `4a08dfc` (2026-10-29).
 
 Segurança por padrão: o frontend só recebe valores **públicos**; todos os segredos ficam no Worker
 (`wrangler secret put`) ou no cofre da organização. O Worker valida a configuração de cada funcionalidade a cada
 requisição e **falha fechado** (`503` + log com os nomes das chaves inválidas, nunca os valores).
 
-Arquivos de referência no código: [`frontend/.env.example`](https://github.com/purelifeministriesbrasil/frontend/blob/4a08dfc03ef6f5cc6adf907da5bfa454960a9add/.env.example), [`backend/.dev.vars.example`](https://github.com/purelifeministriesbrasil/backend/blob/ca9737fb48cdcad70b7bfddfd9cb76ea65fd1e7d/.dev.vars.example) (Worker em desenvolvimento) e [`backend/.env.example`](https://github.com/purelifeministriesbrasil/backend/blob/ca9737fb48cdcad70b7bfddfd9cb76ea65fd1e7d/.env.example) (scripts Node: migrations, caixa pastoral, testes de integração).
+Arquivos de referência no código: [`frontend/.env.example`](https://github.com/purelifeministriesbrasil/frontend/blob/21a5c876df1513a1f3982c225febb2e7e854e5af/.env.example), [`backend/.dev.vars.example`](https://github.com/purelifeministriesbrasil/backend/blob/f5d1388700c768901ab236b24c8cd2b4db9a0be2/.dev.vars.example) (Worker em desenvolvimento) e [`backend/.env.example`](https://github.com/purelifeministriesbrasil/backend/blob/f5d1388700c768901ab236b24c8cd2b4db9a0be2/.env.example) (scripts Node: migrations, caixa pastoral, testes de integração).
 
 ---
 
 ## 0. Matriz por funcionalidade (backend)
 
-O Worker valida cada grupo de configuração por requisição ([`env.ts`](https://github.com/purelifeministriesbrasil/backend/blob/ca9737fb48cdcad70b7bfddfd9cb76ea65fd1e7d/src/infrastructure/config/env.ts)). Uma funcionalidade só responde se **todas** as variáveis do seu grupo estiverem válidas; caso contrário, `503` e log `config.invalid` com os **nomes** (nunca os valores).
+O Worker valida cada grupo de configuração por requisição ([`env.ts`](https://github.com/purelifeministriesbrasil/backend/blob/f5d1388700c768901ab236b24c8cd2b4db9a0be2/src/infrastructure/config/env.ts)). Uma funcionalidade só responde se **todas** as variáveis do seu grupo estiverem válidas; caso contrário, `503` e log `config.invalid` com os **nomes** (nunca os valores).
 
 | Rota / função | Banco | Cripto (`TRIAGE_KEY_V*`, `HASH_PEPPER`) | Turnstile | E-mail (3 chaves) | Pagamento |
 |---|---|---|---|---|---|
@@ -30,7 +38,7 @@ O grupo **e-mail** exige as **três** variáveis juntas: `RESEND_API_KEY`, `EMAI
 
 ## 1. Frontend (variáveis de build)
 
-No pipeline, os valores vêm do workflow [`ci.yml`](https://github.com/purelifeministriesbrasil/frontend/blob/4a08dfc03ef6f5cc6adf907da5bfa454960a9add/.github/workflows/ci.yml) (ver [Deploy, §8](../operations/deployment.md#8-site-cloudflare-pages)); localmente, de `frontend/.env`.
+No pipeline, os valores vêm do workflow [`ci.yml`](https://github.com/purelifeministriesbrasil/frontend/blob/21a5c876df1513a1f3982c225febb2e7e854e5af/.github/workflows/ci.yml) (ver [Deploy, §8](../operations/deployment.md#8-site-cloudflare-pages)); localmente, de `frontend/.env`.
 
 | Variável | Lida pelo código? | Exemplo | Uso |
 |---|---|---|---|

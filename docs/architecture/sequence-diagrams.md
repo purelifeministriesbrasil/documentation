@@ -1,5 +1,12 @@
 # Diagramas de Sequência
 
+!!! note "Baseline de código atualizada em 04/12/2026"
+    Os permalinks desta página foram movidos para o `main` atual (conferência de que cada caminho existe no novo commit):
+
+    - backend: `f5d1388` (era `ca9737f`)
+
+    Os textos com baseline original foram escritos contra o commit anterior. **Não foram todos reconferidos** contra o código novo; a releitura depende de quem altera a página.
+
 Referências de código desta página: backend `ca9737f` (2026-10-29).
 
 Fluxos reais implementados em `backend/src` e `frontend/src`. O navegador **nunca** acessa o banco: toda
@@ -117,7 +124,7 @@ sequenceDiagram
     end
 ```
 
-Evidência: [`presentation/webhooks/payment.ts`](https://github.com/purelifeministriesbrasil/backend/blob/ca9737fb48cdcad70b7bfddfd9cb76ea65fd1e7d/src/presentation/webhooks/payment.ts), [`mercadopago.ts`](https://github.com/purelifeministriesbrasil/backend/blob/ca9737fb48cdcad70b7bfddfd9cb76ea65fd1e7d/src/infrastructure/payments/mercadopago.ts), [`process-payment-event.ts`](https://github.com/purelifeministriesbrasil/backend/blob/ca9737fb48cdcad70b7bfddfd9cb76ea65fd1e7d/src/application/usecases/process-payment-event.ts); testes em `webhook.test.ts` e `gateways.test.ts`.
+Evidência: [`presentation/webhooks/payment.ts`](https://github.com/purelifeministriesbrasil/backend/blob/f5d1388700c768901ab236b24c8cd2b4db9a0be2/src/presentation/webhooks/payment.ts), [`mercadopago.ts`](https://github.com/purelifeministriesbrasil/backend/blob/f5d1388700c768901ab236b24c8cd2b4db9a0be2/src/infrastructure/payments/mercadopago.ts), [`process-payment-event.ts`](https://github.com/purelifeministriesbrasil/backend/blob/f5d1388700c768901ab236b24c8cd2b4db9a0be2/src/application/usecases/process-payment-event.ts); testes em `webhook.test.ts` e `gateways.test.ts`.
 
 ## 4. Newsletter (double opt-in)
 
@@ -162,7 +169,7 @@ sequenceDiagram
     Note over W,DB: Uma exceção na etapa de triagens interrompe a execução antes dos contatos (log cron.purge_failed). A próxima execução diária reprocessa. Registros acima de 500 por tipo ficam para os dias seguintes.
 ```
 
-Evidência: [`index.ts`](https://github.com/purelifeministriesbrasil/backend/blob/ca9737fb48cdcad70b7bfddfd9cb76ea65fd1e7d/src/index.ts) (`scheduled`), [`cron/purge.ts`](https://github.com/purelifeministriesbrasil/backend/blob/ca9737fb48cdcad70b7bfddfd9cb76ea65fd1e7d/src/presentation/cron/purge.ts), [`purge-repository.ts`](https://github.com/purelifeministriesbrasil/backend/blob/ca9737fb48cdcad70b7bfddfd9cb76ea65fd1e7d/src/infrastructure/db/purge-repository.ts); teste em `purge.test.ts`. Ver R3 em [Modelagem de Ameaças](../security/threat-model.md#5-riscos-e-pendencias-conhecidos).
+Evidência: [`index.ts`](https://github.com/purelifeministriesbrasil/backend/blob/f5d1388700c768901ab236b24c8cd2b4db9a0be2/src/index.ts) (`scheduled`), [`cron/purge.ts`](https://github.com/purelifeministriesbrasil/backend/blob/f5d1388700c768901ab236b24c8cd2b4db9a0be2/src/presentation/cron/purge.ts), [`purge-repository.ts`](https://github.com/purelifeministriesbrasil/backend/blob/f5d1388700c768901ab236b24c8cd2b4db9a0be2/src/infrastructure/db/purge-repository.ts); teste em `purge.test.ts`. Ver R3 em [Modelagem de Ameaças](../security/threat-model.md#5-riscos-e-pendencias-conhecidos).
 
 ## 6. Leitura pastoral
 

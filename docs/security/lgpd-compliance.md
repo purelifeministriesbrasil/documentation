@@ -1,5 +1,12 @@
 # Controles de Privacidade e Tratamento de Dados (LGPD)
 
+!!! note "Baseline de código atualizada em 04/12/2026"
+    Os permalinks desta página foram movidos para o `main` atual (conferência de que cada caminho existe no novo commit):
+
+    - backend: `f5d1388` (era `ca9737f`)
+
+    Os textos com baseline original foram escritos contra o commit anterior. **Não foram todos reconferidos** contra o código novo; a releitura depende de quem altera a página.
+
 Esta página registra **controles técnicos implementados** e o que ainda depende de decisão ou validação. **Não é parecer jurídico** e não declara conformidade integral com a Lei nº 13.709/2018: a adequação final cabe ao encarregado de dados (DPO) e à assessoria jurídica da organização. Baseline auditada: backend `ca9737f`, frontend `4a08dfc`.
 
 ---
@@ -21,11 +28,11 @@ Esta página registra **controles técnicos implementados** e o que ainda depend
 
 | Princípio | Controle | Evidência |
 |---|---|---|
-| Minimização | Relato é opcional; notificações à equipe carregam só o código de referência | [`submit-triage.ts`](https://github.com/purelifeministriesbrasil/backend/blob/ca9737fb48cdcad70b7bfddfd9cb76ea65fd1e7d/src/application/usecases/submit-triage.ts), `tests/canary.test.ts` |
+| Minimização | Relato é opcional; notificações à equipe carregam só o código de referência | [`submit-triage.ts`](https://github.com/purelifeministriesbrasil/backend/blob/f5d1388700c768901ab236b24c8cd2b4db9a0be2/src/application/usecases/submit-triage.ts), `tests/canary.test.ts` |
 | Segurança | AES-256-GCM com AAD; RLS sem políticas; `REVOKE` de `anon`/`authenticated`; logs com scrubber | [Criptografia](crypto-architecture.md), [Hardening](../operations/database-hardening.md), [Observabilidade](../operations/observability.md) |
 | Prova de consentimento | Versão da política, data e rota | `*_consents`, `newsletter_subscriptions.policy_version/consented_at` |
-| Controle de acesso | Leitura pastoral exige `--reason` (mín. 5 caracteres) e grava `audit_events` | [`pastoral-inbox.mjs`](https://github.com/purelifeministriesbrasil/backend/blob/ca9737fb48cdcad70b7bfddfd9cb76ea65fd1e7d/scripts/pastoral-inbox.mjs) |
-| Retenção | Expurgo diário de triagens e contatos (ver §3) | [`purge-repository.ts`](https://github.com/purelifeministriesbrasil/backend/blob/ca9737fb48cdcad70b7bfddfd9cb76ea65fd1e7d/src/infrastructure/db/purge-repository.ts) |
+| Controle de acesso | Leitura pastoral exige `--reason` (mín. 5 caracteres) e grava `audit_events` | [`pastoral-inbox.mjs`](https://github.com/purelifeministriesbrasil/backend/blob/f5d1388700c768901ab236b24c8cd2b4db9a0be2/scripts/pastoral-inbox.mjs) |
+| Retenção | Expurgo diário de triagens e contatos (ver §3) | [`purge-repository.ts`](https://github.com/purelifeministriesbrasil/backend/blob/f5d1388700c768901ab236b24c8cd2b4db9a0be2/src/infrastructure/db/purge-repository.ts) |
 
 ## 3. Retenção: comportamento atual por tabela
 
@@ -46,8 +53,8 @@ Prazos de newsletter, auditoria e webhooks adotados em 21/11/2026 ([Inventário 
 
 | Aspecto | Valor (código) |
 |---|---|
-| Agendamento | `crons = ["0 3 * * *"]` em [`wrangler.toml`](https://github.com/purelifeministriesbrasil/backend/blob/ca9737fb48cdcad70b7bfddfd9cb76ea65fd1e7d/wrangler.toml) |
-| Lote | `LIMIT 500` por tipo e por execução ([`purge-triage.ts`](https://github.com/purelifeministriesbrasil/backend/blob/ca9737fb48cdcad70b7bfddfd9cb76ea65fd1e7d/src/application/usecases/purge-triage.ts), [`purge-contacts.ts`](https://github.com/purelifeministriesbrasil/backend/blob/ca9737fb48cdcad70b7bfddfd9cb76ea65fd1e7d/src/application/usecases/purge-contacts.ts)) |
+| Agendamento | `crons = ["0 3 * * *"]` em [`wrangler.toml`](https://github.com/purelifeministriesbrasil/backend/blob/f5d1388700c768901ab236b24c8cd2b4db9a0be2/wrangler.toml) |
+| Lote | `LIMIT 500` por tipo e por execução ([`purge-triage.ts`](https://github.com/purelifeministriesbrasil/backend/blob/f5d1388700c768901ab236b24c8cd2b4db9a0be2/src/application/usecases/purge-triage.ts), [`purge-contacts.ts`](https://github.com/purelifeministriesbrasil/backend/blob/f5d1388700c768901ab236b24c8cd2b4db9a0be2/src/application/usecases/purge-contacts.ts)) |
 | Critério | `retention_until < agora` e `purged_at IS NULL` |
 | Ordem | Triagens primeiro, depois contatos, na mesma execução |
 | Garantia no banco | CHECK `triage_purged_clean` e `contact_purged_clean` |

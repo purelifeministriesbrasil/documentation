@@ -1,5 +1,12 @@
 # Observabilidade, Telemetria & Monitoramento
 
+!!! note "Baseline de código atualizada em 04/12/2026"
+    Os permalinks desta página foram movidos para o `main` atual (conferência de que cada caminho existe no novo commit):
+
+    - backend: `f5d1388` (era `ca9737f`)
+
+    Os textos com baseline original foram escritos contra o commit anterior. **Não foram todos reconferidos** contra o código novo; a releitura depende de quem altera a página.
+
 Esta página descreve o que o backend **realmente emite** (baseline `ca9737f`) e separa o que é implementado do que depende de configuração externa. A regra central é a privacidade pastoral: a telemetria mede a saúde técnica, nunca o conteúdo dos relatos.
 
 ---
@@ -7,15 +14,15 @@ Esta página descreve o que o backend **realmente emite** (baseline `ca9737f`) e
 ## 1. Princípio de sigilo
 
 !!! danger "Regra inviolável"
-    Nenhum relato, nome, telefone, e-mail ou cabeçalho de autorização pode ir para logs. O Worker passa todo contexto de log por [`scrubber.ts`](https://github.com/purelifeministriesbrasil/backend/blob/ca9737fb48cdcad70b7bfddfd9cb76ea65fd1e7d/src/infrastructure/observability/scrubber.ts).
+    Nenhum relato, nome, telefone, e-mail ou cabeçalho de autorização pode ir para logs. O Worker passa todo contexto de log por [`scrubber.ts`](https://github.com/purelifeministriesbrasil/backend/blob/f5d1388700c768901ab236b24c8cd2b4db9a0be2/src/infrastructure/observability/scrubber.ts).
 
-O scrubber substitui por `[REDACTED]` chaves como `fullName`, `name`, `email`, `phone`, `report`, `message`, `pixCopyPaste`, `authorization`, `cookie`, `x-signature` e qualquer chave que **contenha** `email`, `phone`, `token`, `secret`, `password`, `cipher`, `plaintext` ou `apikey`. Funciona recursivamente. Testes: [`scrubber.test.ts`](https://github.com/purelifeministriesbrasil/backend/blob/ca9737fb48cdcad70b7bfddfd9cb76ea65fd1e7d/tests/scrubber.test.ts) e [`canary.test.ts`](https://github.com/purelifeministriesbrasil/backend/blob/ca9737fb48cdcad70b7bfddfd9cb76ea65fd1e7d/tests/canary.test.ts).
+O scrubber substitui por `[REDACTED]` chaves como `fullName`, `name`, `email`, `phone`, `report`, `message`, `pixCopyPaste`, `authorization`, `cookie`, `x-signature` e qualquer chave que **contenha** `email`, `phone`, `token`, `secret`, `password`, `cipher`, `plaintext` ou `apikey`. Funciona recursivamente. Testes: [`scrubber.test.ts`](https://github.com/purelifeministriesbrasil/backend/blob/f5d1388700c768901ab236b24c8cd2b4db9a0be2/tests/scrubber.test.ts) e [`canary.test.ts`](https://github.com/purelifeministriesbrasil/backend/blob/f5d1388700c768901ab236b24c8cd2b4db9a0be2/tests/canary.test.ts).
 
-Além disso, o código evita colocar mensagens de erro de drivers nos logs: [`errorCode()`](https://github.com/purelifeministriesbrasil/backend/blob/ca9737fb48cdcad70b7bfddfd9cb76ea65fd1e7d/src/infrastructure/observability/logger.ts) registra só o `code` ou o nome do erro.
+Além disso, o código evita colocar mensagens de erro de drivers nos logs: [`errorCode()`](https://github.com/purelifeministriesbrasil/backend/blob/f5d1388700c768901ab236b24c8cd2b4db9a0be2/src/infrastructure/observability/logger.ts) registra só o `code` ou o nome do erro.
 
 ## 2. Formato real do log
 
-[`logger.ts`](https://github.com/purelifeministriesbrasil/backend/blob/ca9737fb48cdcad70b7bfddfd9cb76ea65fd1e7d/src/infrastructure/observability/logger.ts) escreve **uma linha JSON** por evento em `console.log/warn/error`. O Worker tem `[observability] enabled = true` em [`wrangler.toml`](https://github.com/purelifeministriesbrasil/backend/blob/ca9737fb48cdcad70b7bfddfd9cb76ea65fd1e7d/wrangler.toml), então as linhas ficam no Workers Logs da Cloudflare.
+[`logger.ts`](https://github.com/purelifeministriesbrasil/backend/blob/f5d1388700c768901ab236b24c8cd2b4db9a0be2/src/infrastructure/observability/logger.ts) escreve **uma linha JSON** por evento em `console.log/warn/error`. O Worker tem `[observability] enabled = true` em [`wrangler.toml`](https://github.com/purelifeministriesbrasil/backend/blob/f5d1388700c768901ab236b24c8cd2b4db9a0be2/wrangler.toml), então as linhas ficam no Workers Logs da Cloudflare.
 
 ```json
 {"level":"info","event":"cron.purge_completed","ts":"2026-11-07T03:00:01.234Z","triagePurged":3,"contactsPurged":1}
@@ -35,19 +42,19 @@ Além disso, o código evita colocar mensagens de erro de drivers nos logs: [`er
 
 | Evento | Nível | Contexto | Origem |
 |---|---|---|---|
-| `request.unhandled_error` | error | `code` | [`index.ts`](https://github.com/purelifeministriesbrasil/backend/blob/ca9737fb48cdcad70b7bfddfd9cb76ea65fd1e7d/src/index.ts) |
+| `request.unhandled_error` | error | `code` | [`index.ts`](https://github.com/purelifeministriesbrasil/backend/blob/f5d1388700c768901ab236b24c8cd2b4db9a0be2/src/index.ts) |
 | `config.invalid` | error | `feature`, `invalidKeys` (só nomes) | `index.ts` |
-| `turnstile.rejected` | info | `codes` | [`turnstile.ts`](https://github.com/purelifeministriesbrasil/backend/blob/ca9737fb48cdcad70b7bfddfd9cb76ea65fd1e7d/src/infrastructure/security/turnstile.ts) |
+| `turnstile.rejected` | info | `codes` | [`turnstile.ts`](https://github.com/purelifeministriesbrasil/backend/blob/f5d1388700c768901ab236b24c8cd2b4db9a0be2/src/infrastructure/security/turnstile.ts) |
 | `turnstile.siteverify_http_error` | warn | `status` | `turnstile.ts` |
 | `turnstile.siteverify_unreachable` | warn | `reason` | `turnstile.ts` |
 | `email.notifications_disabled` | warn | `invalidKeys` | `index.ts` |
-| `email.send_failed` | warn | `kind`, `status`/`reason` | [`resend.ts`](https://github.com/purelifeministriesbrasil/backend/blob/ca9737fb48cdcad70b7bfddfd9cb76ea65fd1e7d/src/infrastructure/email/resend.ts) |
-| `asaas.request_failed` / `asaas.charge_rejected` / `asaas.qrcode_rejected` | warn | `path`, `status`, `reason` | [`asaas.ts`](https://github.com/purelifeministriesbrasil/backend/blob/ca9737fb48cdcad70b7bfddfd9cb76ea65fd1e7d/src/infrastructure/payments/asaas.ts) |
-| `mercadopago.request_failed` / `mercadopago.charge_rejected` | warn | `status`, `reason` | [`mercadopago.ts`](https://github.com/purelifeministriesbrasil/backend/blob/ca9737fb48cdcad70b7bfddfd9cb76ea65fd1e7d/src/infrastructure/payments/mercadopago.ts) |
-| `webhook.rejected` | warn | `provider`, `reason` | [`webhooks/payment.ts`](https://github.com/purelifeministriesbrasil/backend/blob/ca9737fb48cdcad70b7bfddfd9cb76ea65fd1e7d/src/presentation/webhooks/payment.ts) |
+| `email.send_failed` | warn | `kind`, `status`/`reason` | [`resend.ts`](https://github.com/purelifeministriesbrasil/backend/blob/f5d1388700c768901ab236b24c8cd2b4db9a0be2/src/infrastructure/email/resend.ts) |
+| `asaas.request_failed` / `asaas.charge_rejected` / `asaas.qrcode_rejected` | warn | `path`, `status`, `reason` | [`asaas.ts`](https://github.com/purelifeministriesbrasil/backend/blob/f5d1388700c768901ab236b24c8cd2b4db9a0be2/src/infrastructure/payments/asaas.ts) |
+| `mercadopago.request_failed` / `mercadopago.charge_rejected` | warn | `status`, `reason` | [`mercadopago.ts`](https://github.com/purelifeministriesbrasil/backend/blob/f5d1388700c768901ab236b24c8cd2b4db9a0be2/src/infrastructure/payments/mercadopago.ts) |
+| `webhook.rejected` | warn | `provider`, `reason` | [`webhooks/payment.ts`](https://github.com/purelifeministriesbrasil/backend/blob/f5d1388700c768901ab236b24c8cd2b4db9a0be2/src/presentation/webhooks/payment.ts) |
 | `webhook.event_ignored` | warn | `provider`, `eventId`, `reason` | `webhooks/payment.ts` |
 | `webhook.dead_letter` | error | `provider`, `eventId` | `webhooks/payment.ts` |
-| `cron.purge_completed` | info | `triagePurged`, `contactsPurged` | [`cron/purge.ts`](https://github.com/purelifeministriesbrasil/backend/blob/ca9737fb48cdcad70b7bfddfd9cb76ea65fd1e7d/src/presentation/cron/purge.ts) |
+| `cron.purge_completed` | info | `triagePurged`, `contactsPurged` | [`cron/purge.ts`](https://github.com/purelifeministriesbrasil/backend/blob/f5d1388700c768901ab236b24c8cd2b4db9a0be2/src/presentation/cron/purge.ts) |
 | `cron.purge_skipped` | error | `reason` | `index.ts` |
 | `cron.purge_step_failed` | error | `step`, `reference`, `code`, `purgedSoFar` | `cron/purge.ts` |
 | `cron.purge_failed` | error | `code` | `index.ts` |
@@ -77,7 +84,7 @@ Os limites exatos de bytes por rota estão na página de [Schemas comuns](../sch
 
 ## 5. Health check
 
-`GET /health` ([`health.ts`](https://github.com/purelifeministriesbrasil/backend/blob/ca9737fb48cdcad70b7bfddfd9cb76ea65fd1e7d/src/presentation/health.ts)) responde 200 com `{"status":"healthy","service":"purelife-api","timestamp":"…"}` e `Cache-Control: no-store`, **sem tocar no banco** (portanto não prova que o banco está acessível). Não há campo `version`.
+`GET /health` ([`health.ts`](https://github.com/purelifeministriesbrasil/backend/blob/f5d1388700c768901ab236b24c8cd2b4db9a0be2/src/presentation/health.ts)) responde 200 com `{"status":"healthy","service":"purelife-api","timestamp":"…"}` e `Cache-Control: no-store`, **sem tocar no banco** (portanto não prova que o banco está acessível). Não há campo `version`.
 
 ## 6. O que não está implementado ou verificado
 

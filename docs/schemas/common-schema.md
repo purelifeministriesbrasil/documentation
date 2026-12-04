@@ -1,9 +1,17 @@
 # Contratos Comuns (`schemas/common`)
 
+!!! note "Baseline de código atualizada em 04/12/2026"
+    Os permalinks desta página foram movidos para o `main` atual (conferência de que cada caminho existe no novo commit):
+
+    - backend: `f5d1388` (era `ca9737f`)
+    - frontend: `21a5c87` (era `4a08dfc`)
+
+    Os textos com baseline original foram escritos contra o commit anterior. **Não foram todos reconferidos** contra o código novo; a releitura depende de quem altera a página.
+
 Blocos de validação compartilhados pelos quatro contratos ([triagem](triage-schema.md), [contato](contact-schema.md), [newsletter](newsletter-schema.md), [doação](donation-schema.md)). Antes, o mesmo trecho era repetido em cada página; agora há uma só fonte.
 
 !!! info "Fonte de verdade e sincronização"
-    Código canônico: [`backend/src/schemas/common/schema.ts`](https://github.com/purelifeministriesbrasil/backend/blob/ca9737fb48cdcad70b7bfddfd9cb76ea65fd1e7d/src/schemas/common/schema.ts). O `frontend` mantém cópia **byte a byte** em `src/schemas/` (mesma versão exata do Zod, API `zod/mini`). Na baseline auditada (backend `ca9737f`, frontend `4a08dfc`) os arquivos são idênticos, mas a sincronização é **manual**: nenhum teste, script ou workflow detecta deriva (R7). Altere os dois repositórios no mesmo ciclo.
+    Código canônico: [`backend/src/schemas/common/schema.ts`](https://github.com/purelifeministriesbrasil/backend/blob/f5d1388700c768901ab236b24c8cd2b4db9a0be2/src/schemas/common/schema.ts). O `frontend` mantém cópia **byte a byte** em `src/schemas/` (mesma versão exata do Zod, API `zod/mini`). Na baseline auditada (backend `ca9737f`, frontend `4a08dfc`) os arquivos são idênticos, mas a sincronização é **manual**: nenhum teste, script ou workflow detecta deriva (R7). Altere os dois repositórios no mesmo ciclo.
 
 ## Definição (`zod/mini`)
 
@@ -70,8 +78,8 @@ Resultados abaixo foram **executados contra o Zod real** do backend durante esta
 | `Sec-Fetch-Site` presente e fora de `same-origin`/`same-site` | `403` | `guardRequest` |
 | Corpo lido acima do limite | `413 { "error": "payload_too_large" }` | `readJson` |
 | Falha de validação | `422` | schema |
-| Turnstile reprovado | `403` | [`turnstile.ts`](https://github.com/purelifeministriesbrasil/backend/blob/ca9737fb48cdcad70b7bfddfd9cb76ea65fd1e7d/src/infrastructure/security/turnstile.ts) |
-| Configuração da funcionalidade inválida | `503` | [`env.ts`](https://github.com/purelifeministriesbrasil/backend/blob/ca9737fb48cdcad70b7bfddfd9cb76ea65fd1e7d/src/infrastructure/config/env.ts) |
+| Turnstile reprovado | `403` | [`turnstile.ts`](https://github.com/purelifeministriesbrasil/backend/blob/f5d1388700c768901ab236b24c8cd2b4db9a0be2/src/infrastructure/security/turnstile.ts) |
+| Configuração da funcionalidade inválida | `503` | [`env.ts`](https://github.com/purelifeministriesbrasil/backend/blob/f5d1388700c768901ab236b24c8cd2b4db9a0be2/src/infrastructure/config/env.ts) |
 
 !!! warning "Checagem de origem não é autenticação"
     A requisição é recusada (`403`) se **não tiver** `Origin` nem `Sec-Fetch-Site`, se `Origin` for diferente do site, ou se `Sec-Fetch-Site` não for `same-origin`/`same-site` (`request-guards.ts`). Um cliente que não é navegador pode enviar esses cabeçalhos; a proteção contra abuso depende do Turnstile (quando o token é exigido), do rate limit do Worker (`enforce` desde 14/11/2026) e da regra da zona.
@@ -80,10 +88,10 @@ Resultados abaixo foram **executados contra o Zod real** do backend durante esta
 
 | Rota | Limite | Arquivo |
 |---|---|---|
-| `POST /api/forms/triagem` | 8 192 bytes | [`forms/triagem.ts`](https://github.com/purelifeministriesbrasil/backend/blob/ca9737fb48cdcad70b7bfddfd9cb76ea65fd1e7d/src/presentation/forms/triagem.ts) |
-| `POST /api/forms/contato` | 8 192 bytes | [`forms/contato.ts`](https://github.com/purelifeministriesbrasil/backend/blob/ca9737fb48cdcad70b7bfddfd9cb76ea65fd1e7d/src/presentation/forms/contato.ts) |
-| `POST /api/forms/newsletter` | 1 024 bytes | [`forms/newsletter.ts`](https://github.com/purelifeministriesbrasil/backend/blob/ca9737fb48cdcad70b7bfddfd9cb76ea65fd1e7d/src/presentation/forms/newsletter.ts) |
-| `POST /api/donations/create-pix` | 4 096 bytes | [`donations/create-pix.ts`](https://github.com/purelifeministriesbrasil/backend/blob/ca9737fb48cdcad70b7bfddfd9cb76ea65fd1e7d/src/presentation/donations/create-pix.ts) |
-| `POST /api/webhooks/payment` | 64 000 bytes → `413` | [`webhooks/payment.ts`](https://github.com/purelifeministriesbrasil/backend/blob/ca9737fb48cdcad70b7bfddfd9cb76ea65fd1e7d/src/presentation/webhooks/payment.ts) |
+| `POST /api/forms/triagem` | 8 192 bytes | [`forms/triagem.ts`](https://github.com/purelifeministriesbrasil/backend/blob/f5d1388700c768901ab236b24c8cd2b4db9a0be2/src/presentation/forms/triagem.ts) |
+| `POST /api/forms/contato` | 8 192 bytes | [`forms/contato.ts`](https://github.com/purelifeministriesbrasil/backend/blob/f5d1388700c768901ab236b24c8cd2b4db9a0be2/src/presentation/forms/contato.ts) |
+| `POST /api/forms/newsletter` | 1 024 bytes | [`forms/newsletter.ts`](https://github.com/purelifeministriesbrasil/backend/blob/f5d1388700c768901ab236b24c8cd2b4db9a0be2/src/presentation/forms/newsletter.ts) |
+| `POST /api/donations/create-pix` | 4 096 bytes | [`donations/create-pix.ts`](https://github.com/purelifeministriesbrasil/backend/blob/f5d1388700c768901ab236b24c8cd2b4db9a0be2/src/presentation/donations/create-pix.ts) |
+| `POST /api/webhooks/payment` | 64 000 bytes → `413` | [`webhooks/payment.ts`](https://github.com/purelifeministriesbrasil/backend/blob/f5d1388700c768901ab236b24c8cd2b4db9a0be2/src/presentation/webhooks/payment.ts) |
 
-O cabeçalho `Idempotency-Key` (UUID v4, normalizado em minúsculas) é lido por `readIdempotencyKey`; o cliente gera um novo por tentativa lógica e reutiliza em retentativas de rede ([`api.ts`](https://github.com/purelifeministriesbrasil/frontend/blob/4a08dfc03ef6f5cc6adf907da5bfa454960a9add/src/lib/api.ts)).
+O cabeçalho `Idempotency-Key` (UUID v4, normalizado em minúsculas) é lido por `readIdempotencyKey`; o cliente gera um novo por tentativa lógica e reutiliza em retentativas de rede ([`api.ts`](https://github.com/purelifeministriesbrasil/frontend/blob/21a5c876df1513a1f3982c225febb2e7e854e5af/src/lib/api.ts)).

@@ -1,10 +1,17 @@
 # Estrutura do Frontend
 
-Site estático em **Astro 5** (`output: 'static'`) com **ilhas Preact** em [`frontend/src`](https://github.com/purelifeministriesbrasil/frontend/blob/4a08dfc03ef6f5cc6adf907da5bfa454960a9add/src). Baseline: frontend `4a08dfc`. Contexto: [Visão Geral](system-overview.md) e [ADR-009](../adrs/ADR-009-performance-ilhas-preact-imagens.md).
+!!! note "Baseline de código atualizada em 04/12/2026"
+    Os permalinks desta página foram movidos para o `main` atual (conferência de que cada caminho existe no novo commit):
+
+    - frontend: `21a5c87` (era `4a08dfc`)
+
+    Os textos com baseline original foram escritos contra o commit anterior. **Não foram todos reconferidos** contra o código novo; a releitura depende de quem altera a página.
+
+Site estático em **Astro 5** (`output: 'static'`) com **ilhas Preact** em [`frontend/src`](https://github.com/purelifeministriesbrasil/frontend/blob/21a5c876df1513a1f3982c225febb2e7e854e5af/src). Baseline: frontend `4a08dfc`. Contexto: [Visão Geral](system-overview.md) e [ADR-009](../adrs/ADR-009-performance-ilhas-preact-imagens.md).
 
 ## 1. Rotas (18 páginas estáticas)
 
-As 18 saídas são exigidas por [`verify-topology.mjs`](https://github.com/purelifeministriesbrasil/frontend/blob/4a08dfc03ef6f5cc6adf907da5bfa454960a9add/scripts/verify-topology.mjs), que falha o build se alguma não existir como HTML estático.
+As 18 saídas são exigidas por [`verify-topology.mjs`](https://github.com/purelifeministriesbrasil/frontend/blob/21a5c876df1513a1f3982c225febb2e7e854e5af/scripts/verify-topology.mjs), que falha o build se alguma não existir como HTML estático.
 
 | Rota | Arquivo em `src/pages/` | Ilha interativa |
 |---|---|---|
@@ -44,9 +51,9 @@ As 18 saídas são exigidas por [`verify-topology.mjs`](https://github.com/purel
 
 | Item | Local | Papel |
 |---|---|---|
-| Configuração institucional | [`lib/site-config.ts`](https://github.com/purelifeministriesbrasil/frontend/blob/4a08dfc03ef6f5cc6adf907da5bfa454960a9add/src/lib/site-config.ts) | Contatos, links, origem do site, `apiBaseUrl` (de `PUBLIC_API_URL`), site key do Turnstile e versão da política de privacidade registrada no consentimento |
+| Configuração institucional | [`lib/site-config.ts`](https://github.com/purelifeministriesbrasil/frontend/blob/21a5c876df1513a1f3982c225febb2e7e854e5af/src/lib/site-config.ts) | Contatos, links, origem do site, `apiBaseUrl` (de `PUBLIC_API_URL`), site key do Turnstile e versão da política de privacidade registrada no consentimento |
 | Conteúdo editável | `src/data/` (`programs`, `testimonials`, `timeline`, `campus-photos`, `usa-trip`) | Ver [Gestão de Conteúdo](../operations/content-management.md) |
-| Cliente HTTP | [`lib/api.ts`](https://github.com/purelifeministriesbrasil/frontend/blob/4a08dfc03ef6f5cc6adf907da5bfa454960a9add/src/lib/api.ts) | `postJson` com timeout de 15 s e cabeçalho `Idempotency-Key` (UUID v4 por tentativa lógica) |
+| Cliente HTTP | [`lib/api.ts`](https://github.com/purelifeministriesbrasil/frontend/blob/21a5c876df1513a1f3982c225febb2e7e854e5af/src/lib/api.ts) | `postJson` com timeout de 15 s e cabeçalho `Idempotency-Key` (UUID v4 por tentativa lógica) |
 | Contratos | `src/schemas/` | Cópia dos schemas do backend; ver [Schemas comuns](../schemas/common-schema.md) |
 | SEO | `lib/seo.ts`, `BaseLayout.astro` | Meta tags e JSON-LD |
 
@@ -59,8 +66,8 @@ As 18 saídas são exigidas por [`verify-topology.mjs`](https://github.com/purel
 
 | Mecanismo | Arquivo | Efeito |
 |---|---|---|
-| Cabeçalhos e cache | [`public/_headers`](https://github.com/purelifeministriesbrasil/frontend/blob/4a08dfc03ef6f5cc6adf907da5bfa454960a9add/public/_headers) | HSTS, `X-Content-Type-Options`, `X-Frame-Options: DENY`, `Referrer-Policy`, `Permissions-Policy`, `Cross-Origin-Opener-Policy`; `no-store` em `/triagem/*` e `/newsletter/*` |
-| CSP por hash | [`scripts/generate-csp.mjs`](https://github.com/purelifeministriesbrasil/frontend/blob/4a08dfc03ef6f5cc6adf907da5bfa454960a9add/scripts/generate-csp.mjs) | Substitui `__CSP__` com os SHA-256 dos scripts inline e a origem da API; **falha o build** se houver handlers inline |
+| Cabeçalhos e cache | [`public/_headers`](https://github.com/purelifeministriesbrasil/frontend/blob/21a5c876df1513a1f3982c225febb2e7e854e5af/public/_headers) | HSTS, `X-Content-Type-Options`, `X-Frame-Options: DENY`, `Referrer-Policy`, `Permissions-Policy`, `Cross-Origin-Opener-Policy`; `no-store` em `/triagem/*` e `/newsletter/*` |
+| CSP por hash | [`scripts/generate-csp.mjs`](https://github.com/purelifeministriesbrasil/frontend/blob/21a5c876df1513a1f3982c225febb2e7e854e5af/scripts/generate-csp.mjs) | Substitui `__CSP__` com os SHA-256 dos scripts inline e a origem da API; **falha o build** se houver handlers inline |
 | Sem estilo inline | `scripts/verify-no-inline-style.mjs` | Falha se houver atributo `style` |
 | Redirecionamentos | `public/_redirects` | 301 do site antigo (WordPress) |
 

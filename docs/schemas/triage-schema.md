@@ -1,11 +1,18 @@
 # Esquema de Validação: Formulário de Triagem Confidencial
 
+!!! note "Baseline de código atualizada em 04/12/2026"
+    Os permalinks desta página foram movidos para o `main` atual (conferência de que cada caminho existe no novo commit):
+
+    - backend: `f5d1388` (era `ca9737f`)
+
+    Os textos com baseline original foram escritos contra o commit anterior. **Não foram todos reconferidos** contra o código novo; a releitura depende de quem altera a página.
+
 Referências de código desta página: backend `ca9737f` (2026-10-29).
 
 Valida a solicitação de triagem pastoral no cliente (ilha `TriageForm`) e novamente no Worker antes de qualquer persistência.
 
 !!! info "Fonte de verdade"
-    Código canônico: [`backend/src/schemas/triage/schema.ts`](https://github.com/purelifeministriesbrasil/backend/blob/ca9737fb48cdcad70b7bfddfd9cb76ea65fd1e7d/src/schemas/triage/schema.ts). O repositório `frontend` mantém cópia **byte a byte**
+    Código canônico: [`backend/src/schemas/triage/schema.ts`](https://github.com/purelifeministriesbrasil/backend/blob/f5d1388700c768901ab236b24c8cd2b4db9a0be2/src/schemas/triage/schema.ts). O repositório `frontend` mantém cópia **byte a byte**
     em `src/schemas/`, e os dois usam exatamente **Zod 4.6.7** pela API funcional `zod/mini` (menor no navegador, mesmas regras). Qualquer alteração deve ser feita nos dois
     repositórios no mesmo ciclo de release.
 
