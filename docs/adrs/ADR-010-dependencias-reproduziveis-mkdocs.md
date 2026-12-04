@@ -1,6 +1,6 @@
 # ADR-010 — Dependências reproduzíveis do portal e plano de migração do MkDocs
 
-- **Status**: Proposto (aguarda merge do PR da issue #28)
+- **Status**: Aceito. O lock de dependências foi mesclado pela issue #28 (fechada em 29/11/2026); a migração do MkDocs (seção 2) **não foi executada**.
 - **Data**: 2026-11-29
 - **Decisores**: Equipe de Engenharia Pure Life Ministries Brasil
 

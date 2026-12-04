@@ -33,7 +33,7 @@ repositórios `frontend` e `backend`. Os valores exibidos no site (preços, cont
 
 ### RF-005: Geração de Doação via PIX Dinâmico (opcional)
 * **Descrição:** Com `PUBLIC_ENABLE_PIX_GATEWAY=true`, o site gera QR Code e código copia e cola com valor pré-definido (R$ 30, R$ 50, R$ 100, R$ 150 ou R$ 500) ou livre (R$ 5,00 a R$ 50.000,00).
-* **Comportamento:** o backend cria a cobrança no gateway configurado (Asaas ou Mercado Pago), com validade de `PIX_EXPIRATION_MINUTES` (padrão 60). Reenvios com a mesma `Idempotency-Key` devolvem a mesma cobrança.
+* **Comportamento:** o backend cria a cobrança no gateway configurado (Asaas ou Mercado Pago), com validade de `PIX_EXPIRATION_MINUTES` (padrão 60). Hoje **inativo**: a coordenação decidiu em 30/11/2026 não usar gateway por enquanto (ver [RN-008](../requirements/business-rules.md#rn-008-doacoes-pela-chave-pix-institucional)). Reenvios com a mesma `Idempotency-Key` devolvem a mesma cobrança.
 
 ### RF-006: Conciliação de Pagamento via Webhook
 * **Descrição:** O backend processa as notificações do gateway quando o pagamento muda de estado.
