@@ -176,7 +176,7 @@ sequenceDiagram
     P->>CLI: show PLM-XXXX-XXXX --reason "motivo"
     CLI->>DB: SELECT ciphertexts
     CLI->>CLI: Decifra localmente com TRIAGE_KEY_Vn (mesmo AAD)
-    CLI->>DB: INSERT audit_events (operador, ação, motivo)
+    CLI->>DB: INSERT audit_events (actor = role de login, ação, motivo; trigger 0011)
     Note over CLI,DB: list também grava audit_events (sem motivo)#59; set-status não valida o status (R4)
     CLI-->>P: Dados de contato (e relato com --include-report)
 ```

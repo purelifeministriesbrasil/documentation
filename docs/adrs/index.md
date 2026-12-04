@@ -18,7 +18,8 @@ Os **Architecture Decision Records (ADRs)** capturam as decisões arquiteturais 
 | [**ADR-008**](ADR-008-neon-hyperdrive.md) | Banco no Neon Postgres com Cloudflare Hyperdrive | **Aprovado** | 2026-10-28 |
 | [**ADR-009**](ADR-009-performance-ilhas-preact-imagens.md) | Performance: ilhas em Preact, `zod/mini` e imagens responsivas | **Aprovado** | 2026-10-15 |
 | [**ADR-010**](ADR-010-dependencias-reproduziveis-mkdocs.md) | Dependências reproduzíveis do portal e plano de migração do MkDocs | **Proposto** | 2026-11-29 |
-| [**ADR-011**](ADR-011-garantias-reais-idempotencia-webhooks.md) | Garantias reais da idempotência de webhooks (corrige as consequências do ADR-005) | **Proposto** | 2026-11-29 |
+| [**ADR-011**](ADR-011-garantias-reais-idempotencia-webhooks.md) | Garantias reais da idempotência de webhooks (corrige as consequências do ADR-005) | **Substituído em partes** (ADR-013) | 2026-11-29 |
+| [**ADR-013**](ADR-013-fencing-lease-e-guarda-de-transicao.md) | Fencing do lease de webhook e guarda de transição no banco | **Aceito** | 2026-12-04 |
 | [**ADR-012**](ADR-012-hyperdrive-sem-cache-de-consultas.md) | Hyperdrive sem cache de consultas (complementa o ADR-008) | **Aceito** | 2026-11-30 |
 
 ---

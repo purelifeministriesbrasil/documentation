@@ -108,6 +108,6 @@ repositórios `frontend` e `backend`. Os valores exibidos no site (preços, cont
 
 ### RF-018: Caixa Pastoral Auditada
 * **Descrição:** A equipe autorizada lista, lê e atualiza o status de triagens e contatos pela CLI `scripts/pastoral-inbox.mjs`, que decifra localmente.
-* **Regras:** `show` exige motivo (`--reason`, mínimo de 5 caracteres) e cada comando grava `audit_events` com o operador (`list` grava sem motivo).
+* **Regras:** `show` exige motivo (`--reason`, mínimo de 5 caracteres) e cada comando grava `audit_events` com a identidade da role de login do operador, definida pelo banco (`list` grava sem motivo). Não existe variável `OPERATOR`: o script não aceita identidade autodeclarada (migration `0011`).
 * **Status no banco:** triagem aceita `received`, `in_review`, `contacted`, `closed` e `purged`; contato aceita `received`, `answered`, `closed` e `purged`.
 * **Validação de status (R4, mitigado):** `set-status` aceita só os status válidos para o tipo (triagem: `received`, `in_review`, `contacted`, `closed`; contato: `received`, `answered`, `closed`), nunca `purged`, e exige `--reason` (mín. 5 caracteres); a alteração e a auditoria ocorrem na mesma transação (`scripts/pastoral-inbox.mjs`).

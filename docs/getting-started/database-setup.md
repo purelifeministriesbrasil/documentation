@@ -18,7 +18,7 @@ verdade. Não há SQL de banco no repositório `frontend`.
 
 1. Na conta Neon do ministério (e-mail institucional): **New project**.
 2. **Region**: `AWS São Paulo (sa-east-1)`. A região não pode ser alterada depois.
-3. Banco padrão `neondb`; o usuário dono (`neondb_owner`) é o usado pela API e pelas migrations.
+3. Banco padrão `neondb`. A API (Worker) conecta pelo Hyperdrive com `plm_runtime`; as migrations usam a role dona (`MIGRATION_DATABASE_URL`, que recusa a credencial do Worker e a da caixa pastoral); a caixa pastoral usa uma role individual por operador. Papéis e privilégios: [runbook de roles](https://github.com/purelifeministriesbrasil/backend/blob/main/docs/runbooks/db-roles.md).
 
 ## 2. Obter as conexões
 

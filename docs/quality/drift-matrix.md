@@ -52,7 +52,7 @@ PRs: [26a #38](https://github.com/purelifeministriesbrasil/documentation/pull/38
 | D29 | `security/threat-model.md` | Rate limit em modo `log` | MÉDIO | Corrigido (main) | `wrangler.toml` `enforce` (commit `41a4381`, 14/11/2026) | 26b #39 | idem |
 | D30 | `security/threat-model.md` T8 | `Origin` ausente aceito | BAIXO | Corrigido (main) | `request-guards.ts` (sem Origin e sem `Sec-Fetch-Site` → 403) | 26b #39 | idem |
 | D31 | RN-004 | Transição de cobrança e conclusão do lease | BAIXO | Corrigido (main) | [backend#61](https://github.com/purelifeministriesbrasil/backend/pull/61), [backend#62](https://github.com/purelifeministriesbrasil/backend/pull/62) | RN-004 e ADR-011 atualizados em 30/11/2026 | Engenharia |
-| D32 | `adrs/ADR-005…` | "Zero risco de duplicidade" | BAIXO | Corrigido (main) | `idempotency.ts`, `process-payment-event.ts` | ADR-011 (Proposto), 26b #39 | idem |
+| D32 | `adrs/ADR-005…` | "Zero risco de duplicidade" | BAIXO | Corrigido (main) | `idempotency.ts`, `process-payment-event.ts`, migrations `0007`/`0008` | ADR-011 (correção do enunciado) e ADR-013 (fencing e guarda implementados), 04/12/2026 | leitura do código |
 | D33 | Testes e CI/CD | Contagens e deploy manual | BAIXO | Corrigido (main) | [CI backend](https://github.com/purelifeministriesbrasil/backend/actions/runs/46516517377), [CI frontend](https://github.com/purelifeministriesbrasil/frontend/actions/runs/46516350219) | Totais obtidos dos jobs, com etapas de build e publicação conferidas | Engenharia |
 
 ## Resultado em 30/11/2026
