@@ -32,8 +32,8 @@ Variáveis de build: ver [Variáveis de Ambiente](../getting-started/environment
 | `pnpm typecheck` / `pnpm build` | `tsc --noEmit` (ambos fazem o mesmo) | |
 | `pnpm test` | Vitest; testes com banco são pulados sem `TEST_DATABASE_URL` | |
 | `pnpm verify` | lint + typecheck + test | |
-| `pnpm db:migrate:dry-run` | Lista migrations pendentes | Lê `DATABASE_URL` |
-| `pnpm db:migrate` | Aplica migrations (forward-only, com checksum) | **Altera o banco apontado por `DATABASE_URL`.** Nunca use contra produção sem o runbook de [Deploy](deployment.md) |
+| `pnpm db:migrate:dry-run` | Lista migrations pendentes | Lê `MIGRATION_DATABASE_URL` (ou `DATABASE_URL`) |
+| `pnpm db:migrate` | Aplica migrations (forward-only, com checksum) | **Altera o banco apontado por `MIGRATION_DATABASE_URL`** (credencial dona; recusa `plm_runtime` e a role pastoral). Nunca use contra produção sem o runbook de [Deploy](deployment.md) |
 | `pnpm run deploy` | `wrangler deploy` | Publica o Worker na conta autenticada |
 | `pnpm exec wrangler secret put <NOME>` | Define segredo do Worker | Valor vem do cofre; nunca em chat |
 | `pnpm exec wrangler tail purelife-api --format pretty` | Logs ao vivo | Logs já passam pelo scrubber |
@@ -48,7 +48,7 @@ node --env-file=.env scripts/migrate.mjs
 
 ### Caixa pastoral
 
-[`scripts/pastoral-inbox.mjs`](https://github.com/purelifeministriesbrasil/backend/blob/ca9737fb48cdcad70b7bfddfd9cb76ea65fd1e7d/scripts/pastoral-inbox.mjs) decifra **localmente** triagens e contatos. Variáveis: `DATABASE_URL` (conexão direta), `TRIAGE_KEY_V<n>` (todas as versões em uso) e `OPERATOR` (e-mail de quem lê, gravado em `audit_events`). Execute só em máquina confiável e não redirecione a saída para arquivos compartilhados.
+[`scripts/pastoral-inbox.mjs`](https://github.com/purelifeministriesbrasil/backend/blob/ca9737fb48cdcad70b7bfddfd9cb76ea65fd1e7d/scripts/pastoral-inbox.mjs) decifra **localmente** triagens e contatos. Variáveis: `PASTORAL_DATABASE_URL` (role **individual** do operador, membro de `plm_pastoral`; alterar status exige também `plm_pastoral_editor`) e `TRIAGE_KEY_V<n>` (todas as versões em uso). Não existe mais `OPERATOR`: o ator gravado em `audit_events` é a própria role de login, definida pelo banco. Execute só em máquina confiável e não redirecione a saída para arquivos compartilhados.
 
 | Comando | O que faz | Auditoria |
 |---|---|---|

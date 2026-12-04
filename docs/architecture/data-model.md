@@ -126,6 +126,11 @@ erDiagram
 | `webhook_idempotency_unq` | Um registro por evento do provedor (lease ADR-005) |
 | `*_idempotency_unq` | Uma triagem / contato / intenção por `Idempotency-Key` |
 | `intent_amount_chk` | R$ 5,00 a R$ 50.000,00 |
+| `intent_lease_pair_chk` | Token e prazo do lease de criação da cobrança existem juntos ou não existem (0006) |
+| `charge_status_guard` (trigger) | Só transições da máquina de estados: `pending → confirmed/failed/cancelled/expired`, `expired → confirmed`, `confirmed → refunded`; demais recusadas com SQLSTATE `23514` (0008) |
+| `webhook_processing_token` (coluna) | Fencing do lease de webhook: só o titular atual conclui o evento (0007) |
+| `audit_events` imutável | Sem UPDATE/DELETE/TRUNCATE para roles comuns; expurgo só por `purge_audit_events()` (SECURITY DEFINER, piso de 365 dias), que grava `audit.purged` (0010) |
+| `audit_pastoral_actor` (trigger) | Em sessões pastorais, `actor` é a role de login, sobrescrevendo valor informado (0011) |
 
 `set_updated_at()` mantém `updated_at` em `triage_submissions` e `payment_charges`.
 
@@ -135,10 +140,12 @@ erDiagram
 
 | Ator | Acesso |
 |---|---|
-| Worker (`postgres` via Hyperdrive; o pooler do Neon só entra como reserva se o binding faltar) | Leitura/escrita conforme casos de uso; dados sensíveis só chegam cifrados |
+| Worker (`plm_runtime` via Hyperdrive; sem DDL, sem `BYPASSRLS`, sem DELETE em triagem/contato/cobranças) | Leitura/escrita conforme casos de uso; dados sensíveis só chegam cifrados |
+| Migrations (credencial dona, `MIGRATION_DATABASE_URL`) | DDL e GRANT; nunca usada pelo Worker |
+| Caixa pastoral (`plm_pastoral` / `plm_pastoral_editor`, uma role por pessoa) | Lê triagem/contato; altera só `status` (com `plm_pastoral_editor`); grava auditoria; não lê a trilha |
 | `anon`, `authenticated` (Data API) | **Nenhum**: RLS sem políticas + `REVOKE ALL` (inclusive privilégios padrão) |
-| Equipe pastoral | Caixa pastoral (`scripts/pastoral-inbox.mjs`) com motivo obrigatório e registro em `audit_events` |
-| Cron diário | Expurgo de triagens e contatos com `retention_until` vencido |
+| Equipe pastoral | Caixa pastoral (`scripts/pastoral-inbox.mjs`) com motivo obrigatório e registro em `audit_events` com a identidade da role |
+| Cron diário | Expurgo de triagens, contatos e webhooks; expurgo de auditoria vencida pela função `purge_audit_events()` |
 
 ---
 
