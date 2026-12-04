@@ -1,5 +1,14 @@
 # Testes e CI/CD
 
+!!! note "Baseline de código atualizada em 04/12/2026"
+    Os permalinks desta página foram movidos para o `main` atual (conferência de que cada caminho existe no novo commit):
+
+    - backend: `f5d1388` (era `40588b5`)
+    - backend: `f5d1388` (era `ca9737f`)
+    - frontend: `21a5c87` (era `a3aa6d9`)
+
+    Os textos com baseline original foram escritos contra o commit anterior. **Não foram todos reconferidos** contra o código novo; a releitura depende de quem altera a página.
+
 Estado em 30/11/2026, com as execuções do [backend](https://github.com/purelifeministriesbrasil/backend/actions/runs/46516517377) e do [frontend](https://github.com/purelifeministriesbrasil/frontend/actions/runs/46516350219). As medições de novembro nas seções seguintes estão datadas.
 
 ---
@@ -12,14 +21,14 @@ Estado em 30/11/2026, com as execuções do [backend](https://github.com/purelif
 | `frontend` | Vitest e Playwright | 6 arquivos e 80 testes de unidade/componentes aprovados. 42 testes de navegador aprovados. Build com CSP, checagem de tipos e topologia. | Validação humana com leitor de tela |
 | `documentation` | `mkdocs build --strict` (local e em PR) | Links, nav e avisos do MkDocs | Verificação de Mermaid; verificação automática contra o código |
 
-Mapa dos arquivos do backend: [`tests/README.md`](https://github.com/purelifeministriesbrasil/backend/blob/ca9737fb48cdcad70b7bfddfd9cb76ea65fd1e7d/tests/README.md). Regra do projeto: fluxo novo que manipula dado sensível precisa de um caso em [`canary.test.ts`](https://github.com/purelifeministriesbrasil/backend/blob/ca9737fb48cdcad70b7bfddfd9cb76ea65fd1e7d/tests/canary.test.ts).
+Mapa dos arquivos do backend: [`tests/README.md`](https://github.com/purelifeministriesbrasil/backend/blob/f5d1388700c768901ab236b24c8cd2b4db9a0be2/tests/README.md). Regra do projeto: fluxo novo que manipula dado sensível precisa de um caso em [`canary.test.ts`](https://github.com/purelifeministriesbrasil/backend/blob/f5d1388700c768901ab236b24c8cd2b4db9a0be2/tests/canary.test.ts).
 
 ## 2. Pipelines (GitHub Actions)
 
 | Repositório | Workflow | Gatilhos | Jobs / etapas |
 |---|---|---|---|
-| `backend` | [`ci.yml`](https://github.com/purelifeministriesbrasil/backend/blob/40588b546ded7d0a9c2f64625d1c0a02f6407f6e/.github/workflows/ci.yml) | `push` e `pull_request` em `main` | Postgres 17 como serviço; pnpm 12, Node 22; `pnpm lint` (ESLint + fronteiras); `pnpm typecheck`; cria roles `anon`/`authenticated`; `pnpm db:migrate`; prova que `anon` não lê `triage_submissions`; `pnpm test` (com `TEST_DATABASE_URL`); `wrangler deploy --dry-run` (bundle). **Não publica o Worker** |
-| `frontend` | [`ci.yml`](https://github.com/purelifeministriesbrasil/frontend/blob/a3aa6d9872f6c552e0ef2fd006bfed531b9f2422/.github/workflows/ci.yml) | `push` e `pull_request` em `main` | Job `verify`: pnpm 12, Node 22, `pnpm ci:verify`. Job `deploy` (só `push` em `main`, ambiente `production`): rebuild com a site key real e `pnpm exec wrangler pages deploy` no projeto `purelife-site` |
+| `backend` | [`ci.yml`](https://github.com/purelifeministriesbrasil/backend/blob/f5d1388700c768901ab236b24c8cd2b4db9a0be2/.github/workflows/ci.yml) | `push` e `pull_request` em `main` | Postgres 17 como serviço; pnpm 12, Node 22; `pnpm lint` (ESLint + fronteiras); `pnpm typecheck`; cria roles `anon`/`authenticated`; `pnpm db:migrate`; prova que `anon` não lê `triage_submissions`; `pnpm test` (com `TEST_DATABASE_URL`); `wrangler deploy --dry-run` (bundle). **Não publica o Worker** |
+| `frontend` | [`ci.yml`](https://github.com/purelifeministriesbrasil/frontend/blob/21a5c876df1513a1f3982c225febb2e7e854e5af/.github/workflows/ci.yml) | `push` e `pull_request` em `main` | Job `verify`: pnpm 12, Node 22, `pnpm ci:verify`. Job `deploy` (só `push` em `main`, ambiente `production`): rebuild com a site key real e `pnpm exec wrangler pages deploy` no projeto `purelife-site` |
 | `documentation` | [`deploy-pages.yml`](https://github.com/purelifeministriesbrasil/documentation/blob/beb4a18febc32092b352f96eea984d9ace52a3ae/.github/workflows/deploy-pages.yml) | `push` em `main` e `workflow_dispatch` | Python 3.12, `pip install -r requirements.txt`, `mkdocs build --strict`, publica no GitHub Pages |
 
 O deploy do Worker é **manual**, disparado pelo workflow `deploy.yml` (`workflow_dispatch`, só em `main`, ambiente `production`) ou por `pnpm run deploy`, conforme o [runbook](../operations/deployment.md).

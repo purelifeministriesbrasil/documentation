@@ -1,5 +1,12 @@
 # ADR-005: Modelo de Lease Atômico para Idempotência de Webhooks
 
+!!! note "Baseline de código atualizada em 04/12/2026"
+    Os permalinks desta página foram movidos para o `main` atual (conferência de que cada caminho existe no novo commit):
+
+    - backend: `f5d1388` (era `ca9737f`)
+
+    Os textos com baseline original foram escritos contra o commit anterior. **Não foram todos reconferidos** contra o código novo; a releitura depende de quem altera a página.
+
 - **Status**: Aprovado (a seção de consequências foi corrigida pelo [ADR-011](ADR-011-garantias-reais-idempotencia-webhooks.md))
 - **Data**: 2026-09-24
 - **Decisores**: Equipe de Engenharia Pure Life Ministries Brasil
@@ -9,10 +16,10 @@
     O modelo de lease continua vigente, mas os valores abaixo são os da decisão original. No código:
 
     - Lease de **60 segundos** e no máximo **5 tentativas** (depois, `dead_letter`), não 120 s
-      ([`presentation/webhooks/payment.ts`](https://github.com/purelifeministriesbrasil/backend/blob/ca9737fb48cdcad70b7bfddfd9cb76ea65fd1e7d/src/presentation/webhooks/payment.ts)).
+      ([`presentation/webhooks/payment.ts`](https://github.com/purelifeministriesbrasil/backend/blob/f5d1388700c768901ab236b24c8cd2b4db9a0be2/src/presentation/webhooks/payment.ts)).
     - Só o **status** do evento é persistido (`received`, `processing`, `processed`, `ignored`, `failed`, `dead_letter`);
       não há resposta em cache. Duplicado já processado: `200 {"duplicate": true}`; lease ativo: `409`.
-    - Implementação: [`infrastructure/db/idempotency.ts`](https://github.com/purelifeministriesbrasil/backend/blob/ca9737fb48cdcad70b7bfddfd9cb76ea65fd1e7d/src/infrastructure/db/idempotency.ts) (`INSERT … ON CONFLICT DO UPDATE` condicional).
+    - Implementação: [`infrastructure/db/idempotency.ts`](https://github.com/purelifeministriesbrasil/backend/blob/f5d1388700c768901ab236b24c8cd2b4db9a0be2/src/infrastructure/db/idempotency.ts) (`INSERT … ON CONFLICT DO UPDATE` condicional).
 
 ---
 

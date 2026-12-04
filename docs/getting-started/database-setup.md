@@ -1,9 +1,16 @@
 # Configuração do Banco de Dados (Neon)
 
+!!! note "Baseline de código atualizada em 04/12/2026"
+    Os permalinks desta página foram movidos para o `main` atual (conferência de que cada caminho existe no novo commit):
+
+    - backend: `f5d1388` (era `ca9737f`)
+
+    Os textos com baseline original foram escritos contra o commit anterior. **Não foram todos reconferidos** contra o código novo; a releitura depende de quem altera a página.
+
 O PostgreSQL do ecossistema fica no **Neon**, na região **AWS São Paulo (`aws-sa-east-1`)**. A API acessa o
 banco por meio do **Cloudflare Hyperdrive** (conexões mantidas abertas na borda). O schema é provisionado
 **exclusivamente** pelas migrations versionadas em
-[`backend/drizzle/`](https://github.com/purelifeministriesbrasil/backend/tree/ca9737fb48cdcad70b7bfddfd9cb76ea65fd1e7d/drizzle), a fonte única de
+[`backend/drizzle/`](https://github.com/purelifeministriesbrasil/backend/tree/f5d1388700c768901ab236b24c8cd2b4db9a0be2/drizzle), a fonte única de
 verdade. Não há SQL de banco no repositório `frontend`.
 
 !!! info "Por que Neon (e não Supabase)"

@@ -1,5 +1,12 @@
 # Visão Geral do Sistema e Arquitetura
 
+!!! note "Baseline de código atualizada em 04/12/2026"
+    Os permalinks desta página foram movidos para o `main` atual (conferência de que cada caminho existe no novo commit):
+
+    - backend: `f5d1388` (era `ca9737f`)
+
+    Os textos com baseline original foram escritos contra o commit anterior. **Não foram todos reconferidos** contra o código novo; a releitura depende de quem altera a página.
+
 Referências de código desta página: backend `ca9737f` (2026-10-29).
 
 O sistema Pure Life Ministries Brasil adota uma arquitetura orientada a serviços leves e serverless, com separação rígida entre a camada de apresentação na borda, a API de regras de negócio/segurança e a camada de persistência confidencial.
@@ -77,7 +84,7 @@ flowchart TD
 
 ### B. Backend na Borda (`backend`)
 - **Runtime**: Cloudflare Workers com `compatibility_flags = ["nodejs_compat"]`.
-- **Roteador & Middlewares**: **Hono** gerenciando cabeçalhos de segurança OWASP (`secureHeaders`), controle rigoroso de CORS por ambiente e limites de tamanho de corpo por rota aplicados por `guardRequest`/`readJson` ([`request-guards.ts`](https://github.com/purelifeministriesbrasil/backend/blob/ca9737fb48cdcad70b7bfddfd9cb76ea65fd1e7d/src/infrastructure/security/request-guards.ts)); o middleware `bodyLimit` do Hono **não** é usado.
+- **Roteador & Middlewares**: **Hono** gerenciando cabeçalhos de segurança OWASP (`secureHeaders`), controle rigoroso de CORS por ambiente e limites de tamanho de corpo por rota aplicados por `guardRequest`/`readJson` ([`request-guards.ts`](https://github.com/purelifeministriesbrasil/backend/blob/f5d1388700c768901ab236b24c8cd2b4db9a0be2/src/infrastructure/security/request-guards.ts)); o middleware `bodyLimit` do Hono **não** é usado.
 - **Criptografia de Campo em Repouso**: Provedor AES-256-GCM com Dados Adicionais Autenticados (AAD vinculando `entityType`, `entityId`, `field` e `keyVersion`) para proteção de campos confidenciais em repouso ([detalhes](../security/crypto-architecture.md)).
 - **Proteção Anti-Bot**: Porta hexagonal `BotProtectionPort` acoplada ao Cloudflare Turnstile com limite de tempo (`AbortSignal.timeout(3000)`).
 - **Driver de Persistência**: `postgres.js` com `drizzle-orm/postgres-js`, com suporte a transações atômicas interativas (`db.transaction`). Em produção, o **Cloudflare Hyperdrive** (binding `HYPERDRIVE`) conecta ao Neon com `plm_runtime` e `prepare: false`.

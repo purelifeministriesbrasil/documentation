@@ -1,9 +1,16 @@
 # Esquema de Validação: Inscrição na Newsletter
 
+!!! note "Baseline de código atualizada em 04/12/2026"
+    Os permalinks desta página foram movidos para o `main` atual (conferência de que cada caminho existe no novo commit):
+
+    - backend: `f5d1388` (era `f02355d`)
+
+    Os textos com baseline original foram escritos contra o commit anterior. **Não foram todos reconferidos** contra o código novo; a releitura depende de quem altera a página.
+
 Valida inscrições do formulário `NewsletterForm.astro` + ilha `NewsletterSignup.tsx`, que **exige JavaScript e o Turnstile**: sem token não existe inscrição.
 
 !!! info "Fonte de verdade"
-    Código canônico: [`backend/src/schemas/newsletter/schema.ts`](https://github.com/purelifeministriesbrasil/backend/blob/f02355d17a66f8f08aa83e90cdf5bc9d96bb3bfa/src/schemas/newsletter/schema.ts). O repositório `frontend` mantém cópia **byte a byte**
+    Código canônico: [`backend/src/schemas/newsletter/schema.ts`](https://github.com/purelifeministriesbrasil/backend/blob/f5d1388700c768901ab236b24c8cd2b4db9a0be2/src/schemas/newsletter/schema.ts). O repositório `frontend` mantém cópia **byte a byte**
     em `src/schemas/`, e os dois usam exatamente **Zod 4.6.7** pela API funcional `zod/mini` (menor no navegador, mesmas regras). Qualquer alteração deve ser feita nos dois
     repositórios no mesmo ciclo de release.
 

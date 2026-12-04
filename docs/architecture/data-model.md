@@ -1,8 +1,15 @@
 # Modelo de Dados Relacional (Neon Postgres)
 
-Fonte de verdade: [`backend/drizzle/`](https://github.com/purelifeministriesbrasil/backend/blob/ca9737fb48cdcad70b7bfddfd9cb76ea65fd1e7d/drizzle)
+!!! note "Baseline de código atualizada em 04/12/2026"
+    Os permalinks desta página foram movidos para o `main` atual (conferência de que cada caminho existe no novo commit):
+
+    - backend: `f5d1388` (era `ca9737f`)
+
+    Os textos com baseline original foram escritos contra o commit anterior. **Não foram todos reconferidos** contra o código novo; a releitura depende de quem altera a página.
+
+Fonte de verdade: [`backend/drizzle/`](https://github.com/purelifeministriesbrasil/backend/blob/f5d1388700c768901ab236b24c8cd2b4db9a0be2/drizzle)
 (`0001_initial.sql` + `0002_supabase_hardening_and_rls.sql`), espelhada coluna a coluna em
-[`schema.ts`](https://github.com/purelifeministriesbrasil/backend/blob/ca9737fb48cdcad70b7bfddfd9cb76ea65fd1e7d/src/infrastructure/db/schema.ts) (baseline `ca9737f`). Campos `*_ciphertext` / `*_cipher` são AES-256-GCM com IV próprio
+[`schema.ts`](https://github.com/purelifeministriesbrasil/backend/blob/f5d1388700c768901ab236b24c8cd2b4db9a0be2/src/infrastructure/db/schema.ts) (baseline `ca9737f`). Campos `*_ciphertext` / `*_cipher` são AES-256-GCM com IV próprio
 (`*_iv`) e `key_version`; o AAD vincula `entidade:id:campo:versão`.
 
 ---

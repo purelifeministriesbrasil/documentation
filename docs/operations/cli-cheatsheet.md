@@ -1,5 +1,13 @@
 # Cheat Sheet Operacional (CLI)
 
+!!! note "Baseline de código atualizada em 04/12/2026"
+    Os permalinks desta página foram movidos para o `main` atual (conferência de que cada caminho existe no novo commit):
+
+    - backend: `f5d1388` (era `ca9737f`)
+    - frontend: `21a5c87` (era `4a08dfc`)
+
+    Os textos com baseline original foram escritos contra o commit anterior. **Não foram todos reconferidos** contra o código novo; a releitura depende de quem altera a página.
+
 Referência dos comandos de terminal dos três repositórios, conferida com os `package.json` e scripts da baseline auditada (backend `ca9737f`, frontend `4a08dfc`).
 
 !!! warning "`pnpm deploy` não é o script do projeto"
@@ -16,8 +24,8 @@ Referência dos comandos de terminal dos três repositórios, conferida com os `
 | `pnpm build` | `astro build` + `scripts/generate-csp.mjs` | Gera `dist/_headers` com CSP por hash |
 | `pnpm preview` | Serve o `dist/` | |
 | `pnpm typecheck` | `astro check && tsc --noEmit` | |
-| `pnpm verify:topology` | [`verify-topology.mjs`](https://github.com/purelifeministriesbrasil/frontend/blob/4a08dfc03ef6f5cc6adf907da5bfa454960a9add/scripts/verify-topology.mjs) | Exige `dist/` já construído |
-| `pnpm verify:no-inline-style` | [`verify-no-inline-style.mjs`](https://github.com/purelifeministriesbrasil/frontend/blob/4a08dfc03ef6f5cc6adf907da5bfa454960a9add/scripts/verify-no-inline-style.mjs) | Falha com atributos `style` ou handlers inline |
+| `pnpm verify:topology` | [`verify-topology.mjs`](https://github.com/purelifeministriesbrasil/frontend/blob/21a5c876df1513a1f3982c225febb2e7e854e5af/scripts/verify-topology.mjs) | Exige `dist/` já construído |
+| `pnpm verify:no-inline-style` | [`verify-no-inline-style.mjs`](https://github.com/purelifeministriesbrasil/frontend/blob/21a5c876df1513a1f3982c225febb2e7e854e5af/scripts/verify-no-inline-style.mjs) | Falha com atributos `style` ou handlers inline |
 | `pnpm ci:verify` | typecheck + build + topologia + estilo inline | Mesmo comando do CI; **não há testes unitários** no frontend |
 
 Variáveis de build: ver [Variáveis de Ambiente](../getting-started/environment.md).
@@ -27,7 +35,7 @@ Variáveis de build: ver [Variáveis de Ambiente](../getting-started/environment
 | Comando | Finalidade | Pré-requisito / risco |
 |---|---|---|
 | `pnpm dev` | `wrangler dev` (`http://localhost:8787`) | `.dev.vars` local |
-| `pnpm lint` | ESLint em `src` + [`verify-boundaries.mjs`](https://github.com/purelifeministriesbrasil/backend/blob/ca9737fb48cdcad70b7bfddfd9cb76ea65fd1e7d/scripts/verify-boundaries.mjs) | |
+| `pnpm lint` | ESLint em `src` + [`verify-boundaries.mjs`](https://github.com/purelifeministriesbrasil/backend/blob/f5d1388700c768901ab236b24c8cd2b4db9a0be2/scripts/verify-boundaries.mjs) | |
 | `pnpm verify:boundaries` | Só as regras de dependência entre camadas | Ver [Camadas do Backend](../architecture/backend-layers.md) |
 | `pnpm typecheck` / `pnpm build` | `tsc --noEmit` (ambos fazem o mesmo) | |
 | `pnpm test` | Vitest; testes com banco são pulados sem `TEST_DATABASE_URL` | |

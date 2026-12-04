@@ -1,6 +1,13 @@
 # Camadas do Backend (Clean Architecture)
 
-O Worker em [`backend/src`](https://github.com/purelifeministriesbrasil/backend/blob/ca9737fb48cdcad70b7bfddfd9cb76ea65fd1e7d/src) é organizado em camadas com dependências apontando para dentro. A regra é **verificada automaticamente** em `pnpm lint` por [`scripts/verify-boundaries.mjs`](https://github.com/purelifeministriesbrasil/backend/blob/ca9737fb48cdcad70b7bfddfd9cb76ea65fd1e7d/scripts/verify-boundaries.mjs) e pelas regras `no-restricted-imports` de [`eslint.config.js`](https://github.com/purelifeministriesbrasil/backend/blob/ca9737fb48cdcad70b7bfddfd9cb76ea65fd1e7d/eslint.config.js). Baseline: backend `ca9737f`. Visão geral dos repositórios: [Repositórios](repositories-scope.md).
+!!! note "Baseline de código atualizada em 04/12/2026"
+    Os permalinks desta página foram movidos para o `main` atual (conferência de que cada caminho existe no novo commit):
+
+    - backend: `f5d1388` (era `ca9737f`)
+
+    Os textos com baseline original foram escritos contra o commit anterior. **Não foram todos reconferidos** contra o código novo; a releitura depende de quem altera a página.
+
+O Worker em [`backend/src`](https://github.com/purelifeministriesbrasil/backend/blob/f5d1388700c768901ab236b24c8cd2b4db9a0be2/src) é organizado em camadas com dependências apontando para dentro. A regra é **verificada automaticamente** em `pnpm lint` por [`scripts/verify-boundaries.mjs`](https://github.com/purelifeministriesbrasil/backend/blob/f5d1388700c768901ab236b24c8cd2b4db9a0be2/scripts/verify-boundaries.mjs) e pelas regras `no-restricted-imports` de [`eslint.config.js`](https://github.com/purelifeministriesbrasil/backend/blob/f5d1388700c768901ab236b24c8cd2b4db9a0be2/eslint.config.js). Baseline: backend `ca9737f`. Visão geral dos repositórios: [Repositórios](repositories-scope.md).
 
 ```mermaid
 flowchart LR
@@ -18,7 +25,7 @@ flowchart LR
 
 | Camada | Pasta | Conteúdo real | Observação |
 |---|---|---|---|
-| Domínio | `domains/` | Apenas [`donations/state-machine.ts`](https://github.com/purelifeministriesbrasil/backend/blob/ca9737fb48cdcad70b7bfddfd9cb76ea65fd1e7d/src/domains/donations/state-machine.ts) | Hoje é uma única regra de transição, não uma coleção de domínios |
+| Domínio | `domains/` | Apenas [`donations/state-machine.ts`](https://github.com/purelifeministriesbrasil/backend/blob/f5d1388700c768901ab236b24c8cd2b4db9a0be2/src/domains/donations/state-machine.ts) | Hoje é uma única regra de transição, não uma coleção de domínios |
 | Aplicação | `application/` | `usecases/` (triagem, contato, newsletter, PIX, evento de pagamento, expurgo de triagens e de contatos), `ports/` (interfaces) `emails/templates.ts` (modelos de e-mail com a identidade visual; funções puras) e `reference-code.ts` | Não conhece SDKs nem banco |
 | Infraestrutura | `infrastructure/` | `config`, `crypto`, `db`, `email`, `http`, `observability`, `payments`, `security` | Implementa as portas |
 | Apresentação | `presentation/` | Handlers HTTP em `forms/`, `donations/`, `webhooks/`, `health.ts`, `http.ts` e `cron/purge.ts` | Usa casos de uso por injeção |

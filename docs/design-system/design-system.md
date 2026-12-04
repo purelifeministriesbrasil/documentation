@@ -1,5 +1,12 @@
 # Design System & Identidade Visual
 
+!!! note "Baseline de código atualizada em 04/12/2026"
+    Os permalinks desta página foram movidos para o `main` atual (conferência de que cada caminho existe no novo commit):
+
+    - frontend: `21a5c87` (era `4a08dfc`)
+
+    Os textos com baseline original foram escritos contra o commit anterior. **Não foram todos reconferidos** contra o código novo; a releitura depende de quem altera a página.
+
 O Design System da Pure Life Ministries Brasil foi projetado para transmitir **reverência, acolhimento, solidez doutrinária e excelência visual**, combinando tradição clássica com tecnologias modernas de interface web.
 
 ---
@@ -21,7 +28,7 @@ A paleta de cores reflete a herança litúrgica cristã e a sobriedade necessár
 
 ## 2. Tokens (fonte: `tokens.css`)
 
-Baseline: frontend `4a08dfc`. Os tokens vivem em [`src/styles/tokens.css`](https://github.com/purelifeministriesbrasil/frontend/blob/4a08dfc03ef6f5cc6adf907da5bfa454960a9add/src/styles/tokens.css); [`global.css`](https://github.com/purelifeministriesbrasil/frontend/blob/4a08dfc03ef6f5cc6adf907da5bfa454960a9add/src/styles/global.css) os importa e define aliases do Tailwind (`--color-plm-*`) em `@theme inline`.
+Baseline: frontend `4a08dfc`. Os tokens vivem em [`src/styles/tokens.css`](https://github.com/purelifeministriesbrasil/frontend/blob/21a5c876df1513a1f3982c225febb2e7e854e5af/src/styles/tokens.css); [`global.css`](https://github.com/purelifeministriesbrasil/frontend/blob/21a5c876df1513a1f3982c225febb2e7e854e5af/src/styles/global.css) os importa e define aliases do Tailwind (`--color-plm-*`) em `@theme inline`.
 
 | Grupo | Tokens |
 |---|---|
@@ -38,7 +45,7 @@ O hexadecimal `#d99b26` (dourado) está definido como cor de **foco** (`--color-
 
 ## 3. Tipografia
 
-Os arquivos são fontes variáveis `.woff2` locais (`public/fonts/`), declaradas em [`fonts.css`](https://github.com/purelifeministriesbrasil/frontend/blob/4a08dfc03ef6f5cc6adf907da5bfa454960a9add/src/styles/fonts.css) com `font-display: swap` e pré-carregadas em [`BaseLayout.astro`](https://github.com/purelifeministriesbrasil/frontend/blob/4a08dfc03ef6f5cc6adf907da5bfa454960a9add/src/layouts/BaseLayout.astro).
+Os arquivos são fontes variáveis `.woff2` locais (`public/fonts/`), declaradas em [`fonts.css`](https://github.com/purelifeministriesbrasil/frontend/blob/21a5c876df1513a1f3982c225febb2e7e854e5af/src/styles/fonts.css) com `font-display: swap` e pré-carregadas em [`BaseLayout.astro`](https://github.com/purelifeministriesbrasil/frontend/blob/21a5c876df1513a1f3982c225febb2e7e854e5af/src/layouts/BaseLayout.astro).
 
 | Família | Token / classe | Pesos | Uso |
 |---|---|---|---|
@@ -53,7 +60,7 @@ Os arquivos são fontes variáveis `.woff2` locais (`public/fonts/`), declaradas
 
 ## 4. Componentes
 
-### Botões ([`Button.astro`](https://github.com/purelifeministriesbrasil/frontend/blob/4a08dfc03ef6f5cc6adf907da5bfa454960a9add/src/components/ui/Button.astro))
+### Botões ([`Button.astro`](https://github.com/purelifeministriesbrasil/frontend/blob/21a5c876df1513a1f3982c225febb2e7e854e5af/src/components/ui/Button.astro))
 
 Propriedade `variant` (padrão `primary`); renderiza `<a>` quando recebe `href`, caso contrário `<button>`.
 
@@ -72,4 +79,4 @@ Não existe variante dourada. Animações são desativadas sob `prefers-reduced-
 
 ### Menu móvel
 
-O menu usa o elemento nativo `<dialog id="mobile-menu-dialog">` ([`mobile-nav.ts`](https://github.com/purelifeministriesbrasil/frontend/blob/4a08dfc03ef6f5cc6adf907da5bfa454960a9add/src/components/layout/mobile-nav.ts)), que fornece trap de foco, fechamento por `Esc` e retorno do foco ao botão. Atender a WCAG não foi auditado no repositório (ver [RNF-005](../requirements/non-functional.md)).
+O menu usa o elemento nativo `<dialog id="mobile-menu-dialog">` ([`mobile-nav.ts`](https://github.com/purelifeministriesbrasil/frontend/blob/21a5c876df1513a1f3982c225febb2e7e854e5af/src/components/layout/mobile-nav.ts)), que fornece trap de foco, fechamento por `Esc` e retorno do foco ao botão. Atender a WCAG não foi auditado no repositório (ver [RNF-005](../requirements/non-functional.md)).
