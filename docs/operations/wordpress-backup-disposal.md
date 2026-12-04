@@ -18,10 +18,12 @@
 | Por decisão da diretoria, **nenhum desses dados foi importado** para o ecossistema novo | idem |
 | Os checklists dizem que o backup recebido deve ser descartado após a virada (21/11/2026) | [Checklist de Go-live](go-live-checklist.md), `deployment.md` |
 | Decisão registrada em 29/11/2026 (coordenação, em conversa com a engenharia): **descarte seguro**, sem retenção | Esta página |
+| Responsável indicado em 04/12/2026 pela coordenação: **Tiago** (custódia e execução do descarte) | Resposta da coordenação no chat da sessão (04/12/2026) |
+| Pastor informou em 04/12/2026 que **não há obrigação de guarda** dos dados do site antigo | Resposta da coordenação no chat da sessão (04/12/2026). Confirmação formal do jurídico ou do encarregado segue pendente, conforme o item 2 |
 
 ## 2. Antes de descartar (checklist de decisão)
 
-- [ ] **Responsável nomeado** (nome e papel) para a custódia até o descarte e para executar o procedimento.
+- [ ] **Responsável nomeado** (nome e papel) para a custódia até o descarte e para executar o procedimento. Indicado em 04/12/2026: **Tiago**.
 - [ ] **Finalidade residual**: confirmar por escrito que o backup **não é mais necessário** (o site novo não depende dele; a migração foi concluída em 21/11/2026).
 - [ ] **Sem obrigação de guarda**: o jurídico/encarregado confirma que não há dever legal, contábil, fiscal ou contratual de manter esses dados (por exemplo, registros de doação ou pedidos). Se houver, **não descarte**: siga o caminho "reter cifrado" do item 6.
 - [ ] **Outras cópias**: listar onde mais o arquivo pode existir (ver item 3).
