@@ -15,7 +15,7 @@ os três repositórios (fora deles); sem argumentos ele roda só `preflight`, qu
     - **Rotação de senhas:** a coordenação decidiu não rotacionar `plm_runtime` nem outras credenciais agora, por considerá-las seguras. É risco aceito; reabrir se algum valor aparecer em captura, chat ou log ([Rotação de Chaves](key-rotation.md)).
     - **E-mail:** não existe caixa institucional no domínio; o canal do encarregado é o Gmail usado pela igreja. Os registros MX, SPF e DKIM do Zoho continuam na zona sem caixa em uso ([DNS, E-mail e Borda](dns-and-email.md)).
     - **Pagamento:** sem gateway por enquanto; a doação é só pela chave PIX.
-    - **Backup:** o destino em R2 não foi contratado por enquanto; o item de backup abaixo continua aberto (issue #22).
+    - **Backup:** em 08/12/2026 a coordenação escolheu o R2 como destino e gerou uma chave GPG nova; a ativação do R2 e a primeira cópia real seguem abertas (issue #22).
     - **Retenção:** a rotina diária das 03:00 UTC executou sem erros nas 24 horas conferidas em 04/12/2026 no painel da Cloudflare; os detalhes de cada passo não foram abertos.
 
 ## 1. Pré-condições (não técnicas)

@@ -56,7 +56,8 @@ Em 30/11/2026 foi criado o [repositório privado de operação](https://github.c
 | RPO e RTO | A coordenação aprovou perda máxima de 7 dias e recuperação em até 4 horas. A medição real segue pendente. |
 | Recuperação sintética | O [ensaio privado](https://github.com/purelifeministriesbrasil/ops-backups/actions/runs/46516164160) gerou o dump com uma role de leitura, cifrou com GPG, conferiu SHA-256, decifrou, restaurou 11 tabelas e releu um registro fictício em outra base. |
 | Acesso de produção | Confirmar versão do Postgres e conexão direta de leitura integral sob RLS para a role dedicada. Configurar os secrets no repositório privado. |
-| Custódia e retenção | O ministério ainda precisa indicar quem guarda a chave privada e aprovar o prazo das cópias. Oito semanas é a proposta apresentada. |
+| Destino | **Cloudflare R2** (decisão da coordenação em 08/12/2026), bucket privado `plm-backups`. O workflow envia a cópia cifrada ao bucket, confere SHA-256 e tamanho, e a verificação diária lê o bucket ([ops-backups#1](https://github.com/purelifeministriesbrasil/ops-backups/pull/1)). Sem a variável `R2_BUCKET`, o workflow guarda um artefato do GitHub. Ativação do R2 na conta: **pendente**. |
+| Custódia e retenção | A chave anterior foi perdida sem nunca ter cifrado um backup. Um par novo foi gerado em 08/12/2026 (impressão digital `5B576FC690BB075A99D27F427BFB6C7AD9D4B46A`), testado com cifra e decifra, e a parte privada ficou com a coordenação em gerenciador de senhas, com uma segunda pessoa e cópia impressa. O prazo das cópias ainda precisa ser aprovado; oito semanas é a proposta e a variável está em 14 dias. |
 | Aceite operacional | Ativar o agendamento, conferir um artefato real, verificar o alerta de cópia vencida, restaurar isoladamente e validar a leitura com as chaves da aplicação. Registrar a duração e a idade da cópia na [issue #22](https://github.com/purelifeministriesbrasil/documentation/issues/22). |
 
 
