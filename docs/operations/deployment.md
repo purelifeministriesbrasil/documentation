@@ -383,6 +383,8 @@ Executada em **21/11/2026**, com a zona ativa:
 4. **Cloudflare pessoal**: remova Workers, rotas e widgets Turnstile antigos.
 5. **Rotacione** qualquer credencial que tenha circulado fora do cofre (senhas de contas, chaves de API,
    senha do banco). Siga o procedimento para a credencial afetada em [Rotação de Chaves](key-rotation.md).
+   Em 07/12/2026 a coordenação decidiu não rotacionar as credenciais atuais por considerá-las seguras (risco
+   aceito); a senha do administrador do WordPress segue um caso à parte, ligado à issue #30.
 
 ---
 
