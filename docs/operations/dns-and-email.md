@@ -27,6 +27,9 @@ Free), conferida em 21/11/2026. Serve de referência para auditar a zona e para 
   Locaweb. Vence em 16/08/2027. O plano de transferência para a Cloudflare está em
   [Migração do Site Antigo](legacy-migration.md).
 
+!!! note "Zoho sem caixa em uso"
+    A coordenação confirmou que não há caixa de e-mail no domínio. Os registros `MX`, `SPF` e `DKIM` do Zoho ficam preservados até alguém pedir a limpeza da zona; removê-los não afeta o Resend, que usa `resend._domainkey`, `send` e `rsend`. Antes de remover o SPF da raiz, confirme que o DMARC não depende dele.
+
 ## 2. E-mail transacional (Resend)
 
 A API envia dois tipos de e-mail pelo Resend, sempre de `EMAIL_FROM` (endereço de envio, sem caixa de
