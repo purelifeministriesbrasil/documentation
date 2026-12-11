@@ -66,5 +66,5 @@ Veja [Contratos Comuns](common-schema.md): telefone, e-mail, versão da polític
 3. **Modo estrito (`z.strictObject`)**: campos extras geram `422` (proteção contra poluição de propriedades).
 4. **Telefone normalizado**: espaços, parênteses, pontos e hífens são removidos antes da regex (`(61) 90000-0000` → `61900000000`).
 5. **Persistência cifrada**: nome, e-mail, telefone e perfil vão em `contact_ciphertext`; o relato em `report_ciphertext` (AES-256-GCM, AAD `triage_submission:<id>:<campo>:v<versão>`).
-6. **Notificação sem PII**: a equipe recebe por e-mail apenas o código de referência.
+6. **Atendimento por e-mail** (decisão da coordenação de 11/12/2026): a equipe recebe por e-mail o conteúdo completo, com `reply_to` para o e-mail da pessoa; o banco continua cifrado e com expurgo em 180 dias.
 7. **Retenção**: 180 dias (`retention_until`), depois expurgo automático (RN-002).

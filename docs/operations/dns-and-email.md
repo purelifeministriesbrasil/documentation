@@ -35,7 +35,7 @@ entrada):
 | E-mail | Destinatário | Conteúdo |
 |---|---|---|
 | Confirmação da newsletter | Quem se inscreveu | Botão de confirmação, link de cancelamento, validade de 48 h |
-| Avisos à equipe (contato, triagem, alertas de expurgo) | `STAFF_NOTIFICATION_EMAIL` | Somente o código de referência; **nunca** dados pessoais (US-5.5) |
+| Avisos à equipe (contato, triagem, alertas de expurgo) | `STAFF_NOTIFICATION_EMAIL` | Conteúdo completo de triagem e contato, com `reply_to` para quem enviou (desde 11/12/2026; substitui a regra US-5.5 de só enviar o código) |
 
 ### Teste de entrega em 30/11/2026
 

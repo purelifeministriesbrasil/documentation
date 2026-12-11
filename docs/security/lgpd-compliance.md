@@ -28,7 +28,7 @@ Esta página registra **controles técnicos implementados** e o que ainda depend
 
 | Princípio | Controle | Evidência |
 |---|---|---|
-| Minimização | Relato é opcional; notificações à equipe carregam só o código de referência | [`submit-triage.ts`](https://github.com/purelifeministriesbrasil/backend/blob/f5d1388700c768901ab236b24c8cd2b4db9a0be2/src/application/usecases/submit-triage.ts), `tests/canary.test.ts` |
+| Minimização | Relato é opcional. Desde 11/12/2026 o aviso à equipe leva o conteúdo completo (atendimento só por e-mail, decisão da coordenação); a cópia no Gmail fica fora do expurgo automático e da trilha de auditoria | [`submit-triage.ts`](https://github.com/purelifeministriesbrasil/backend/blob/f5d1388700c768901ab236b24c8cd2b4db9a0be2/src/application/usecases/submit-triage.ts), `tests/canary.test.ts` |
 | Segurança | AES-256-GCM com AAD; RLS sem políticas; `REVOKE` de `anon`/`authenticated`; logs com scrubber | [Criptografia](crypto-architecture.md), [Hardening](../operations/database-hardening.md), [Observabilidade](../operations/observability.md) |
 | Prova de consentimento | Versão da política, data e rota | `*_consents`, `newsletter_subscriptions.policy_version/consented_at` |
 | Controle de acesso | Leitura pastoral exige `--reason` (mín. 5 caracteres) e grava `audit_events` | [`pastoral-inbox.mjs`](https://github.com/purelifeministriesbrasil/backend/blob/f5d1388700c768901ab236b24c8cd2b4db9a0be2/scripts/pastoral-inbox.mjs) |

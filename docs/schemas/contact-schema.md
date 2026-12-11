@@ -53,4 +53,4 @@ Veja [Contratos Comuns](common-schema.md): telefone, e-mail, versão da polític
 1. **Consentimento explícito** (`consent: true`) registrado em `contact_consents` com `policyVersion`, data e rota.
 2. **Cifra de campo**: dados de contato e mensagem são cifrados (`contact_submission:<id>:contact|message`); apenas `subject` fica em claro para triagem operacional.
 3. **Retenção de 180 dias** com expurgo diário (nulifica ciphertexts, IVs e código, CHECK `contact_purged_clean`; o `subject` permanece em claro).
-4. **Notificação sem conteúdo**: a equipe recebe apenas o código; o conteúdo é lido pela caixa pastoral auditada.
+4. **Atendimento por e-mail** (decisão da coordenação de 11/12/2026): a equipe recebe a mensagem completa, com `reply_to` para quem escreveu.
