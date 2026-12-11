@@ -20,7 +20,7 @@ Situação atual dos acessos:
 | Pessoa | Usuário | Pode ler | Pode mudar o andamento | Login |
 |---|---|---|---|---|
 | Paulo Gouvêa | `pastoral_paulo_gouvea` | Sim | Não | Ativo |
-| Pastor Airton | `pastoral_airton` | Sim | A decidir | **Desativado**, até a ativação no computador dele |
+| Pastor Airton | `pastoral_airton` | Sim | Sim | Ativo (desde 11/12/2026) |
 
 ## Parte A: para o técnico responsável
 
