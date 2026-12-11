@@ -12,7 +12,7 @@ Free), conferida em 21/11/2026. Serve de referência para auditar a zona e para 
 | Worker (domínio) | `api` | Worker `purelife-api` | Sim | API, associada pelo workflow **Deploy API** (destino `domain`) |
 | `TXT` | `resend._domainkey` | `p=…` | — | DKIM do Resend |
 | `CNAME` | `send`, `rsend` | Hosts de envio do Resend | **Não** (só DNS) | Retorno e SPF do Resend |
-| `TXT` | `_dmarc` | `v=DMARC1; p=none;` | — | DMARC em modo de observação |
+| `TXT` | `_dmarc` | `v=DMARC1; p=quarantine;` | — | DMARC em quarentena desde 11/12/2026 (antes `p=none`); o único remetente do domínio é o Resend, alinhado pelo DKIM |
 
 !!! warning "Registros do Resend não podem ter proxy"
     `send` e `rsend` ficam em **DNS only**. Com proxy, a verificação do Resend falha.
