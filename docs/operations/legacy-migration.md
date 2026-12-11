@@ -63,6 +63,6 @@ compartilhados e a posição nos buscadores. Cada caminho vale com e sem barra f
 | Nameservers antigos | `jaxson.ns.cloudflare.com`, `selah.ns.cloudflare.com` (conta Cloudflare da agência) |
 | Nameservers novos | `ivy.ns.cloudflare.com`, `tanner.ns.cloudflare.com` (conta Cloudflare do ministério) |
 | Origem do WordPress | `158.69.199.156` (VPS da OVH). Desde 21/11/2026 **nenhum registro da zona aponta para ela**; segue ligada até o desligamento |
-| E-mail do domínio | Zoho Mail (MX, SPF e DKIM preservados na zona nova) |
+| E-mail do domínio | Zoho Mail (MX, SPF e DKIM preservados na zona nova; removidos em 10/12/2026, sem caixa em uso) |
 
 Sequência completa: [Runbook de Implantação, etapas 9 a 12](deployment.md#9-zona-dns-e-troca-de-nameservers).

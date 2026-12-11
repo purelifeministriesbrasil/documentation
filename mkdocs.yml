@@ -170,6 +170,7 @@ nav:
           - Guia do Mantenedor: operations/maintainer-guide.md
           - Gestão de Conteúdo do Site: operations/content-management.md
           - CLI Cheatsheet: operations/cli-cheatsheet.md
+          - Acesso à Caixa Pastoral (técnicos e pastores): operations/pastoral-access-guide.md
       - Implantação e Produção:
           - Runbook de Implantação: operations/deployment.md
           - Checklist de Go-live: operations/go-live-checklist.md

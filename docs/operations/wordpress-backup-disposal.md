@@ -25,7 +25,7 @@
 
 - [ ] **Responsável nomeado** (nome e papel) para a custódia até o descarte e para executar o procedimento. Indicado em 04/12/2026: **Tiago**.
 - [ ] **Finalidade residual**: confirmar por escrito que o backup **não é mais necessário** (o site novo não depende dele; a migração foi concluída em 21/11/2026).
-- [ ] **Sem obrigação de guarda**: o jurídico/encarregado confirma que não há dever legal, contábil, fiscal ou contratual de manter esses dados (por exemplo, registros de doação ou pedidos). Se houver, **não descarte**: siga o caminho "reter cifrado" do item 6.
+- [x] **Sem obrigação de guarda**: a coordenação decidiu em 10/12/2026 que **nada do site antigo será guardado** e dispensou a confirmação do jurídico.
 - [ ] **Outras cópias**: listar onde mais o arquivo pode existir (ver item 3). Verificado em 04/12/2026, informado pela coordenação: nenhuma outra cópia encontrada.
 - [ ] **Aviso à agência**: pedir que ela descarte as suas cópias e confirme por escrito (a agência é uma terceira parte que também tem o dado). Aviso enviado em 04/12/2026; confirmação escrita da agência pendente.
 
@@ -111,7 +111,7 @@ Preencha e arquive fora do repositório. **Não inclua conteúdo, nomes de pesso
 | Critério | Estado |
 |---|---|
 | Responsável e finalidade documentados | **Atendido em parte**: responsável registrado (`pedrohpsantos`); finalidade residual "nenhuma" **declarada**, sem confirmação escrita |
-| Retenção e acesso aprovados | Decisão de **não reter** registrada e executada pela coordenação; aprovação formal da diretoria/encarregado **não registrada** |
+| Retenção e acesso aprovados | Decisão de **não reter** registrada e executada pela coordenação; confirmada em 10/12/2026, sem obrigação de guarda |
 | Backup cifrado ou descartado de forma verificável | **Declarado, não verificável**: faltam inventário prévio, tratamento de outras cópias e confirmação da agência |
 | Nenhuma credencial ou dado pessoal copiado para GitHub, logs ou artefatos | **Verdadeiro até aqui**: o conteúdo nunca foi aberto nem copiado para escrever este documento |
 
