@@ -10,9 +10,6 @@ Free), conferida em 21/11/2026. Serve de referência para auditar a zona e para 
 | `CNAME` | `@` (raiz) | `purelife-site.pages.dev` | Sim | Site no Cloudflare Pages |
 | `CNAME` | `www` | `purelife-site.pages.dev` | Sim | Site; redireciona para a raiz (ver §3) |
 | Worker (domínio) | `api` | Worker `purelife-api` | Sim | API, associada pelo workflow **Deploy API** (destino `domain`) |
-| `MX` | `@` | `mx.zoho.com` (10), `mx2.zoho.com` (20), `mx3.zoho.com` (50) | — | E-mail do domínio (Zoho), preservado do DNS antigo |
-| `TXT` | `@` | `v=spf1 include:zohomail.com ~all` | — | SPF do Zoho |
-| `TXT` | `zmail._domainkey` | `v=DKIM1; k=rsa; p=…` | — | DKIM do Zoho |
 | `TXT` | `resend._domainkey` | `p=…` | — | DKIM do Resend |
 | `CNAME` | `send`, `rsend` | Hosts de envio do Resend | **Não** (só DNS) | Retorno e SPF do Resend |
 | `TXT` | `_dmarc` | `v=DMARC1; p=none;` | — | DMARC em modo de observação |
@@ -27,8 +24,8 @@ Free), conferida em 21/11/2026. Serve de referência para auditar a zona e para 
   Locaweb. Vence em 16/08/2027. O plano de transferência para a Cloudflare está em
   [Migração do Site Antigo](legacy-migration.md).
 
-!!! note "Zoho sem caixa em uso"
-    A coordenação confirmou que não há caixa de e-mail no domínio. Os registros `MX`, `SPF` e `DKIM` do Zoho ficam preservados até alguém pedir a limpeza da zona; removê-los não afeta o Resend, que usa `resend._domainkey`, `send` e `rsend`. Antes de remover o SPF da raiz, confirme que o DMARC não depende dele.
+!!! note "Zoho removido em 10/12/2026"
+    A coordenação confirmou que não há caixa de e-mail no domínio. Os registros `MX` (`mx`, `mx2`, `mx3.zoho.com`), o SPF `v=spf1 include:zohomail.com ~all` da raiz e o DKIM `zmail._domainkey` foram **removidos em 10/12/2026**. O Resend não dependia deles: o DKIM `resend._domainkey` e o retorno em `send` continuam, e o DMARC passa pelo alinhamento do DKIM. O domínio não recebe e-mail; o canal de contato é o Gmail da igreja.
 
 ## 2. E-mail transacional (Resend)
 

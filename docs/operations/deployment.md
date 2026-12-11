@@ -185,7 +185,7 @@ O [teste de integração da rota de contato](https://github.com/purelifeministri
 
 1. *Domains → Add domain* `purelifeministriesbrasil.org`. Use **Auto configure** com a conta Cloudflare da
    organização ou copie os registros manualmente, sempre como **Somente DNS** (nuvem cinza). O Resend cria
-   `resend._domainkey` (TXT) e os CNAMEs `send` e `rsend`; **não altere** o MX nem o SPF do Zoho na raiz.
+   `resend._domainkey` (TXT) e os CNAMEs `send` e `rsend`; não crie MX nem SPF na raiz (o Zoho foi removido em 10/12/2026; o domínio não recebe e-mail).
 2. *API Keys → Create* com permissão **Sending access** restrita ao domínio → `RESEND_API_KEY` (cofre).
 3. Remetente (`EMAIL_FROM`) e destinatário dos avisos (`STAFF_NOTIFICATION_EMAIL`) ficam em `backend/wrangler.toml`.
 
@@ -333,7 +333,7 @@ Abra o site com o DevTools e confirme **zero** violações de CSP no console.
    estava em outra conta Cloudflare), e não a origem real:
     - apague os registros **A** e **AAAA** com IPs `104.21.x`, `172.67.x` e `2606:4700:…`;
     - crie `A`, nome `@`, valor `158.69.199.156` (servidor do WordPress antigo), **com proxy**;
-    - mantenha o `CNAME www`, os 3 `MX` e os `TXT` do Zoho e os registros do Resend.
+    - mantenha o `CNAME www` e os registros do Resend (os `MX` e `TXT` do Zoho existiam na época e foram removidos em 10/12/2026).
 3. **DNSSEC**: confirme que está desligado no registrador (consulta RDAP: `delegationSigned: false`).
 4. **Trocar os nameservers** no registrador (consta como **eNom** na consulta RDAP, mas é administrado pelo painel
    de domínios da **Locaweb**, que é lento: aguarde a resposta sem repetir o envio; vence em 16/08/2027) para os indicados pela Cloudflare: `ivy.ns.cloudflare.com` e `tanner.ns.cloudflare.com`.
