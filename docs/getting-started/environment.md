@@ -62,7 +62,7 @@ No pipeline, os valores vêm do workflow [`ci.yml`](https://github.com/purelifem
 | `PIX_EXPIRATION_MINUTES` | `60` | Validade do QR Code (30 a 43200) |
 | `TRIAGE_KEY_CURRENT_VERSION` | `1` | Versão de chave usada para novas cifras |
 | `EMAIL_FROM` | `Pure Life Ministries Brasil <nao-responda@purelifeministriesbrasil.org>` | Remetente |
-| `STAFF_NOTIFICATION_EMAIL` | `purelifeministriesbrasil1986@gmail.com` | Recebe avisos (sem dados pessoais) |
+| `STAFF_NOTIFICATION_EMAIL` | `purelifeministriesbrasil1986@gmail.com` | Recebe os avisos de triagem e contato com o conteúdo completo (desde 11/12/2026) e os alertas operacionais |
 | `NEWSLETTER_DAILY_CAP` | `80` | Teto global de e-mails de confirmação da newsletter por janela móvel de 24 h (inteiro de 1 a 1000; padrão 80). Valor inválido → 503 |
 | `TURNSTILE_ALLOWED_HOSTNAMES` | (não definido) | Hostnames extras (ex.: `www.purelifeministriesbrasil.org`) aceitos na resposta do Turnstile, separados por vírgula; o de `PUBLIC_SITE_ORIGIN` sempre vale. Só nome de host (sem esquema, porta ou caminho); valor inválido → 503 |
 | `ASAAS_API_BASE_URL` | `https://api.asaas.com/v3` | Sandbox: `https://api-sandbox.asaas.com/v3`. Após backend#16 é **obrigatório** com `PAYMENT_PROVIDER=asaas` (sem padrão; ausente → 503) |

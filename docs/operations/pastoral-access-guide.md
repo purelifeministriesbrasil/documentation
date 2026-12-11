@@ -1,6 +1,38 @@
-# Acesso à Caixa Pastoral: guia para técnicos e pastores
+# Caixa Pastoral: atendimento pelo e-mail
 
-Este guia é para entregar à equipe técnica e aos pastores da igreja. Ele explica como dar, usar e retirar o acesso às triagens e mensagens de contato que chegam pelo site.
+Este guia é para entregar à equipe técnica e aos pastores da igreja. Desde 11/12/2026, **todo o atendimento de triagens e mensagens do site é feito pelo Gmail da igreja**: não é preciso instalar nada nem aprender programa novo.
+
+## Como atender (para os pastores)
+
+1. Quando alguém envia a triagem ou o Fale Conosco, chega um e-mail no Gmail da igreja:
+    - **`[Triagem] Nome — Programa (PLM-…)`** para pedidos de ajuda;
+    - **`[Contato] Assunto — Nome (CTT-…)`** para mensagens gerais (por exemplo, compra de livros).
+2. Abra o e-mail. Os dados aparecem em letra grande: nome, como a pessoa prefere ser contatada, telefone, e-mail, programa e o relato ou a mensagem num quadro destacado.
+3. Responda do jeito que a pessoa preferiu:
+    - **E-mail:** clique em **Responder** no Gmail. A resposta vai direto para a pessoa, não para o site.
+    - **WhatsApp:** toque no botão **Abrir conversa no WhatsApp**.
+    - **Ligação:** toque no botão **Ligar para…** (no celular, já abre a chamada).
+4. Pronto. Não há mais nada a fazer no site.
+
+!!! warning "Cuidados com o Gmail da igreja"
+    - Os e-mails de triagem contêm relatos confidenciais. **Não encaminhe** e não copie para outros lugares.
+    - Ative a **verificação em duas etapas** no Gmail da igreja: a senha passa a proteger dados sensíveis.
+    - Depois de concluir um atendimento, **apague o e-mail** da triagem (e esvazie a lixeira). A política de privacidade promete guardar a cópia só enquanto for necessária.
+
+### Organizar o Gmail (opcional, 2 minutos, uma vez só)
+
+Para as triagens ficarem separadas numa pasta própria:
+
+1. No Gmail (computador), digite na busca: `subject:"[Triagem]"` e tecle Enter.
+2. Clique no ícone de opções da busca (à direita da caixa de busca) → **Criar filtro**.
+3. Marque **Aplicar o marcador** → **Novo marcador** → `Triagens` → **Criar filtro**.
+4. Repita com `subject:"[Contato]"` e o marcador `Contatos`.
+
+O mesmo assunto padronizado também facilita a busca, inclusive por um assistente de IA, se a igreja decidir usar um.
+
+## Reserva: acesso direto ao banco (para técnicos)
+
+O banco continua guardando tudo cifrado e apaga sozinho em 180 dias. As partes A e B abaixo só são necessárias se um e-mail se perder ou para auditoria; **os pastores não precisam delas**.
 
 !!! danger "Regras que valem para todos"
     - **Cada pessoa tem o próprio acesso.** Nunca compartilhe usuário ou senha. Toda leitura fica registrada no nome de quem leu.

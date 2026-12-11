@@ -363,7 +363,7 @@ Executada em **21/11/2026**, com a zona ativa:
 
 | # | Ação | Resultado esperado |
 |---|---|---|
-| 1 | Enviar triagem de teste | Código `PLM-XXXX-XXXX` na tela; e-mail “Nova solicitação de triagem” sem dados pessoais |
+| 1 | Enviar triagem de teste | Código `PLM-XXXX-XXXX` na tela; e-mail “[Triagem] …” com o conteúdo completo e “Responder” apontando para o e-mail informado |
 | 2 | Ler a triagem pela caixa pastoral | `node --env-file=.env scripts/pastoral-inbox.mjs show PLM-… --reason "teste de implantação"` decifra; `audit_events` registra |
 | 3 | Enviar contato | Código `CTT-XXXX-XXXX` |
 | 4 | Inscrever e-mail na newsletter | E-mail de confirmação; link abre `/newsletter/confirmar/` e confirma |
