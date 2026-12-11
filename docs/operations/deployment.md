@@ -284,7 +284,7 @@ O projeto `purelife-site` recebe o site de duas formas. O caminho normal é o **
 | `verify` | `push` e `pull_request` para `main` | pnpm 12 + Node 22, `pnpm install --frozen-lockfile`, `pnpm ci:verify` (typecheck, build com geração do CSP, verificações de topologia e de estilo inline) com valores públicos de teste |
 | `deploy` | somente `push` em `main`, depois de `verify`, no *environment* `production` | Repete o build com `PUBLIC_TURNSTILE_SITE_KEY` vinda da variável do repositório (falha se vazia) e executa `pnpm exec wrangler pages deploy dist --project-name=purelife-site --branch=main` |
 
-O deploy usa o segredo `CLOUDFLARE_API_TOKEN` do repositório e o `concurrency` `pages-production` (sem cancelar execuções em andamento). `PUBLIC_ENABLE_PIX_GATEWAY` fica `"false"` no pipeline: **ligar o PIX dinâmico exige alterar o workflow** (alteração fora do escopo desta documentação).
+O deploy usa o segredo `CLOUDFLARE_API_TOKEN` do *environment* `production` (desde 11/12/2026; token `frontend-production-pages`, só *Conta → Cloudflare Pages: Editar* na conta do ministério; não existe mais cópia no nível do repositório) e o `concurrency` `pages-production` (sem cancelar execuções em andamento). `PUBLIC_ENABLE_PIX_GATEWAY` fica `"false"` no pipeline: **ligar o PIX dinâmico exige alterar o workflow** (alteração fora do escopo desta documentação).
 
 !!! info "O que não foi verificado"
     A existência do segredo `CLOUDFLARE_API_TOKEN`, da variável `PUBLIC_TURNSTILE_SITE_KEY` e do *environment* `production` no GitHub, e o resultado de execuções reais do job `deploy`, **não foram verificados** nesta auditoria; o fluxo acima descreve o que o workflow declara.
